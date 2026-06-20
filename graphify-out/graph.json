@@ -6,6 +6,48 @@
     {
       "label": "setup.sh",
       "file_type": "code",
+      "source_file": "setup/graphify/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "graphify_setup",
+      "community": 7,
+      "norm_label": "setup.sh"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/graphify/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_setup_graphify_setup_sh__entry",
+      "community": 7,
+      "norm_label": "setup.sh script"
+    },
+    {
+      "label": "UV_TOOL_DIR",
+      "file_type": "code",
+      "source_file": "setup/graphify/setup.sh",
+      "source_location": "L38",
+      "metadata": {
+        "language": "bash",
+        "kind": "code"
+      },
+      "_origin": "ast",
+      "id": "graphify_setup_uv_tool_dir",
+      "community": 7,
+      "norm_label": "uv_tool_dir"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
       "source_file": "setup/blender-mcp/setup.sh",
       "source_location": "L1",
       "metadata": {
@@ -13,9 +55,9 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "blender_mcp_setup",
       "community": 13,
-      "norm_label": "setup.sh"
+      "norm_label": "setup.sh",
+      "id": "blender_mcp_setup"
     },
     {
       "label": "setup.sh script",
@@ -27,9 +69,9 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "users_anhle_work_station_agents_setup_setup_blender_mcp_setup_sh__entry",
       "community": 13,
-      "norm_label": "setup.sh script"
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_blender_mcp_setup_sh__entry"
     },
     {
       "label": "setup.sh",
@@ -86,34 +128,6 @@
       "community": 6,
       "norm_label": "setup.sh script",
       "id": "users_anhle_work_station_agents_setup_setup_git_secret_scan_setup_sh__entry"
-    },
-    {
-      "label": "setup.sh",
-      "file_type": "code",
-      "source_file": "setup/graphify/setup.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "file"
-      },
-      "_origin": "ast",
-      "community": 7,
-      "norm_label": "setup.sh",
-      "id": "graphify_setup"
-    },
-    {
-      "label": "setup.sh script",
-      "file_type": "code",
-      "source_file": "setup/graphify/setup.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_entrypoint"
-      },
-      "_origin": "ast",
-      "community": 7,
-      "norm_label": "setup.sh script",
-      "id": "users_anhle_work_station_agents_setup_setup_graphify_setup_sh__entry"
     },
     {
       "label": "common.sh",
@@ -760,14 +774,34 @@
   ],
   "links": [
     {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/graphify/setup.sh",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "graphify_setup",
+      "target": "graphify_setup_uv_tool_dir",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/graphify/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "graphify_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_graphify_setup_sh__entry"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "setup/blender-mcp/setup.sh",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "blender_mcp_setup",
-      "target": "users_anhle_work_station_agents_setup_setup_blender_mcp_setup_sh__entry",
-      "confidence_score": 1.0
+      "target": "users_anhle_work_station_agents_setup_setup_blender_mcp_setup_sh__entry"
     },
     {
       "relation": "contains",
@@ -788,16 +822,6 @@
       "confidence_score": 1.0,
       "source": "git_secret_scan_setup",
       "target": "users_anhle_work_station_agents_setup_setup_git_secret_scan_setup_sh__entry"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "setup/graphify/setup.sh",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "graphify_setup",
-      "target": "users_anhle_work_station_agents_setup_setup_graphify_setup_sh__entry"
     },
     {
       "relation": "defines",
@@ -1260,5 +1284,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "421b54b0759576f687c9c099e1f1b5e381d2f405"
+  "built_at_commit": "bfb03b61db03d9c43c08edb4e5b113aa507ddcfd"
 }

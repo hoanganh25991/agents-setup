@@ -15,9 +15,9 @@
     "semantic_hash": "e3f6065e65bd7761d7c22e83ea2ffbaf"
   },
   "setup/graphify/setup.sh": {
-    "mtime": 1781928251.575984,
-    "ast_hash": "f1a9823ee9d5fe0409e16ef8b0bbf521",
-    "semantic_hash": "f1a9823ee9d5fe0409e16ef8b0bbf521"
+    "mtime": 1781968781.6978955,
+    "ast_hash": "6279fc39cb876eb47acec586c2178703",
+    "semantic_hash": ""
   },
   "webloc.d/lib/common.sh": {
     "mtime": 1781929707.7171261,
