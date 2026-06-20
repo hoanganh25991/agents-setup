@@ -510,9 +510,11 @@ Match style, density, and tone. Always include dark mode.</pre>
     </table>
 
     <h2 id="workflow">The agents-setup workflow</h2>
-    <p>This repository is a personal harness for discovering and adopting agent tooling — not a monorepo of
-      skills themselves. Each bookmark is a <code>.webloc</code>; the visualizer at <code>index.html</code>
-      lets you search, rate, and read setup guides.</p>
+    <p><strong>Yes — this is correct.</strong> <code>agents-setup</code> is your <em>catalog and installer</em>,
+      not the place skills live after install. You bookmark repos here (<code>.webloc</code> files), review them
+      in <code>index.html</code>, then run <code>setup/&lt;name&gt;/setup.sh</code> to copy skills into
+      <code>~/.agents/skills/</code> (or install CLIs on your PATH). Think of it as an app store for agent
+      tools — the skills themselves sit on disk elsewhere once installed.</p>
 
     <div class="flow">
       <div class="flow-step">
@@ -579,7 +581,7 @@ Match style, density, and tone. Always include dark mode.</pre>
       <div class="skill-card"><strong>graphify</strong><span>Codebase knowledge graphs</span></div>
       <div class="skill-card"><strong>blender-mcp</strong><span>Blender scene control via MCP</span></div>
       <div class="skill-card"><strong>git-secret-scan</strong><span>Scan history for leaked secrets</span></div>
-      <div class="skill-card"><strong>axi</strong><span>AXI CLI + MCP ecosystem</span></div>
+      <div class="skill-card"><strong>axi</strong><span>Hub repo — design system for agent-native CLIs (lighter than raw MCP). Installs gh-axi + chrome-devtools-axi; other *-axi tools are siblings</span></div>
       <div class="skill-card"><strong>gh-axi</strong><span>GitHub via AXI</span></div>
       <div class="skill-card"><strong>gws-axi</strong><span>Google Workspace via AXI</span></div>
       <div class="skill-card"><strong>npm-axi</strong><span>npm via AXI</span></div>
