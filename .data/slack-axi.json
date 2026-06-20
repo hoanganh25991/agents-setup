@@ -16,5 +16,8 @@
   "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=slack-axi%20Contribute%20to%20JarvusInnovations/slack-axi%20development%20by%20creating%20an%20account%20on%20GitHub.",
   "stars": 1,
   "cached": "2026-06-20T15:34:55Z",
-  "hasSetup": false
+  "hasSetup": true,
+  "setupMd": "# slack-axi setup\n\n**Repo:** https://github.com/JarvusInnovations/slack-axi\n\nUse this when you want agent-friendly Slack search, reading, sweeps, and safe message drafting.\n",
+  "setupSh": null,
+  "setupPath": "setup/slack-axi/"
 }

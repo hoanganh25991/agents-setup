@@ -16,5 +16,8 @@
   "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=lavish-axi%20HTML%20is%20the%20new%20markdown.%20Lavish%20is%20the%20new%20editor%20for%20your%20HTML%20artifacts.",
   "stars": 539,
   "cached": "2026-06-20T15:34:44Z",
-  "hasSetup": false
+  "hasSetup": true,
+  "setupMd": "# lavish-axi setup\n\n**Repo:** https://github.com/kunchenguid/lavish-axi\n\nTrack this as the review-oriented AXI in the ecosystem: useful when you want collaborative review surfaces for agent artifacts.\n",
+  "setupSh": null,
+  "setupPath": "setup/lavish-axi/"
 }

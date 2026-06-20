@@ -16,5 +16,8 @@
   "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=gh-axi%20GitHub%20CLI%20for%20agents%20%E2%80%94%20designed%20with%20AXI%20%28Agent%20eXperience%20Interface%29.",
   "stars": 50,
   "cached": "2026-06-20T15:34:38Z",
-  "hasSetup": false
+  "hasSetup": true,
+  "setupMd": "# gh-axi setup\n\n**Repo:** https://github.com/kunchenguid/gh-axi\n\n## Install\n\n```bash\nnpm install -g gh-axi\ngh auth login\n```\n\n## Use\n\n```bash\ngh-axi\ngh-axi prs\ngh-axi issues\ngh-axi runs\n```\n\nBest for GitHub tasks where you want lighter, agent-friendly output than raw `gh`.\n",
+  "setupSh": null,
+  "setupPath": "setup/gh-axi/"
 }

@@ -16,5 +16,8 @@
   "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=sqlite-axi%20Read-only%20SQLite%20inspection/query%20AXI%20with%20token-efficient%20TOON%20output.",
   "stars": 0,
   "cached": "2026-06-20T15:34:59Z",
-  "hasSetup": false
+  "hasSetup": true,
+  "setupMd": "# sqlite-axi setup\n\n**Repo:** https://github.com/SSBrouhard/sqlite-axi\n\nUse this when you want agent-friendly SQLite schema reads, sample rows, and safe read-only queries.\n",
+  "setupSh": null,
+  "setupPath": "setup/sqlite-axi/"
 }

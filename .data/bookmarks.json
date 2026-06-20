@@ -942,7 +942,7 @@
     "stars": 878,
     "cached": "2026-06-20T15:34:27Z",
     "hasSetup": true,
-    "setupMd": "# AXI setup\n\n**Repo:** https://github.com/kunchenguid/axi\n\nAXI is a design system for **agent-native CLIs**: tools that feel lighter than traditional CLIs and often cheaper/simpler than raw MCP usage for common workflows.\n\nIn this repo, `axi` is tracked as a **hub** item:\n\n- the core `axi` repo explains the principles\n- official AXIs provide ready-to-use CLIs\n- nearby MCPs remain useful when you want lower-level protocol access\n\n## Recommended starting set\n\nInstall the official AXIs first:\n\n```bash\n./setup/axi/setup.sh\n```\n\nThis installs:\n\n- `gh-axi` for GitHub workflows\n- `chrome-devtools-axi` for browser automation\n\nOptional: install the AXI skill scaffold for building your own AXI:\n\n```bash\n./setup/axi/setup.sh --skill\n```\n\n## What to bookmark and review\n\n### Core repo\n\n- `axi` — principles, benchmarks, catalog, and author guidance\n\n### Official AXIs\n\n- `gh-axi` — GitHub issues, PRs, workflows, releases\n- `chrome-devtools-axi` — browser automation on top of Chrome DevTools\n- `lavish-axi` — human review / feedback loops for agent artifacts\n\n### Common community AXIs\n\n- `npm-axi` — inspect npm packages and versions\n- `sqlite-axi` — read-only SQLite schema + query workflows\n- `slack-axi` — Slack reading/search/draft workflows\n- `gws-axi` — Google Workspace workflows\n\n### Related MCPs\n\n- `chrome-devtools-mcp` — lower-level MCP server behind many browser-automation setups\n- `modelcontextprotocol/servers` — reference MCP servers and links to the broader MCP ecosystem\n\n## Daily use\n\nAdd this to `AGENTS.md` or `CLAUDE.md` in repos where you want the tools preferred:\n\n```md\nUse `gh-axi` for GitHub and `chrome-devtools-axi` for browser automation.\n```\n\nQuick smoke tests:\n\n```bash\ngh-axi\nchrome-devtools-axi --help\n```\n\n## Notes\n\n- AXI does **not** replace MCP entirely; it gives you a simpler, token-efficient CLI path for common tasks.\n- `gh-axi` wraps the official `gh` CLI, so you may still want `gh auth login`.\n- `chrome-devtools-axi` complements `chrome-devtools-mcp`; keep both in mind depending on whether you want a CLI-first or MCP-first workflow.\n",
+    "setupMd": "# AXI setup\n\n**Repo:** https://github.com/kunchenguid/axi\n\nAXI is a design system for **agent-native CLIs**: tools that feel lighter than traditional CLIs and often cheaper/simpler than raw MCP usage for common workflows.\n\nIn this repo, `axi` is tracked as a **hub** item:\n\n- the core `axi` repo explains the principles\n- official AXIs provide ready-to-use CLIs\n- nearby MCPs remain useful when you want lower-level protocol access\n\n## Recommended starting set\n\nInstall the official AXIs first:\n\n```bash\n./setup/axi/setup.sh\n```\n\nThis installs:\n\n- `gh-axi` for GitHub workflows\n- `chrome-devtools-axi` for browser automation\n\nOptional: install the AXI skill scaffold for building your own AXI:\n\n```bash\n./setup/axi/setup.sh --skill\n```\n\n## What to bookmark and review\n\n### Core repo\n\n- `axi` — principles, benchmarks, catalog, and author guidance\n\n### Official AXIs\n\n- `gh-axi` — GitHub issues, PRs, workflows, releases\n- `chrome-devtools-axi` — browser automation on top of Chrome DevTools\n- `lavish-axi` — human review / feedback loops for agent artifacts\n\n### Common community AXIs\n\n- `npm-axi` — inspect npm packages and versions\n- `sqlite-axi` — read-only SQLite schema + query workflows\n- `slack-axi` — Slack reading/search/draft workflows\n- `gws-axi` — Google Workspace workflows\n\n### Related MCPs\n\n- `chrome-devtools-mcp` — lower-level MCP server behind many browser-automation setups\n- `modelcontextprotocol/servers` — reference MCP servers and links to the broader MCP ecosystem\n\n## Daily use\n\nAdd this to `AGENTS.md` or `CLAUDE.md` in repos where you want the tools preferred:\n\n```md\nUse `gh-axi` for GitHub and `chrome-devtools-axi` for browser automation.\n```\n\nQuick smoke tests:\n\n```bash\ngh-axi\nchrome-devtools-axi --help\n```\n\n## How to use AXI\n\nThink of AXI as the **default CLI layer for agents**:\n\n- use `gh-axi` when the task is about GitHub\n- use `chrome-devtools-axi` when the task is about browser automation\n- fall back to raw MCP only when you need lower-level control or host-native integrations\n\nTypical prompts and flows:\n\n### GitHub with `gh-axi`\n\n```bash\ngh-axi\ngh-axi prs\ngh-axi pr view 123\ngh-axi issues\ngh-axi runs\n```\n\nUse it for:\n\n- summarizing open PRs/issues\n- checking CI runs\n- viewing PR details with less output noise than raw `gh`\n\n### Browser automation with `chrome-devtools-axi`\n\n```bash\nchrome-devtools-axi --help\n```\n\nUse it for:\n\n- navigating pages\n- clicking/filling/extracting common browser tasks\n- compressing browser state into agent-friendlier output\n\n### Recommended agent instruction\n\nPut this in repo-level agent docs when you want AXI preferred:\n\n```md\nUse `gh-axi` for GitHub and `chrome-devtools-axi` for browser automation. Prefer AXI over raw CLI/MCP unless lower-level control is required.\n```\n\n## Notes\n\n- AXI does **not** replace MCP entirely; it gives you a simpler, token-efficient CLI path for common tasks.\n- `gh-axi` wraps the official `gh` CLI, so you may still want `gh auth login`.\n- `chrome-devtools-axi` complements `chrome-devtools-mcp`; keep both in mind depending on whether you want a CLI-first or MCP-first workflow.\n",
     "setupSh": "setup/axi/setup.sh",
     "setupPath": "setup/axi/"
   },
@@ -984,7 +984,10 @@
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=lavish-axi%20HTML%20is%20the%20new%20markdown.%20Lavish%20is%20the%20new%20editor%20for%20your%20HTML%20artifacts.",
     "stars": 539,
     "cached": "2026-06-20T15:34:44Z",
-    "hasSetup": false
+    "hasSetup": true,
+    "setupMd": "# lavish-axi setup\n\n**Repo:** https://github.com/kunchenguid/lavish-axi\n\nTrack this as the review-oriented AXI in the ecosystem: useful when you want collaborative review surfaces for agent artifacts.\n",
+    "setupSh": null,
+    "setupPath": "setup/lavish-axi/"
   },
   {
     "name": "chrome-devtools-axi",
@@ -1004,7 +1007,10 @@
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=chrome-devtools-axi%20The%20most%20agent-ergonomic%20browser%20automation",
     "stars": 143,
     "cached": "2026-06-20T15:34:30Z",
-    "hasSetup": false
+    "hasSetup": true,
+    "setupMd": "# chrome-devtools-axi setup\n\n**Repo:** https://github.com/kunchenguid/chrome-devtools-axi\n\n## Install\n\n```bash\nnpm install -g chrome-devtools-axi\n```\n\n## Use\n\n```bash\nchrome-devtools-axi --help\n```\n\nBest for browser automation tasks when you want a compressed, agent-ergonomic CLI on top of Chrome DevTools.\n",
+    "setupSh": null,
+    "setupPath": "setup/chrome-devtools-axi/"
   },
   {
     "name": "deep-plan",
@@ -1047,7 +1053,10 @@
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=gh-axi%20GitHub%20CLI%20for%20agents%20%E2%80%94%20designed%20with%20AXI%20%28Agent%20eXperience%20Interface%29.",
     "stars": 50,
     "cached": "2026-06-20T15:34:38Z",
-    "hasSetup": false
+    "hasSetup": true,
+    "setupMd": "# gh-axi setup\n\n**Repo:** https://github.com/kunchenguid/gh-axi\n\n## Install\n\n```bash\nnpm install -g gh-axi\ngh auth login\n```\n\n## Use\n\n```bash\ngh-axi\ngh-axi prs\ngh-axi issues\ngh-axi runs\n```\n\nBest for GitHub tasks where you want lighter, agent-friendly output than raw `gh`.\n",
+    "setupSh": null,
+    "setupPath": "setup/gh-axi/"
   },
   {
     "name": "crux-compress",
@@ -1087,7 +1096,10 @@
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=gws-axi%20Google%20Workspace%20CLI%20for%20agents%20%E2%80%94%20designed%20with%20AXI%20%28Agent%20eXperience%20Interface%29.",
     "stars": 1,
     "cached": "2026-06-20T15:34:41Z",
-    "hasSetup": false
+    "hasSetup": true,
+    "setupMd": "# gws-axi setup\n\n**Repo:** https://github.com/JarvusInnovations/gws-axi\n\nUse this when you want agent-friendly Google Workspace access across Gmail, Calendar, Docs, Drive, and Slides.\n",
+    "setupSh": null,
+    "setupPath": "setup/gws-axi/"
   },
   {
     "name": "slack-axi",
@@ -1107,7 +1119,10 @@
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=slack-axi%20Contribute%20to%20JarvusInnovations/slack-axi%20development%20by%20creating%20an%20account%20on%20GitHub.",
     "stars": 1,
     "cached": "2026-06-20T15:34:55Z",
-    "hasSetup": false
+    "hasSetup": true,
+    "setupMd": "# slack-axi setup\n\n**Repo:** https://github.com/JarvusInnovations/slack-axi\n\nUse this when you want agent-friendly Slack search, reading, sweeps, and safe message drafting.\n",
+    "setupSh": null,
+    "setupPath": "setup/slack-axi/"
   },
   {
     "name": "deepwiki-com",
@@ -1202,7 +1217,10 @@
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=npm-axi%20Search%20and%20inspect%20npm%20registry%20packages%20with%20token-efficient%20AXI%20output",
     "stars": 0,
     "cached": "2026-06-20T15:34:52Z",
-    "hasSetup": false
+    "hasSetup": true,
+    "setupMd": "# npm-axi setup\n\n**Repo:** https://github.com/SSBrouhard/npm-axi\n\nUse this when you want agent-friendly npm package search and inspection from the terminal.\n",
+    "setupSh": null,
+    "setupPath": "setup/npm-axi/"
   },
   {
     "name": "remotion-skills",
@@ -1240,7 +1258,10 @@
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=sqlite-axi%20Read-only%20SQLite%20inspection/query%20AXI%20with%20token-efficient%20TOON%20output.",
     "stars": 0,
     "cached": "2026-06-20T15:34:59Z",
-    "hasSetup": false
+    "hasSetup": true,
+    "setupMd": "# sqlite-axi setup\n\n**Repo:** https://github.com/SSBrouhard/sqlite-axi\n\nUse this when you want agent-friendly SQLite schema reads, sample rows, and safe read-only queries.\n",
+    "setupSh": null,
+    "setupPath": "setup/sqlite-axi/"
   },
   {
     "name": "startups-rip",

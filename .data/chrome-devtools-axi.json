@@ -16,5 +16,8 @@
   "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=chrome-devtools-axi%20The%20most%20agent-ergonomic%20browser%20automation",
   "stars": 143,
   "cached": "2026-06-20T15:34:30Z",
-  "hasSetup": false
+  "hasSetup": true,
+  "setupMd": "# chrome-devtools-axi setup\n\n**Repo:** https://github.com/kunchenguid/chrome-devtools-axi\n\n## Install\n\n```bash\nnpm install -g chrome-devtools-axi\n```\n\n## Use\n\n```bash\nchrome-devtools-axi --help\n```\n\nBest for browser automation tasks when you want a compressed, agent-ergonomic CLI on top of Chrome DevTools.\n",
+  "setupSh": null,
+  "setupPath": "setup/chrome-devtools-axi/"
 }

@@ -16,10 +16,59 @@
     "images": []
   },
   "axi": {
-    "reviewed": false,
-    "rating": 0,
-    "reviewedAt": "",
-    "notes": "AXI hub entry with setup for gh-axi and chrome-devtools-axi, plus related AXI/MCP bookmarks.",
+    "reviewed": true,
+    "rating": 5,
+    "reviewedAt": "2026-06-20",
+    "notes": "Strong hub for agent-native CLIs. Good default stack: gh-axi + chrome-devtools-axi, with clear principles and a practical catalog.",
+    "images": []
+  },
+  "chrome-devtools-axi": {
+    "reviewed": true,
+    "rating": 5,
+    "reviewedAt": "2026-06-20",
+    "notes": "Strong browser AXI. Good complement to chrome-devtools-mcp when you want a CLI-first agent workflow.",
+    "images": []
+  },
+  "gh-axi": {
+    "reviewed": true,
+    "rating": 5,
+    "reviewedAt": "2026-06-20",
+    "notes": "Useful daily-driver GitHub AXI. Good default over raw gh for agent-facing output.",
+    "images": []
+  },
+  "gws-axi": {
+    "reviewed": true,
+    "rating": 5,
+    "reviewedAt": "2026-06-20",
+    "notes": "High-value productivity AXI for Gmail, Calendar, Docs, Drive, and Slides with write-safety.",
+    "images": []
+  },
+  "lavish-axi": {
+    "reviewed": true,
+    "rating": 5,
+    "reviewedAt": "2026-06-20",
+    "notes": "Valuable review-surface AXI for human feedback loops on agent-generated artifacts.",
+    "images": []
+  },
+  "npm-axi": {
+    "reviewed": true,
+    "rating": 5,
+    "reviewedAt": "2026-06-20",
+    "notes": "Useful package-registry AXI for npm lookups, versions, dependencies, and README previews.",
+    "images": []
+  },
+  "slack-axi": {
+    "reviewed": true,
+    "rating": 5,
+    "reviewedAt": "2026-06-20",
+    "notes": "Strong communication AXI for Slack search, read, and safe drafting flows.",
+    "images": []
+  },
+  "sqlite-axi": {
+    "reviewed": true,
+    "rating": 5,
+    "reviewedAt": "2026-06-20",
+    "notes": "Good SQLite AXI for schema inspection and capped read-only queries.",
     "images": []
   }
 }

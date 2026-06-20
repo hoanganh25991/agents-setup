@@ -16,5 +16,8 @@
   "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=npm-axi%20Search%20and%20inspect%20npm%20registry%20packages%20with%20token-efficient%20AXI%20output",
   "stars": 0,
   "cached": "2026-06-20T15:34:52Z",
-  "hasSetup": false
+  "hasSetup": true,
+  "setupMd": "# npm-axi setup\n\n**Repo:** https://github.com/SSBrouhard/npm-axi\n\nUse this when you want agent-friendly npm package search and inspection from the terminal.\n",
+  "setupSh": null,
+  "setupPath": "setup/npm-axi/"
 }
