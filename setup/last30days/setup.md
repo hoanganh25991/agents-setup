@@ -169,13 +169,30 @@ agent -p -f --trust \
   "/last30days Cursor agent skills ecosystem"
 ```
 
-**Interactive (best UX):**
+**Interactive (best UX, auto-approve tools):**
 
 ```bash
-agent "/last30days top github ai agents"
+agent -f "/last30days top github ai agents"
+# same as --yolo (Run Everything)
 ```
 
-No `-p` — Cursor shows the full agent UI with tool steps.
+`-f` / `--yolo` auto-approves shell and other tool calls. `--trust` is **headless only** (`-p`); it does not replace `-f` in interactive mode.
+
+**Headless + auto-approve:**
+
+```bash
+agent -p -f --trust "/last30days top github ai agents"
+# or with live progress:
+last30days-agent "top github ai agents"
+```
+
+**Persist Run Everything** (all future `agent` sessions): set in `~/.cursor/cli-config.json`:
+
+```json
+"approvalMode": "unrestricted"
+```
+
+Default is `"allowlist"` (prompts for tools not on the allow list). Your machine currently uses `allowlist`.
 
 Pipe skill instructions (when slash does not load in `-p`):
 
