@@ -354,6 +354,19 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             color: var(--text);
             min-height: 100vh;
             line-height: 1.6;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .search-input,
+        .repo-desc,
+        .review-modal-sub {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        .card, .card-body, .card-preview, .btn, .view-btn, .review-pill {
+            touch-action: manipulation;
         }
         .container { max-width: 1400px; margin: 0 auto; padding: 40px 24px; }
         header {
