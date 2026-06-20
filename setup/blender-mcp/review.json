@@ -1,7 +1,7 @@
 {
-  "reviewed": false,
-  "rating": 0,
-  "reviewedAt": null,
-  "notes": "",
+  "reviewed": true,
+  "rating": 5,
+  "reviewedAt": "2026-06-20",
+  "notes": "Official Blender Lab MCP on 5.1.2 + Cursor. Add-on zip in repo; Online Access required.",
   "images": []
 }

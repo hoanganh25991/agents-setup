@@ -6,11 +6,13 @@
 
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+SETUP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$SETUP_DIR/../.." && pwd)"
 AGENTS="$HOME/.agents"
 OFFICIAL=true
 UVX="$(command -v uvx || true)"
 UV="$(command -v uv || true)"
+ADDON_ZIP="$SETUP_DIR/mcp-1.0.0.zip"
 
 for arg in "$@"; do
   case "$arg" in
@@ -30,6 +32,16 @@ if [[ -z "$UV" ]]; then
   exit 1
 fi
 
+# Bundled Blender Lab add-on zip (drag into Blender twice)
+if $OFFICIAL; then
+  if [[ ! -f "$ADDON_ZIP" ]]; then
+    echo "Error: add-on zip not found: $ADDON_ZIP"
+    echo "Download from https://www.blender.org/lab/mcp-server/ and place it in setup/blender-mcp/"
+    exit 1
+  fi
+  echo "    Add-on zip: $ADDON_ZIP"
+fi
+
 mkdir -p "$AGENTS/skills/blender-mcp" "$AGENTS/rules" "$AGENTS/config"
 
 if $OFFICIAL; then
@@ -45,7 +57,6 @@ if $OFFICIAL; then
   echo "    Sync MCP Python env..."
   (cd "$REPO_DIR/mcp" && uv sync --quiet)
   MCP_COMMAND="$UV"
-  MCP_ARGS_JSON=$(printf '%s' "run --directory $REPO_DIR/mcp blender-mcp" | jq -R 'split(" ")')
   FLAVOR="official"
 else
   echo "    Stack: community (ahujasid/blender-mcp)"
@@ -53,7 +64,6 @@ else
   echo "    Warm uvx cache..."
   uvx --python 3.11 --refresh blender-mcp --help >/dev/null 2>&1 || true
   MCP_COMMAND="${UVX:-$UV}"
-  MCP_ARGS_JSON='["--python", "3.11", "blender-mcp"]'
   FLAVOR="community"
 fi
 
@@ -75,23 +85,24 @@ Connect an LLM to a **running Blender session** through MCP. The agent can inspe
 ## Prerequisites (user must do once)
 
 1. **Blender** 5.1+ (official) or 3.0+ (community) running
-2. **MCP add-on** enabled inside Blender (socket server listening)
-3. **MCP server** in Cursor: global MCP config from `~/.agents/config/cursor-blender-mcp.json`
-4. Only one MCP client attached at a time (Cursor *or* Claude Desktop)
+2. **MCP add-on** installed and bridge server **running** (see setup.md)
+3. **Allow Online Access** enabled: Edit → Preferences → System → Network
+4. **MCP server** in Cursor: global MCP config from `~/.agents/config/cursor-blender-mcp.json`
+5. Only one MCP client attached at a time (Cursor *or* Claude Desktop)
 
 ## Before using MCP tools
 
-- Confirm Blender is open and the add-on is enabled
-- If tools fail with connection errors: check add-on panel → Connect / Start server; restart Cursor after MCP config changes
-- Default socket: `localhost:9876` (community) — official uses the add-on default from Blender Lab
+- Confirm Blender is open and **Start MCP Bridge Server** was clicked (status: running)
+- If tools fail with connection errors: check add-on preferences; restart Cursor after MCP config changes
+- Default socket: `localhost:9876`
 
 ## When to use
 
 - Scene inspection: object lists, materials, modifiers, poly counts
-- Execute controlled `bpy` snippets for renaming, batch fixes, analysis plots
+- Execute controlled `bpy` snippets for modeling, batch fixes, environment setup
+- Viewport screenshot / render for visual feedback
 - Geometry Nodes explanation and inline documentation
-- Performance / memory debugging on production .blend files
-- **Not** for headless batch render farms unless user explicitly configures remote `BLENDER_HOST`
+- **Prefer MCP over** `blender --background --python` when the user's scene is already open
 
 ## Workflow
 
@@ -116,13 +127,12 @@ LLM-generated code runs **inside Blender without sandbox**. Warn before operatio
 
 ## Example prompts
 
-- "List objects with highest poly count in the current scene"
+- "List objects in my Blender scene"
+- "Add a beach environment and first-person camera"
 - "Which objects use material `pebbles`?"
 - "Fix typos in all data-block names and report changes"
-- "Explain the main Geometry Nodes setup and add frame labels"
 SKILL_EOF
 
-# stamp flavor into skill
 if $OFFICIAL; then
   sed -i '' 's/Flavor installed:.*/Flavor installed: **official** (Blender Lab)./' "$AGENTS/skills/blender-mcp/SKILL.md" 2>/dev/null || \
     sed -i 's/Flavor installed:.*/Flavor installed: **official** (Blender Lab)./' "$AGENTS/skills/blender-mcp/SKILL.md"
@@ -141,7 +151,7 @@ alwaysApply: false
 When the user works on Blender (.blend), 3D modeling, bpy scripts, Geometry Nodes, or scene optimization:
 
 1. Use the **blender** MCP server if configured (inspect before writing large bpy blocks).
-2. Require Blender to be open with the MCP add-on enabled; if connection fails, tell the user to start the add-on and check `~/.agents/config/cursor-blender-mcp.json`.
+2. Require Blender open with MCP bridge **running**; if connection fails, tell user to enable **Allow Online Access** and **Start MCP Bridge Server** in add-on prefs.
 3. Treat LLM-executed bpy as **destructive** — confirm before delete/apply-modifier/batch renames on production files.
 4. Prefer official Blender Lab docs at https://www.blender.org/lab/mcp-server/ when flavor is official.
 RULE_EOF
@@ -154,6 +164,7 @@ if $OFFICIAL; then
     "flavor": "official",
     "docs": "https://www.blender.org/lab/mcp-server/",
     "source": "https://projects.blender.org/lab/blender_mcp",
+    "addon_zip": "$ADDON_ZIP",
     "note": "Paste mcpServers into Cursor Settings → MCP. Blender 5.1+ with Lab add-on required."
   },
   "mcpServers": {
@@ -209,14 +220,19 @@ Done — ~/.agents:
   ~/.agents/config/cursor-blender-mcp.json
 $( $OFFICIAL && echo "  ~/.agents/blender_mcp/              (official MCP server)" )
 
-Next (manual):
+Blender add-on (manual, one-time):
 
-  1. Blender → install MCP add-on from https://www.blender.org/lab/mcp-server/
-     (drag zip into Blender twice, or add repo https://lab.blender.org/)
-  2. Enable add-on; optional: Start at launch
-  3. Cursor → Settings → MCP → paste "mcpServers" from:
+  1. Drag $ADDON_ZIP into Blender TWICE (repo, then add-on)
+     Docs: https://www.blender.org/lab/mcp-server/
+  2. Edit → Preferences → System → Network → Allow Online Access
+  3. Extensions → MCP → Preferences → Start MCP Bridge Server
+  4. Verify: lsof -i :9876
+
+Cursor:
+
+  1. Settings → MCP → paste "mcpServers" from:
      ~/.agents/config/cursor-blender-mcp.json
-  4. Quit and reopen Cursor; keep Blender running
+  2. Restart Cursor; keep Blender running with bridge started
 
-Docs: ./setup/blender-mcp/setup.md
+Full guide: $SETUP_DIR/setup.md
 EOF

@@ -1,72 +1,123 @@
-# blender-mcp setup (~/.agents)
+# blender-mcp setup
 
-**Repo:** https://github.com/ahujasid/blender-mcp
+Connect **Cursor** to a running **Blender 5.1+** session via [Blender Lab MCP](https://www.blender.org/lab/mcp-server/).
 
-Install under **`~/.agents`** so Cursor (and other agents that read `~/.agents/skills`) can control Blender via MCP.
+Three pieces work together:
 
-**Official (Blender Lab, recommended for Blender 5.1+):** https://www.blender.org/lab/mcp-server/  
-**Official source:** https://projects.blender.org/lab/blender_mcp
+| Piece | Where | Role |
+|---|---|---|
+| **Blender add-on** | Inside Blender | TCP bridge on `localhost:9876` — runs `bpy` code |
+| **MCP server** | Cursor (stdio) | Relays MCP tool calls → add-on |
+| **Cursor MCP config** | Cursor Settings | Launches the MCP server process |
+
+Official docs: https://www.blender.org/lab/mcp-server/  
+Source (MCP server): https://projects.blender.org/lab/blender_mcp
+
+## Repo layout
+
+```
+setup/blender-mcp/
+├── mcp-1.0.0.zip      # Blender Lab add-on (drag into Blender)
+├── setup.sh           # Installs MCP server + skill/rule/config → ~/.agents
+├── setup.md
+├── review.json
+└── review.md
+
+~/.agents/               # created by setup.sh
+├── blender_mcp/         # official MCP server (git clone)
+├── skills/blender-mcp/SKILL.md
+├── rules/blender-mcp.mdc
+└── config/cursor-blender-mcp.json
+```
+
+## Quick start (verified on Blender 5.1.2 + Cursor)
+
+### 1. MCP server + Cursor config
+
+```bash
+brew install uv          # if missing
+./setup/blender-mcp/setup.sh
+```
+
+Paste `mcpServers` from `~/.agents/config/cursor-blender-mcp.json` into **Cursor → Settings → MCP → Add new global MCP server**, then **restart Cursor**.
+
+### 2. Blender add-on (one-time)
+
+Add-on zip is bundled in this repo:
+
+`setup/blender-mcp/mcp-1.0.0.zip`
+
+(or download again from https://www.blender.org/lab/mcp-server/)
+
+1. Open **Blender 5.1+**
+2. **Drag & drop** `mcp-1.0.0.zip` into the Blender window **twice**
+   - First drop → adds Blender Lab extension repository
+   - Second drop → installs the **MCP** add-on
+3. **Edit → Preferences → Extensions** → enable **MCP**
+4. Open add-on **Preferences** (gear icon):
+   - Optional: enable **Auto Start**
+   - Default port: `9876`, host: `localhost`
+
+### 3. Enable network access (required)
+
+The add-on refuses to start without this:
+
+1. **Edit → Preferences → System → Network**
+2. Enable **Allow Online Access**
+3. Restart Blender if the checkbox was off before
+
+> This only grants permission for local socket/network use inside Blender — not sending your files anywhere. See the [security note](https://www.blender.org/lab/mcp-server/) on the official page.
+
+### 4. Start the bridge in Blender
+
+1. **Edit → Preferences → Extensions → MCP → Preferences**
+2. Click **Start MCP Bridge Server**
+3. Confirm status shows **Server is running**
+
+Check from terminal:
+
+```bash
+lsof -i :9876   # should list Blender
+```
+
+### 5. Verify end-to-end
+
+1. Blender open, bridge **running**
+2. Cursor restarted with MCP config
+3. In chat: *"List objects in my Blender scene"*
+
+Agent should call Blender MCP tools (`get_objects_summary`, `execute_blender_code`, …).
 
 ## Which stack?
 
 | | Official (Blender Lab) | Community (ahujasid) |
 |---|---|---|
 | Blender | **5.1+** | 3.0+ |
-| Addon | Blender Lab extension | `addon.py` from GitHub |
-| MCP server | clone → `~/.agents/blender_mcp/mcp` | `uvx blender-mcp` (PyPI) |
-| Extras | API docs in MCP, scene analysis | Sketchfab, Poly Haven, Hyper3D, viewport screenshots |
+| Add-on | `mcp-1.0.0.zip` / Lab repo | `addon.py` from GitHub |
+| MCP server | `~/.agents/blender_mcp/mcp` | `uvx blender-mcp` |
+| Default | **`setup.sh`** (no flags) | `setup.sh --community` |
 
-Default: **`--official`** (you have Blender 5.1.2). Use **`--community`** for the older popular addon.
+Default: **official** (Blender Lab).
 
-## Layout
+## Troubleshooting
 
-```
-~/.agents/
-├── blender_mcp/              # official MCP server (git clone, --official only)
-├── skills/blender-mcp/SKILL.md
-├── rules/blender-mcp.mdc
-└── config/cursor-blender-mcp.json   # paste into Cursor Settings → MCP
-```
+| Symptom | Fix |
+|---|---|
+| `Online access must be enabled…` | Preferences → System → Network → **Allow Online Access** |
+| `Cannot connect to Blender at localhost:9876` | Start bridge in add-on prefs; keep Blender open |
+| MCP tools missing in Cursor | Restart Cursor after adding MCP config |
+| Connection flaky | Only one MCP client at a time (Cursor *or* Claude Desktop) |
+| Checkbox greyed out | Blender launched with `--offline-mode` — reopen normally or use `--online-mode` |
 
-## Install
+## What MCP enables (vs external scripts)
 
-```bash
-./setup/blender-mcp/setup.sh              # official + ~/.agents skill/rule + MCP config snippet
-./setup/blender-mcp/setup.sh --community  # PyPI community server instead
-```
+- Edit the **open** `.blend` live — no reload
+- **Screenshot / render** viewport for visual feedback
+- **Inspect** scene hierarchy, materials, poly counts before writing `bpy`
+- Iterative modeling: measure → adjust → preview in one loop
 
-## Blender addon (manual, one-time)
-
-### Official (recommended)
-
-1. Open Blender 5.1+
-2. Download the add-on zip from https://www.blender.org/lab/mcp-server/
-3. Drag & drop into Blender **twice** (first adds Blender Lab repo, second installs the add-on)
-   - Or: Edit → Preferences → Extensions → add repo `https://lab.blender.org/` → install MCP add-on
-4. Enable the add-on; optional: **Start at launch** in add-on preferences
-
-### Community
-
-1. Download `addon.py` from https://github.com/ahujasid/blender-mcp/releases
-2. Blender → Edit → Preferences → Add-ons → Install → enable **Blender MCP**
-3. In the 3D View sidebar (N panel), open **BlenderMCP** and click **Connect**
-
-## Cursor MCP
-
-After `./setup/blender-mcp/setup.sh`, open `~/.agents/config/cursor-blender-mcp.json` and paste into **Cursor → Settings → MCP → Add new global MCP server**.
-
-Prerequisites on the Mac:
-
-- Blender running with the MCP add-on enabled
-- `uv` installed (`brew install uv`)
-- Only **one** MCP server instance (Cursor *or* Claude Desktop, not both)
-
-## Verify
-
-1. Start Blender, enable MCP add-on (server listening)
-2. Restart Cursor after adding MCP config
-3. In chat: *"List objects in my Blender scene"* — agent should call Blender MCP tools
+Example session: minigun model + beach environment + first-person camera — all driven through MCP in the active Blender session.
 
 ## Security
 
-Both stacks execute **LLM-generated Python inside Blender** with no sandbox. Use a VM or non-sensitive files. See https://www.blender.org/lab/mcp-server/
+LLM-generated Python runs **inside Blender without sandbox**. Use a VM or non-sensitive files. Details: https://www.blender.org/lab/mcp-server/
