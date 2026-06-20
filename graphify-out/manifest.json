@@ -1,22 +1,72 @@
 {
-  "build.sh": {
-    "mtime": 1781927307.755455,
-    "ast_hash": "2cb8ed68031b4f8601baa38ac21ccc10",
-    "semantic_hash": ""
+  "/Users/anhle/work-station/agents-setup/setup/deep-plan/review.json": {
+    "mtime": 1781929237.3473907,
+    "ast_hash": "6cb00047acd0a693509286466ae2daa4",
+    "semantic_hash": "6cb00047acd0a693509286466ae2daa4"
   },
-  "favicon.svg": {
+  "/Users/anhle/work-station/agents-setup/setup/deep-plan/setup.sh": {
+    "mtime": 1781929398.5679874,
+    "ast_hash": "9dcab41f7306a145cb7cf2c9b7029d00",
+    "semantic_hash": "9dcab41f7306a145cb7cf2c9b7029d00"
+  },
+  "/Users/anhle/work-station/agents-setup/setup/git-secret-scan/setup.sh": {
+    "mtime": 1781930580.3188334,
+    "ast_hash": "e3f6065e65bd7761d7c22e83ea2ffbaf",
+    "semantic_hash": "e3f6065e65bd7761d7c22e83ea2ffbaf"
+  },
+  "/Users/anhle/work-station/agents-setup/setup/graphify/setup.sh": {
+    "mtime": 1781928251.575984,
+    "ast_hash": "f1a9823ee9d5fe0409e16ef8b0bbf521",
+    "semantic_hash": "f1a9823ee9d5fe0409e16ef8b0bbf521"
+  },
+  "/Users/anhle/work-station/agents-setup/webloc.d/lib/common.sh": {
+    "mtime": 1781929707.7171261,
+    "ast_hash": "158553a098d517de62b884a4543c7c08",
+    "semantic_hash": "158553a098d517de62b884a4543c7c08"
+  },
+  "/Users/anhle/work-station/agents-setup/webloc.d/scripts/add.sh": {
+    "mtime": 1781928987.8045647,
+    "ast_hash": "6784c789e754194b6cf4b79a319ee60c",
+    "semantic_hash": "6784c789e754194b6cf4b79a319ee60c"
+  },
+  "/Users/anhle/work-station/agents-setup/webloc.d/scripts/build.sh": {
+    "mtime": 1781930392.5163493,
+    "ast_hash": "f352e1c28737a49f7e76f732e7a57e05",
+    "semantic_hash": "f352e1c28737a49f7e76f732e7a57e05"
+  },
+  "/Users/anhle/work-station/agents-setup/webloc.d/scripts/list.sh": {
+    "mtime": 1781928987.804554,
+    "ast_hash": "bc1f1672af384cc97e35750d7f6e88c6",
+    "semantic_hash": "bc1f1672af384cc97e35750d7f6e88c6"
+  },
+  "/Users/anhle/work-station/agents-setup/webloc.d/scripts/review.sh": {
+    "mtime": 1781929567.2407148,
+    "ast_hash": "87a5c7241440380f015e720f383c969e",
+    "semantic_hash": "87a5c7241440380f015e720f383c969e"
+  },
+  "/Users/anhle/work-station/agents-setup/webloc.d/scripts/search.sh": {
+    "mtime": 1781928987.8674233,
+    "ast_hash": "e23caad95699eaf63635b04870d0b9cd",
+    "semantic_hash": "e23caad95699eaf63635b04870d0b9cd"
+  },
+  "/Users/anhle/work-station/agents-setup/webloc.d/scripts/serve.sh": {
+    "mtime": 1781929555.4067278,
+    "ast_hash": "faf8a522f241b5e45bc7a8f8efb57dea",
+    "semantic_hash": "faf8a522f241b5e45bc7a8f8efb57dea"
+  },
+  "/Users/anhle/work-station/agents-setup/webloc.d/scripts/setup.sh": {
+    "mtime": 1781929554.3085406,
+    "ast_hash": "c9a68dc09750eb766417b8b1948e6feb",
+    "semantic_hash": "c9a68dc09750eb766417b8b1948e6feb"
+  },
+  "/Users/anhle/work-station/agents-setup/webloc.sh": {
+    "mtime": 1781929706.9023874,
+    "ast_hash": "056e1fbc9adfda6ee8d2c9d7382727bf",
+    "semantic_hash": "056e1fbc9adfda6ee8d2c9d7382727bf"
+  },
+  "/Users/anhle/work-station/agents-setup/favicon.svg": {
     "mtime": 1781926190.3588889,
     "ast_hash": "2898815260734c6b8e6374a719911140",
-    "semantic_hash": ""
-  },
-  "add-setup.sh": {
-    "mtime": 1781927289.912813,
-    "ast_hash": "63bb65db31b5931e2b71e33f1da46d62",
-    "semantic_hash": ""
-  },
-  "setup/graphify/setup.sh": {
-    "mtime": 1781927281.4604864,
-    "ast_hash": "01c346a243b6be65eae6a9924a7812e7",
-    "semantic_hash": ""
+    "semantic_hash": "2898815260734c6b8e6374a719911140"
   }
 }
