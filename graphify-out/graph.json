@@ -1,0 +1,183 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "build.sh",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "build",
+      "community": 0,
+      "norm_label": "build.sh"
+    },
+    {
+      "label": "build.sh script",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_build_sh__entry",
+      "community": 0,
+      "norm_label": "build.sh script"
+    },
+    {
+      "label": "fetch_github_repo()",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L20",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "build_fetch_github_repo",
+      "community": 0,
+      "norm_label": "fetch_github_repo()"
+    },
+    {
+      "label": "fetch_github_stars_html()",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L30",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "build_fetch_github_stars_html",
+      "community": 0,
+      "norm_label": "fetch_github_stars_html()"
+    },
+    {
+      "label": "extract_og_image()",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L44",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "build_extract_og_image",
+      "community": 0,
+      "norm_label": "extract_og_image()"
+    },
+    {
+      "label": "parse_github_repo()",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L53",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "build_parse_github_repo",
+      "community": 0,
+      "norm_label": "parse_github_repo()"
+    },
+    {
+      "label": "setup-graphify.sh",
+      "file_type": "code",
+      "source_file": "setup-graphify.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "setup_graphify",
+      "community": 1,
+      "norm_label": "setup-graphify.sh"
+    },
+    {
+      "label": "setup-graphify.sh script",
+      "file_type": "code",
+      "source_file": "setup-graphify.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_setup_graphify_sh__entry",
+      "community": 1,
+      "norm_label": "setup-graphify.sh script"
+    }
+  ],
+  "links": [
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "build",
+      "target": "build_extract_og_image",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "build",
+      "target": "build_fetch_github_repo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "build",
+      "target": "build_fetch_github_stars_html",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "build",
+      "target": "build_parse_github_repo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "build",
+      "target": "users_anhle_work_station_agents_setup_build_sh__entry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup-graphify.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "setup_graphify",
+      "target": "users_anhle_work_station_agents_setup_setup_graphify_sh__entry",
+      "confidence_score": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "579014e14fc2ea49a2b905a8ea99b8301bf296aa"
+}

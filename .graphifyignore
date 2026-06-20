@@ -1,0 +1,11 @@
+# Skip docs/weblocs/images for fast offline graph (code + shell only)
+*.webloc
+*.md
+*.png
+*.jpg
+*.webp
+*.gif
+.data/
+index.html
+openrouter-models.json
+.pixel-agents-demo/

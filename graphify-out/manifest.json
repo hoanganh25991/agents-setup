@@ -1,0 +1,12 @@
+{
+  "build.sh": {
+    "mtime": 1781925987.243677,
+    "ast_hash": "7f268dbda4b5f1bb8a1cb9243b69260e",
+    "semantic_hash": ""
+  },
+  "setup-graphify.sh": {
+    "mtime": 1781924892.2043262,
+    "ast_hash": "5255bdd6888d8511342cc02296ad9f64",
+    "semantic_hash": ""
+  }
+}
