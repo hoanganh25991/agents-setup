@@ -158,5 +158,15 @@
     "mtime": 1781971736.3979714,
     "ast_hash": "0e95fdbb09f2870286213d98c2150d1f",
     "semantic_hash": ""
+  },
+  ".lavish/database-in-deep.html": {
+    "mtime": 1781972090.7231162,
+    "ast_hash": "e153dfd4109155c3ca6f5121312bd744",
+    "semantic_hash": ""
+  },
+  "agents-skill.html": {
+    "mtime": 1781972109.3237615,
+    "ast_hash": "62a857eae1edce2dd447495ea36e9c65",
+    "semantic_hash": ""
   }
 }
