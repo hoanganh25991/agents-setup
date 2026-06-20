@@ -185,23 +185,18 @@
     "semantic_hash": ""
   },
   "setup/browser-game-test/mcp.servers.json": {
-    "mtime": 1781998217.575437,
-    "ast_hash": "ed94cac625cf401a645e9796afb77507",
+    "mtime": 1781998691.6262314,
+    "ast_hash": "c62753b2a3d1914900d1b1399a8e4d42",
     "semantic_hash": ""
   },
   "setup/browser-game-test/review.json": {
-    "mtime": 1781998229.638385,
-    "ast_hash": "49dd23521dfca0a6aeb1e042369a6a7a",
-    "semantic_hash": ""
-  },
-  "setup/browser-game-test/scripts/start-browser-tools.sh": {
-    "mtime": 1781998218.1397915,
-    "ast_hash": "b0e85b0cb612dc4ac1fbfa716014b2fb",
+    "mtime": 1781998696.9507194,
+    "ast_hash": "25b716a70c5e231835c21f948af2c66a",
     "semantic_hash": ""
   },
   "setup/browser-game-test/setup.sh": {
-    "mtime": 1781998225.6544342,
-    "ast_hash": "d2c21374cd1feb29d8b24c38ce315e00",
+    "mtime": 1781998696.7612433,
+    "ast_hash": "ca17ffcdc61e965ae50e1e8d45bb29fb",
     "semantic_hash": ""
   }
 }

@@ -1,16 +1,16 @@
 # Graph Report - agents-setup  (2026-06-21)
 
 ## Corpus Check
-- 33 files · ~19,292 words
+- 37 files · ~19,713 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 72 nodes · 63 edges · 21 communities (4 shown, 17 thin omitted)
+- 76 nodes · 65 edges · 23 communities (4 shown, 19 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7943f89e`
+- Built from commit: `4828c7d8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -36,6 +36,8 @@
 - [[_COMMUNITY_Community 18|Community 18]]
 - [[_COMMUNITY_Community 19|Community 19]]
 - [[_COMMUNITY_Community 20|Community 20]]
+- [[_COMMUNITY_Community 21|Community 21]]
+- [[_COMMUNITY_Community 22|Community 22]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `export-pptx.sh script` - 4 edges
@@ -55,7 +57,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (21 total, 17 thin omitted)
+## Communities (23 total, 19 thin omitted)
 
 ### Community 1 - "Build & Crawler"
 Cohesion: 0.23
@@ -74,12 +76,12 @@ Cohesion: 0.70
 Nodes (4): err(), info(), ok(), export-pptx.sh script
 
 ## Knowledge Gaps
-- **18 isolated node(s):** `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script` (+13 more)
+- **20 isolated node(s):** `start-browser-tools.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script` (+15 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What connects `setup.sh script`, `setup.sh script`, `setup.sh script` to the rest of the system?**
-  _18 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `start-browser-tools.sh script`, `setup.sh script`, `setup.sh script` to the rest of the system?**
+  _20 weakly-connected nodes found - possible documentation gaps or missing edges._

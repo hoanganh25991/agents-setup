@@ -4,34 +4,6 @@
   "graph": {},
   "nodes": [
     {
-      "label": "start-browser-tools.sh",
-      "file_type": "code",
-      "source_file": "setup/browser-game-test/scripts/start-browser-tools.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "file"
-      },
-      "_origin": "ast",
-      "id": "scripts_start_browser_tools",
-      "community": 22,
-      "norm_label": "start-browser-tools.sh"
-    },
-    {
-      "label": "start-browser-tools.sh script",
-      "file_type": "code",
-      "source_file": "setup/browser-game-test/scripts/start-browser-tools.sh",
-      "source_location": "L1",
-      "metadata": {
-        "language": "bash",
-        "kind": "bash_entrypoint"
-      },
-      "_origin": "ast",
-      "id": "users_anhle_work_station_agents_setup_setup_browser_game_test_scripts_start_browser_tools_sh__entry",
-      "community": 22,
-      "norm_label": "start-browser-tools.sh script"
-    },
-    {
       "label": "setup.sh",
       "file_type": "code",
       "source_file": "setup/browser-game-test/setup.sh",
@@ -1070,22 +1042,12 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "setup/browser-game-test/scripts/start-browser-tools.sh",
-      "source_location": "L1",
-      "weight": 1.0,
-      "source": "scripts_start_browser_tools",
-      "target": "users_anhle_work_station_agents_setup_setup_browser_game_test_scripts_start_browser_tools_sh__entry",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "setup/browser-game-test/setup.sh",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "browser_game_test_setup",
-      "target": "users_anhle_work_station_agents_setup_setup_browser_game_test_setup_sh__entry",
-      "confidence_score": 1.0
+      "target": "users_anhle_work_station_agents_setup_setup_browser_game_test_setup_sh__entry"
     },
     {
       "relation": "contains",
@@ -1731,5 +1693,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "4828c7d843d3c1d6c54198d714a5e8a54b46713e"
+  "built_at_commit": "35af4fc387d86a1e8aaa7d9228e93a2aff1f814a"
 }
