@@ -1,0 +1,18 @@
+{
+  "name": "remotion-skills",
+  "title": "Agent Skills | Remotion | Make videos programmatically",
+  "url": "https://www.remotion.dev/docs/ai/skills",
+  "domain": "remotion.dev",
+  "description": "Remotion maintains a list of Agent Skills that define best practices for working in Remotion projects.",
+  "favicon": "https://www.google.com/s2/favicons?domain=remotion.dev&sz=64",
+  "cached": "2026-06-20T03:09:32Z",
+  "image": null,
+  "images": [
+    "https://news.qiniu.com/upload/thumbnails/2026/w1600/021770862314372ae767af4c69fa8400a91dada77a1314dc397d60.jpeg",
+    "https://niksystemdesign.hashnode.dev/_next/image?url=https:%2F%2Fcdn.hashnode.com%2Fres%2Fhashnode%2Fimage%2Fupload%2Fv1769489693276%2F706cbfa0-e831-491d-8c51-3d9a7612e0b4.jpeg",
+    "https://pic1.zhimg.com/v2-5a667ab986e34eac4b87213cd48c50ee_r.jpg",
+    "https://www.remotion.dev/generated/articles-docs-ai-skills.png"
+  ],
+  "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=remotion-skills%20Remotion%20maintains%20a%20list%20of%20Agent%20Skills%20that%20define%20best%20practices%20for%20working%20in%20Remotion%20projects.",
+  "hasSetup": false
+}

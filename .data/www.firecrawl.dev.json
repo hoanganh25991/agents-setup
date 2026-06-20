@@ -1,0 +1,19 @@
+{
+  "name": "www.firecrawl.dev",
+  "title": "Firecrawl - The context API to search, scrape, and interact with the web at scale. 🔥",
+  "url": "https://www.firecrawl.dev",
+  "domain": "firecrawl.dev",
+  "description": "Firecrawl is the context API to search, scrape, and interact with the web at scale. Turn any source into clean Markdown or structured data your agents can ship with.",
+  "favicon": "https://www.google.com/s2/favicons?domain=firecrawl.dev&sz=64",
+  "cached": "2026-06-20T03:09:40Z",
+  "image": "https://www.firecrawl.dev/og.png",
+  "images": [
+    "http://www.hubwiz.com/blog/content/images/2024/11/firecrawl-turn-any-website-into-llm-ready-data.png",
+    "https://a.fsdn.com/con/app/proj/firecrawl.s/screenshots/1-3086c748.PNG/1000/auto/1",
+    "https://alphasec.io/content/images/2025/04/firecrawl.png",
+    "https://www.firecrawl.dev/og.png",
+    "https://www.raycast.com/api/extension-og?handle=firecrawl"
+  ],
+  "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=www.firecrawl.dev%20Firecrawl%20is%20the%20context%20API%20to%20search%2C%20scrape%2C%20and%20interact%20with%20the%20web%20at%20scale.%20Turn%20any%20source%20into%20clean%20Markdown%20or%20structured%20data%20your%20agents%20can%20ship%20with.",
+  "hasSetup": false
+}

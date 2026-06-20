@@ -1,0 +1,19 @@
+{
+  "name": "startups-rip",
+  "title": "Startups.RIP - Dead YC Startups, Alive Ideas",
+  "url": "https://startups.rip",
+  "domain": "startups.rip",
+  "description": "Research reports, rebuild plans, and technical specs for 1,700+ YC startups. Navigate the idea maze with lessons from the companies that came before you.",
+  "favicon": "https://www.google.com/s2/favicons?domain=startups.rip&sz=64",
+  "cached": "2026-06-20T03:09:35Z",
+  "image": "http://startups.rip/og-image-1200x630.png",
+  "images": [
+    "http://startups.rip/og-image-1200x630.png",
+    "https://images.startups.co.uk/wp-content/uploads/2026/03/Startup-company-1.jpg?width=414",
+    "https://ph-files.imgix.net/6af2f084-667d-476a-bece-48e6c88e4d23.jpeg?auto=compress",
+    "https://startups.rip/_next/image?url=%2Floopt-hero.jpg",
+    "https://startups.rip/_next/image?url=%2Fparse-hero.jpg"
+  ],
+  "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=startups-rip%20Research%20reports%2C%20rebuild%20plans%2C%20and%20technical%20specs%20for%201%2C700%2B%20YC%20startups.%20Navigate%20the%20idea%20maze%20with%20lessons%20from%20the%20companies%20that%20came%20before%20you.",
+  "hasSetup": false
+}

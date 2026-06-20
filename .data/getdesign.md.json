@@ -1,0 +1,19 @@
+{
+  "name": "getdesign.md",
+  "title": "getdesign.md — DESIGN.md collection for AI coding agents",
+  "url": "https://getdesign.md",
+  "domain": "getdesign.md",
+  "description": "Browse independent design system analyses from popular websites. Drop one into your project as design reference for your coding agent.",
+  "favicon": "https://www.google.com/s2/favicons?domain=getdesign.md&sz=64",
+  "cached": "2026-06-20T03:09:06Z",
+  "image": "https://getdesign.md/api/og/default",
+  "images": [
+    "https://cdn.getdesign.md/catalog/superlist/thumb.webp",
+    "https://getdesign.md/api/og/default",
+    "https://getdesign.md/avatars/kgsi.jpg",
+    "https://getdesign.md/avatars/obrunuaf.jpg",
+    "https://getdesign.md/avatars/qloog.jpg"
+  ],
+  "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=getdesign.md%20Browse%20independent%20design%20system%20analyses%20from%20popular%20websites.%20Drop%20one%20into%20your%20project%20as%20design%20reference%20for%20your%20coding%20agent.",
+  "hasSetup": false
+}

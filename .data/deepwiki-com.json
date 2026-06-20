@@ -1,0 +1,19 @@
+{
+  "name": "deepwiki-com",
+  "title": "DeepWiki | AI documentation you can talk to, for every repo",
+  "url": "https://deepwiki.com",
+  "domain": "deepwiki.com",
+  "description": "DeepWiki provides up-to-date documentation you can talk to, for every repo in the world. Think Deep Research for GitHub - powered by Devin.",
+  "favicon": "https://www.google.com/s2/favicons?domain=deepwiki.com&sz=64",
+  "cached": "2026-06-20T03:08:59Z",
+  "image": "image/png",
+  "images": [
+    "http://apifox.com/apiskills/content/images/2025/04/deepwiki-03.png",
+    "https://mintcdn.com/cognitionai/6KP06HA2_5RtjWxv/images/steerable-wiki-ui.png?fit=max",
+    "https://www.remote-mcp.com/_next/image?url=%2Fdeepwiki-hero.png",
+    "https://www.xugj520.cn/wp-content/uploads/2025/04/3dbf24b66ec342c883b1e585ae595c73tplv-tb4s082cfz-aigc_resize_2400_2400-1.webp",
+    "image/png"
+  ],
+  "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=deepwiki-com%20DeepWiki%20provides%20up-to-date%20documentation%20you%20can%20talk%20to%2C%20for%20every%20repo%20in%20the%20world.%20Think%20Deep%20Research%20for%20GitHub%20-%20powered%20by%20Devin.",
+  "hasSetup": false
+}

@@ -1,17 +1,22 @@
 {
   "build.sh": {
-    "mtime": 1781926644.9595451,
-    "ast_hash": "60372af6999a09e887079f39fb5e4d5b",
-    "semantic_hash": ""
-  },
-  "setup-graphify.sh": {
-    "mtime": 1781924892.2043262,
-    "ast_hash": "5255bdd6888d8511342cc02296ad9f64",
+    "mtime": 1781927307.755455,
+    "ast_hash": "2cb8ed68031b4f8601baa38ac21ccc10",
     "semantic_hash": ""
   },
   "favicon.svg": {
     "mtime": 1781926190.3588889,
     "ast_hash": "2898815260734c6b8e6374a719911140",
+    "semantic_hash": ""
+  },
+  "add-setup.sh": {
+    "mtime": 1781927289.912813,
+    "ast_hash": "63bb65db31b5931e2b71e33f1da46d62",
+    "semantic_hash": ""
+  },
+  "setup/graphify/setup.sh": {
+    "mtime": 1781927281.4604864,
+    "ast_hash": "01c346a243b6be65eae6a9924a7812e7",
     "semantic_hash": ""
   }
 }

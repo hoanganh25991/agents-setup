@@ -4,6 +4,48 @@
   "graph": {},
   "nodes": [
     {
+      "label": "add-setup.sh",
+      "file_type": "code",
+      "source_file": "add-setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "add_setup",
+      "community": 1,
+      "norm_label": "add-setup.sh"
+    },
+    {
+      "label": "add-setup.sh script",
+      "file_type": "code",
+      "source_file": "add-setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_add_setup_sh__entry",
+      "community": 1,
+      "norm_label": "add-setup.sh script"
+    },
+    {
+      "label": "list_missing()",
+      "file_type": "code",
+      "source_file": "add-setup.sh",
+      "source_location": "L15",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "add_setup_list_missing",
+      "community": 1,
+      "norm_label": "list_missing()"
+    },
+    {
       "label": "build.sh",
       "file_type": "code",
       "source_file": "build.sh",
@@ -35,7 +77,7 @@
       "label": "fetch_github_repo()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L21",
+      "source_location": "L22",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -49,7 +91,7 @@
       "label": "fetch_github_stars_html()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L31",
+      "source_location": "L32",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -63,7 +105,7 @@
       "label": "extract_og_image()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L45",
+      "source_location": "L46",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -77,7 +119,7 @@
       "label": "extract_page_images()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L54",
+      "source_location": "L55",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -91,7 +133,7 @@
       "label": "fetch_search_images()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L62",
+      "source_location": "L63",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -105,7 +147,7 @@
       "label": "collect_images_json()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L78",
+      "source_location": "L79",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -119,7 +161,7 @@
       "label": "google_images_url()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L96",
+      "source_location": "L97",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -130,10 +172,24 @@
       "norm_label": "google_images_url()"
     },
     {
+      "label": "attach_setup_data()",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L105",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "build_attach_setup_data",
+      "community": 0,
+      "norm_label": "attach_setup_data()"
+    },
+    {
       "label": "parse_github_repo()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L104",
+      "source_location": "L137",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -144,44 +200,85 @@
       "norm_label": "parse_github_repo()"
     },
     {
-      "label": "setup-graphify.sh",
+      "label": "setup.sh",
       "file_type": "code",
-      "source_file": "setup-graphify.sh",
+      "source_file": "setup/graphify/setup.sh",
       "source_location": "L1",
       "metadata": {
         "language": "bash",
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "setup_graphify",
-      "community": 1,
-      "norm_label": "setup-graphify.sh"
+      "id": "graphify_setup",
+      "community": 3,
+      "norm_label": "setup.sh"
     },
     {
-      "label": "setup-graphify.sh script",
+      "label": "setup.sh script",
       "file_type": "code",
-      "source_file": "setup-graphify.sh",
+      "source_file": "setup/graphify/setup.sh",
       "source_location": "L1",
       "metadata": {
         "language": "bash",
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "users_anhle_work_station_agents_setup_setup_graphify_sh__entry",
-      "community": 1,
-      "norm_label": "setup-graphify.sh script"
+      "id": "users_anhle_work_station_agents_setup_setup_graphify_setup_sh__entry",
+      "community": 3,
+      "norm_label": "setup.sh script"
     }
   ],
   "links": [
     {
       "relation": "defines",
       "confidence": "EXTRACTED",
+      "source_file": "add-setup.sh",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "add_setup",
+      "target": "add_setup_list_missing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "add-setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "add_setup",
+      "target": "users_anhle_work_station_agents_setup_add_setup_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "add-setup.sh",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "call",
+      "source": "users_anhle_work_station_agents_setup_add_setup_sh__entry",
+      "target": "add_setup_list_missing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "build",
+      "target": "build_attach_setup_data",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
       "source_file": "build.sh",
       "source_location": "L78",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "build",
-      "target": "build_collect_images_json",
-      "confidence_score": 1.0
+      "target": "build_collect_images_json"
     },
     {
       "relation": "defines",
@@ -199,9 +296,9 @@
       "source_file": "build.sh",
       "source_location": "L54",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "build",
-      "target": "build_extract_page_images",
-      "confidence_score": 1.0
+      "target": "build_extract_page_images"
     },
     {
       "relation": "defines",
@@ -229,9 +326,9 @@
       "source_file": "build.sh",
       "source_location": "L62",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "build",
-      "target": "build_fetch_search_images",
-      "confidence_score": 1.0
+      "target": "build_fetch_search_images"
     },
     {
       "relation": "defines",
@@ -239,9 +336,9 @@
       "source_file": "build.sh",
       "source_location": "L96",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "build",
-      "target": "build_google_images_url",
-      "confidence_score": 1.0
+      "target": "build_google_images_url"
     },
     {
       "relation": "defines",
@@ -267,12 +364,23 @@
       "relation": "calls",
       "confidence": "EXTRACTED",
       "source_file": "build.sh",
+      "source_location": "L290",
+      "weight": 1.0,
+      "context": "call",
+      "source": "users_anhle_work_station_agents_setup_build_sh__entry",
+      "target": "build_attach_setup_data",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
       "source_location": "L85",
       "weight": 1.0,
       "context": "call",
+      "confidence_score": 1.0,
       "source": "build_collect_images_json",
-      "target": "build_extract_page_images",
-      "confidence_score": 1.0
+      "target": "build_extract_page_images"
     },
     {
       "relation": "calls",
@@ -281,21 +389,21 @@
       "source_location": "L86",
       "weight": 1.0,
       "context": "call",
+      "confidence_score": 1.0,
       "source": "build_collect_images_json",
-      "target": "build_fetch_search_images",
-      "confidence_score": 1.0
+      "target": "build_fetch_search_images"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "setup-graphify.sh",
+      "source_file": "setup/graphify/setup.sh",
       "source_location": "L1",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "setup_graphify",
-      "target": "users_anhle_work_station_agents_setup_setup_graphify_sh__entry"
+      "source": "graphify_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_graphify_setup_sh__entry",
+      "confidence_score": 1.0
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "9c61e5ffc224c40326adcdb0bb5eb8a55dac0b74"
+  "built_at_commit": "defd75e95b93b0f10f8677cdb2a8555c76a19adb"
 }

@@ -1,0 +1,23 @@
+{
+  "name": "graphify",
+  "title": "GitHub - safishamsi/graphify: AI coding assistant skill (Claude Code, Codex, OpenCode, Cursor, Gemini CLI, and more). Turn any folder of code, SQL schemas, R scripts, shell scripts, docs, papers, images, or videos into a queryable knowledge graph. App code + database schema + infrastructure in one graph. · GitHub",
+  "url": "https://github.com/safishamsi/graphify",
+  "domain": "github.com",
+  "description": "AI coding assistant skill (Claude Code, Codex, OpenCode, Cursor, Gemini CLI, and more). Turn any folder of code, SQL schemas, R scripts, shell scripts, docs, papers, images, or videos into a queryable knowledge graph. App code + database schema + infrastructure in one graph. - safishamsi/graphify",
+  "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "cached": "2026-06-20T03:09:10Z",
+  "stars": 69585,
+  "image": "https://opengraph.githubassets.com/1/safishamsi/graphify",
+  "images": [
+    "https://assets.apidog.com/blog-next/2025/09/6826a6227b1fbd47034d1936_claude-code.webp",
+    "https://blog.promptlayer.com/content/images/2025/09/ChatGPT-Image-Sep-26--2025--11_55_57-AM.png",
+    "https://opengraph.githubassets.com/1/safishamsi/graphify",
+    "https://pbs.twimg.com/card_img/2041308851593748480/dBbhHHgN?format=jpg",
+    "https://toolhunter.cc/_next/image?url=https:%2F%2Fstatic.toolhunter.cc%2Fgraphify.png"
+  ],
+  "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=graphify%20AI%20coding%20assistant%20skill%20%28Claude%20Code%2C%20Codex%2C%20OpenCode%2C%20Cursor%2C%20Gemini%20CLI%2C%20and%20more%29.%20Turn%20any%20folder%20of%20code%2C%20SQL%20schemas%2C%20R%20scripts%2C%20shell%20scripts%2C%20docs%2C%20papers%2C%20images%2C%20or%20videos%20into%20a%20queryable%20knowledge%20graph.%20App%20code%20%2B%20database%20schema%20%2B%20infrastructure%20in%20one%20graph.%20-%20safishamsi/graphify",
+  "hasSetup": true,
+  "setupMd": "# Graphify setup (~/.agents only)\n\nInstall **only** under **`~/.agents`** — not Claude, not Cursor local.\n\n## Layout\n\n```\n~/.agents/\n├── skills/graphify/SKILL.md    # /graphify\n└── rules/graphify.mdc          # alwaysApply\n```\n\n## Install\n\n```bash\n./setup/graphify/setup.sh              # CLI + ~/.agents\n./setup/graphify/setup.sh --build      # + build graph for current repo (offline, code only)\n./setup/graphify/setup.sh --hooks      # + git hook to auto-rebuild after commit\n./setup/graphify/setup.sh --global-graph  # register graph in ~/.graphify/global.json\n```\n\n## Daily use\n\n**Chat:** `/graphify .` · `graphify query \"...\"` · `graphify path \"A\" \"B\"`\n\n**Terminal (offline):**\n```bash\ngraphify update . && graphify cluster-only .\nopen graphify-out/graph.html\n```\n\n**New repo:** run `/graphify .` or `./setup/graphify/setup.sh --build`, then commit `graphify-out/` so new sessions boot immediately.\n\n## Not installed here\n\n- `~/.claude/skills/`\n- `~/.cursor/rules/`\n- `<repo>/.cursor/rules/`\n",
+  "setupSh": "setup/graphify/setup.sh",
+  "setupPath": "setup/graphify/"
+}

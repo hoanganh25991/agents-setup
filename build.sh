@@ -7,6 +7,7 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WEBLOC_DIR="$SCRIPT_DIR/weblocs"
+SETUP_DIR="$SCRIPT_DIR/setup"
 CACHE_DIR="$SCRIPT_DIR/.data"
 JSON_FILE="$CACHE_DIR/bookmarks.json"
 OUTPUT_FILE="$SCRIPT_DIR/index.html"
@@ -98,6 +99,38 @@ google_images_url() {
     local enc
     enc=$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$query" 2>/dev/null || echo "$query")
     echo "https://www.google.com/search?tbm=isch&q=${enc}"
+}
+
+# Merge setup/<name>/ into bookmark cache JSON
+attach_setup_data() {
+    local cache_file="$1"
+    local name="$2"
+    local dir="$SETUP_DIR/$name"
+
+    if [[ ! -d "$dir" ]] || { [[ ! -f "$dir/setup.md" ]] && [[ ! -f "$dir/setup.sh" ]]; }; then
+        jq 'del(.hasSetup, .setupMd, .setupSh, .setupPath) | . + {hasSetup: false}' \
+            "$cache_file" > "${cache_file}.tmp" && mv "${cache_file}.tmp" "$cache_file"
+        return 1
+    fi
+
+    local sh_path="" setup_path="setup/${name}/"
+    [[ -f "$dir/setup.sh" ]] && sh_path="setup/${name}/setup.sh"
+
+    if [[ -f "$dir/setup.md" ]]; then
+        jq --arg sh "$sh_path" --arg path "$setup_path" --rawfile md "$dir/setup.md" \
+            '. + {
+                hasSetup: true,
+                setupMd: $md,
+                setupSh: (if ($sh|length)>0 then $sh else null end),
+                setupPath: $path
+            }' "$cache_file" > "${cache_file}.tmp"
+    else
+        jq --arg sh "$sh_path" --arg path "$setup_path" \
+            '. + {hasSetup: true, setupMd: "", setupSh: $sh, setupPath: $path}' \
+            "$cache_file" > "${cache_file}.tmp"
+    fi
+    mv "${cache_file}.tmp" "$cache_file"
+    return 0
 }
 
 # Parse GitHub owner/repo from URL; prints "owner repo" or empty
@@ -253,6 +286,10 @@ for file in "${webloc_files[@]}"; do
         echo "     ↳ Title: ${title:0:50}"
         [[ -n "$gh_owner" ]] && echo "     ↳ Stars: $stars"
     fi
+
+    if attach_setup_data "$cache_file" "$filename"; then
+        echo "     ↳ Setup: attached"
+    fi
 done
 
 echo ""
@@ -302,6 +339,20 @@ for cache_file in "$CACHE_DIR"/*.json; do
     enriched=$((enriched + 1))
 done
 [[ $enriched -gt 0 ]] && echo "  Enriched $enriched entries" || echo "  All entries have images"
+
+echo ""
+echo "⚙️  Attaching setup guides..."
+setup_count=0
+for cache_file in "$CACHE_DIR"/*.json; do
+    [[ "$(basename "$cache_file")" == "bookmarks.json" ]] && continue
+    name=$(jq -r '.name // empty' "$cache_file" 2>/dev/null || echo "")
+    [[ -z "$name" ]] && continue
+    if attach_setup_data "$cache_file" "$name"; then
+        echo "  ✓ $name"
+        setup_count=$((setup_count + 1))
+    fi
+done
+[[ $setup_count -gt 0 ]] && echo "  Attached $setup_count setup guide(s)" || echo "  No setup/ folders found"
 
 # Rebuild aggregate from individual caches (sorted later)
 data_file=$(mktemp)
@@ -361,7 +412,8 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         }
         .search-input,
         .repo-desc,
-        .review-modal-sub {
+        .review-modal-sub,
+        .setup-md {
             -webkit-user-select: text;
             user-select: text;
         }
@@ -629,6 +681,12 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             background: rgba(106, 155, 94, 0.12);
         }
         .review-pill-done:hover { border-color: var(--green); color: var(--green); }
+        .setup-pill {
+            flex-shrink: 0;
+            font-size: 0.85rem;
+            line-height: 1;
+            opacity: 0.9;
+        }
 
         /* Review modal / bottom sheet */
         .review-modal {
@@ -758,6 +816,55 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             scroll-snap-align: start;
         }
         .repo-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+        .setup-section {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(106, 155, 94, 0.4);
+            background: rgba(106, 155, 94, 0.08);
+        }
+        .setup-head {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+        .setup-md {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.72rem;
+            line-height: 1.5;
+            color: var(--text);
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 240px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(26, 22, 16, 0.45);
+            border: 1px solid var(--border);
+        }
+        .setup-cmd-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .setup-cmd {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+            background: rgba(26, 22, 16, 0.55);
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            word-break: break-all;
+        }
+        .setup-copy-btn { font-size: 0.7rem !important; padding: 5px 10px !important; }
+        .setup-files-link { font-size: 0.75rem; }
         .review-section-divider {
             display: flex;
             align-items: center;
@@ -1013,6 +1120,7 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
                 <div class="stat"><span class="stat-value" id="starTotal">0</span><span>total stars</span></div>
                 <div class="stat"><span class="stat-value" id="githubCount">0</span><span>GitHub repos</span></div>
                 <div class="stat"><span class="stat-value" id="reviewedCount">0</span><span>reviewed by me</span></div>
+                <div class="stat"><span class="stat-value" id="setupCount">0</span><span>with setup</span></div>
             </div>
             <p class="save-hint" id="saveHint">✓ Review saved locally</p>
         </header>
@@ -1151,6 +1259,30 @@ function getReviewPillHtml(item, extraClass = '') {
     return `<button type="button" class="${cls} ${extraClass}" data-action="review" title="${title}">${label}</button>`;
 }
 
+function getSetupPillHtml(item) {
+    if (!item.hasSetup) return '';
+    return `<span class="setup-pill" title="Setup guide available">⚙️</span>`;
+}
+
+function buildSetupDetailHtml(item) {
+    if (!item.hasSetup) return '';
+    const cmd = item.setupSh ? `./${item.setupSh}` : '';
+    const filesLink = item.setupPath
+        ? `<a href="${item.setupPath}setup.md" target="_blank" rel="noopener" class="repo-open-link setup-files-link">Open setup files ↗</a>`
+        : '';
+    return `
+        <div class="setup-section">
+            <div class="setup-head">⚙️ Setup</div>
+            ${item.setupMd ? `<pre class="setup-md">${escapeHtml(item.setupMd)}</pre>` : ''}
+            ${cmd ? `
+            <div class="setup-cmd-row">
+                <code class="setup-cmd">${escapeHtml(cmd)}</code>
+                <button type="button" class="card-btn setup-copy-btn">Copy cmd</button>
+            </div>` : ''}
+            ${filesLink}
+        </div>`;
+}
+
 let activeReviewItem = null;
 
 function getRepoImages(item) {
@@ -1193,6 +1325,7 @@ function buildRepoDetailHtml(item) {
             <div class="repo-gallery-section">
                 <a href="${googleUrl}" target="_blank" rel="noopener" class="repo-google-link">Search Google Images ↗</a>
             </div>`}
+            ${buildSetupDetailHtml(item)}
         </div>
         <div class="review-section-divider"><span>My review</span></div>`;
 }
@@ -1328,6 +1461,14 @@ function bindReviewModal(container, item) {
         }
         updateReview(item.name, { images, reviewed: true, reviewedAt: new Date().toISOString() });
     });
+
+    const cmd = item.setupSh ? `./${item.setupSh}` : '';
+    container.querySelector('.setup-copy-btn')?.addEventListener('click', async () => {
+        if (!cmd) return;
+        await navigator.clipboard.writeText(cmd);
+        const btn = container.querySelector('.setup-copy-btn');
+        if (btn) { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy cmd', 1500); }
+    });
 }
 
 function bindCardReviewActions(card, item) {
@@ -1369,6 +1510,7 @@ function createCard(item, index) {
         ? `<img src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'card-preview-fallback\\'>🔗</div>'">`
         : `<div class="card-preview-fallback">🔗</div>`;
     const pill = getReviewPillHtml(item, viewMode === 'grid' ? 'review-pill-grid' : '');
+    const setupPill = getSetupPillHtml(item);
 
     if (viewMode === 'list') {
         div.innerHTML = `
@@ -1378,6 +1520,7 @@ function createCard(item, index) {
                 <div class="card-description">${escapeHtml(item.description || domain)}</div>
             </div>
             <div class="list-gh-stars" title="GitHub stars">${ghLabel}</div>
+            ${setupPill}
             ${pill}
             <div class="list-actions">
                 <a href="${item.url}" target="_blank" rel="noopener" class="card-btn card-btn-open">Open</a>
@@ -1458,6 +1601,7 @@ function updateStats() {
     document.getElementById('starTotal').textContent = formatStars(data.reduce((s, d) => s + (d.stars || 0), 0)) || '0';
     document.getElementById('githubCount').textContent = data.filter(d => (d.stars || 0) > 0).length;
     document.getElementById('reviewedCount').textContent = Object.values(reviews).filter(r => r.reviewed).length;
+    document.getElementById('setupCount').textContent = data.filter(d => d.hasSetup).length;
     const latest = data.reduce((max, d) => d.cached > max ? d.cached : max, '');
     document.getElementById('buildTime').textContent = latest ? new Date(latest).toLocaleString() : new Date().toLocaleString();
 }

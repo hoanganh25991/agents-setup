@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Graphify bootstrap — chỉ cài vào ~/.agents (skill + rule).
 # Usage:
-#   ./setup-graphify.sh              # CLI + ~/.agents/skills + ~/.agents/rules
-#   ./setup-graphify.sh --build      # thêm: build graph repo hiện tại (offline, chỉ code)
-#   ./setup-graphify.sh --hooks      # thêm: auto-rebuild graph sau mỗi commit (repo hiện tại)
-#   ./setup-graphify.sh --global-graph  # đăng ký graph vào ~/.graphify/global.json
+#   ./setup/graphify/setup.sh              # CLI + ~/.agents/skills + ~/.agents/rules
+#   ./setup/graphify/setup.sh --build      # thêm: build graph repo hiện tại (offline, chỉ code)
+#   ./setup/graphify/setup.sh --hooks      # thêm: auto-rebuild graph sau mỗi commit (repo hiện tại)
+#   ./setup/graphify/setup.sh --global-graph  # đăng ký graph vào ~/.graphify/global.json
 
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 AGENTS="$HOME/.agents"
 BUILD=false
 HOOKS=false

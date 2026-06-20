@@ -13,10 +13,10 @@ Install **only** under **`~/.agents`** — not Claude, not Cursor local.
 ## Install
 
 ```bash
-./setup-graphify.sh              # CLI + ~/.agents
-./setup-graphify.sh --build      # + build graph for current repo (offline, code only)
-./setup-graphify.sh --hooks      # + git hook to auto-rebuild after commit
-./setup-graphify.sh --global-graph  # register graph in ~/.graphify/global.json
+./setup/graphify/setup.sh              # CLI + ~/.agents
+./setup/graphify/setup.sh --build      # + build graph for current repo (offline, code only)
+./setup/graphify/setup.sh --hooks      # + git hook to auto-rebuild after commit
+./setup/graphify/setup.sh --global-graph  # register graph in ~/.graphify/global.json
 ```
 
 ## Daily use
@@ -29,7 +29,7 @@ graphify update . && graphify cluster-only .
 open graphify-out/graph.html
 ```
 
-**New repo:** run `/graphify .` or `./setup-graphify.sh --build`, then commit `graphify-out/` so new sessions boot immediately.
+**New repo:** run `/graphify .` or `./setup/graphify/setup.sh --build`, then commit `graphify-out/` so new sessions boot immediately.
 
 ## Not installed here
 
