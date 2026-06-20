@@ -1,11 +1,12 @@
 #!/bin/bash
 
 # Webloc Visualizer Builder
-# Crawls URLs from .webloc files, caches content, builds .data/bookmarks.json + index.html
+# Crawls URLs from weblocs/*.webloc files, caches content, builds .data/bookmarks.json + index.html
 
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WEBLOC_DIR="$SCRIPT_DIR/weblocs"
 CACHE_DIR="$SCRIPT_DIR/.data"
 JSON_FILE="$CACHE_DIR/bookmarks.json"
 OUTPUT_FILE="$SCRIPT_DIR/index.html"
@@ -14,7 +15,7 @@ SERVE_URL="http://localhost/agents-setup/index.html"
 echo "🔗 Webloc Visualizer Builder"
 echo "============================"
 
-mkdir -p "$CACHE_DIR"
+mkdir -p "$CACHE_DIR" "$WEBLOC_DIR"
 
 # Fetch GitHub repo metadata via API; echoes JSON object or empty
 fetch_github_repo() {
@@ -61,8 +62,8 @@ parse_github_repo() {
     fi
 }
 
-echo "📁 Scanning for .webloc files..."
-webloc_files=($(find "$SCRIPT_DIR" -maxdepth 1 -name "*.webloc" -type f | sort))
+echo "📁 Scanning for .webloc files in weblocs/..."
+webloc_files=($(find "$WEBLOC_DIR" -maxdepth 1 -name "*.webloc" -type f | sort))
 
 total=${#webloc_files[@]}
 echo "📝 Found $total webloc files"
@@ -238,6 +239,8 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agents Setup — Webloc Visualizer</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.svg">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
@@ -487,134 +490,171 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             border-color: var(--border);
         }
         .card-btn-copy:hover { border-color: var(--green); color: var(--green); }
+        .card-btn-review {
+            background: transparent;
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+        }
+        .card-btn-review:hover { border-color: var(--green); color: var(--green); }
 
-        .card-reviewed { border-color: var(--green) !important; }
-        .card-reviewed .review-badge {
-            display: inline-flex;
+        .card-reviewed {
+            border-left: 3px solid var(--green);
+            background: rgba(106, 155, 94, 0.06);
         }
-        .review-badge {
-            display: none;
-            align-items: center;
-            gap: 4px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: var(--green);
-            background: rgba(106, 155, 94, 0.15);
-            border: 1px solid rgba(106, 155, 94, 0.35);
-            padding: 2px 8px;
+        .review-pill {
+            flex-shrink: 0;
+            min-width: 44px;
+            padding: 4px 10px;
             border-radius: 999px;
-            margin-left: 8px;
-            vertical-align: middle;
+            border: 1px solid var(--border);
+            background: rgba(26, 22, 16, 0.5);
+            color: var(--text-dim);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: all 0.15s;
         }
-        .review-panel {
-            border-top: 1px solid var(--border);
-            padding: 12px 16px;
-            background: rgba(26, 22, 16, 0.45);
-            cursor: default;
+        .review-pill:hover { border-color: var(--accent); color: var(--accent); }
+        .review-pill-na { opacity: 0.75; }
+        .review-pill-done {
+            color: var(--green);
+            border-color: rgba(106, 155, 94, 0.45);
+            background: rgba(106, 155, 94, 0.12);
         }
-        .review-panel:hover { background: rgba(26, 22, 16, 0.55); }
+        .review-pill-done:hover { border-color: var(--green); color: var(--green); }
+
+        /* Review modal / bottom sheet */
+        .review-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+        .review-modal.open {
+            pointer-events: auto;
+            opacity: 1;
+        }
+        .review-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 8, 6, 0.65);
+            backdrop-filter: blur(4px);
+        }
+        .review-modal-sheet {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .review-modal.open .review-modal-sheet { transform: translateY(0); }
+        @media (min-width: 640px) {
+            .review-modal { align-items: center; padding: 24px; }
+            .review-modal-sheet { border-radius: 16px; max-height: 85vh; transform: translateY(24px) scale(0.96); }
+            .review-modal.open .review-modal-sheet { transform: translateY(0) scale(1); }
+        }
+        .review-modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .review-modal-title { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+        .review-modal-sub { font-size: 0.78rem; color: var(--text-dim); margin-top: 4px; }
+        .review-modal-close {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .review-modal-close:hover { border-color: var(--accent); color: var(--text); }
         .review-row {
             display: flex;
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 8px;
+            margin-bottom: 14px;
         }
         .review-row:last-child { margin-bottom: 0; }
         .review-toggle {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             color: var(--text);
             cursor: pointer;
             user-select: none;
         }
-        .review-toggle input {
-            width: 16px;
-            height: 16px;
-            accent-color: var(--green);
-            cursor: pointer;
-        }
-        .my-rating-label {
-            font-size: 0.75rem;
-            color: var(--text-dim);
-            margin-right: 4px;
-        }
-        .star-picker {
-            display: inline-flex;
-            gap: 2px;
-        }
+        .review-toggle input { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; }
+        .my-rating-label { font-size: 0.8rem; color: var(--text-dim); }
+        .star-picker { display: inline-flex; gap: 4px; }
         .star-btn {
             background: none;
             border: none;
-            font-size: 1.1rem;
+            font-size: 1.5rem;
             color: var(--border);
             cursor: pointer;
             padding: 0 2px;
             line-height: 1;
             transition: color 0.15s, transform 0.15s;
         }
-        .star-btn:hover { transform: scale(1.15); color: var(--star); }
+        .star-btn:hover { transform: scale(1.12); color: var(--star); }
         .star-btn.active { color: var(--star); }
         .star-btn.hover-preview { color: rgba(232, 168, 48, 0.55); }
-        .review-time {
-            font-size: 0.72rem;
-            color: var(--text-dim);
-            font-style: italic;
-        }
-        .review-images {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
+        .review-time { font-size: 0.75rem; color: var(--text-dim); width: 100%; }
+        .review-images { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .review-image-thumb {
             position: relative;
-            width: 64px;
-            height: 64px;
+            width: 72px;
+            height: 72px;
             border-radius: 8px;
             overflow: hidden;
             border: 1px solid var(--border);
         }
-        .review-image-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        .review-image-thumb img { width: 100%; height: 100%; object-fit: cover; }
         .review-image-remove {
             position: absolute;
-            top: 2px;
-            right: 2px;
-            width: 18px;
-            height: 18px;
+            top: 3px; right: 3px;
+            width: 20px; height: 20px;
             border: none;
             border-radius: 50%;
-            background: rgba(26, 22, 16, 0.85);
+            background: rgba(26, 22, 16, 0.9);
             color: #f2ebe0;
-            font-size: 0.65rem;
+            font-size: 0.7rem;
             cursor: pointer;
-            line-height: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
         .add-image-btn {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 6px 12px;
-            border-radius: 8px;
+            gap: 6px;
+            padding: 10px 14px;
+            border-radius: 10px;
             border: 1px dashed var(--border);
-            font-size: 0.72rem;
+            font-size: 0.8rem;
             color: var(--text-dim);
             cursor: pointer;
-            transition: all 0.2s;
         }
-        .add-image-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
+        .add-image-btn:hover { border-color: var(--accent); color: var(--accent); }
         .add-image-btn input { display: none; }
         .save-hint {
             font-size: 0.7rem;
@@ -624,44 +664,94 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         }
         .save-hint.show { opacity: 1; }
 
-        /* List view */
+        /* List view — compact rows */
         .list-view {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .list-view .card {
-            display: grid;
-            grid-template-columns: 140px 1fr auto;
-            grid-template-rows: auto auto;
-            align-items: center;
-            border-radius: 12px;
-        }
-        .list-view .card:hover { transform: none; }
-        .list-view .card-preview { height: 80px; }
-        .list-view .review-panel { grid-column: 1 / -1; }
-        .list-view .card-body {
-            padding: 12px 16px;
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
-        .list-view .card-header { margin-bottom: 0; }
+        .list-view .card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            cursor: default;
+            overflow: visible;
+        }
+        .list-view .card:hover {
+            transform: none;
+            background: var(--card-hover);
+            box-shadow: none;
+        }
+        .list-view .card-preview,
+        .list-view .card-meta,
+        .list-view .card-body .card-header,
+        .list-view .card-url { display: none; }
+        .list-view .list-favicon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .list-view .list-favicon img { width: 18px; height: 18px; object-fit: contain; }
+        .list-view .card-body {
+            flex: 1;
+            min-width: 0;
+            padding: 0;
+            cursor: pointer;
+        }
+        .list-view .list-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
         .list-view .card-description {
+            font-size: 0.75rem;
+            color: var(--text-dim);
             -webkit-line-clamp: 1;
             min-height: auto;
-            margin-bottom: 0;
+            margin: 2px 0 0;
+            line-height: 1.35;
         }
-        .list-view .card-meta {
-            flex-direction: column;
-            align-items: flex-end;
-            padding: 12px 16px;
-            gap: 8px;
-        }
-        .list-view .stars-inline {
-            color: var(--star);
-            font-size: 0.85rem;
+        .list-view .list-gh-stars {
+            flex-shrink: 0;
+            font-size: 0.72rem;
             font-weight: 600;
+            color: var(--star);
+            min-width: 36px;
+            text-align: right;
+        }
+        .list-view .list-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .list-view .card-btn { padding: 5px 10px; font-size: 0.7rem; }
+        .list-view .card-btn-review {
+            background: transparent;
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+        }
+        .list-view .card-btn-review:hover { border-color: var(--green); color: var(--green); }
+
+        /* Grid view keeps preview cards */
+        .grid:not(.list-view) .list-favicon,
+        .grid:not(.list-view) .list-gh-stars,
+        .grid:not(.list-view) .list-actions,
+        .grid:not(.list-view) .list-title { display: none; }
+        .grid:not(.list-view) .review-pill-grid {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
         }
 
         .loading, .empty, .error {
@@ -683,11 +773,16 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         @media (max-width: 768px) {
             h1 { font-size: 2rem; }
             .grid { grid-template-columns: 1fr; }
-            .container { padding: 20px; }
+            .container { padding: 16px; }
             .view-toggle { margin-left: 0; width: 100%; }
             .view-btn { flex: 1; }
-            .list-view .card { grid-template-columns: 1fr; }
-            .list-view .card-preview { height: 120px; }
+            .list-view .card { padding: 8px 10px; gap: 8px; }
+            .list-view .list-gh-stars { display: none; }
+            .list-view .card-btn-open { display: none; }
+        }
+        @media (max-width: 420px) {
+            .list-view .card-btn-review { padding: 5px 8px; }
+            .review-pill { min-width: 36px; padding: 4px 7px; }
         }
     </style>
 </head>
@@ -736,10 +831,27 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             <p>No bookmarks found</p>
         </div>
     </div>
+
+    <div id="reviewModal" class="review-modal" aria-hidden="true">
+        <div class="review-modal-backdrop" onclick="closeReviewModal()"></div>
+        <div class="review-modal-sheet" role="dialog" aria-labelledby="reviewModalTitle">
+            <div class="review-modal-header">
+                <div>
+                    <div class="review-modal-title" id="reviewModalTitle">Review</div>
+                    <div class="review-modal-sub" id="reviewModalSub"></div>
+                </div>
+                <button type="button" class="review-modal-close" onclick="closeReviewModal()" aria-label="Close">✕</button>
+            </div>
+            <div id="reviewModalBody"></div>
+        </div>
+    </div>
     <script>
 const JSON_URL = '.data/bookmarks.json';
+const REVIEWS_URL = '.data/reviews.json';
+const REVIEWS_STORAGE_KEY = 'agents-setup-reviews';
 let data = [];
 let filtered = [];
+let reviews = {};
 let viewMode = localStorage.getItem('viewMode') || 'list';
 
 function formatStars(n) {
@@ -754,51 +866,284 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
+function getReview(name) {
+    return reviews[name] || { reviewed: false, rating: 0, reviewedAt: null, images: [] };
+}
+
+function mergeReviews(fromFile, fromLocal) {
+    const merged = { ...fromFile };
+    for (const [key, val] of Object.entries(fromLocal || {})) {
+        const existing = merged[key];
+        if (!existing || (val.reviewedAt || '') >= (existing.reviewedAt || '')) {
+            merged[key] = val;
+        }
+    }
+    return merged;
+}
+
+async function loadReviews() {
+    let fromFile = {};
+    let fromLocal = {};
+    try {
+        const res = await fetch(REVIEWS_URL + '?t=' + Date.now());
+        if (res.ok) fromFile = await res.json();
+    } catch (_) {}
+    try {
+        fromLocal = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || '{}');
+    } catch (_) {}
+    reviews = mergeReviews(fromFile, fromLocal);
+    localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviews));
+}
+
+function saveReviews() {
+    localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviews));
+    const hint = document.getElementById('saveHint');
+    if (hint) {
+        hint.classList.add('show');
+        clearTimeout(saveReviews._timer);
+        saveReviews._timer = setTimeout(() => hint.classList.remove('show'), 2000);
+    }
+    updateStats();
+}
+
+function updateReview(name, patch) {
+    const current = getReview(name);
+    reviews[name] = {
+        reviewed: patch.reviewed ?? current.reviewed,
+        rating: patch.rating ?? current.rating,
+        reviewedAt: patch.reviewedAt !== undefined ? patch.reviewedAt : current.reviewedAt,
+        images: patch.images ?? current.images
+    };
+    saveReviews();
+    refreshCard(name);
+    if (activeReviewItem?.name === name) renderReviewModal(activeReviewItem);
+}
+
+function refreshCard(name) {
+    const cards = document.querySelectorAll(`.card[data-name="${CSS.escape(name)}"]`);
+    const item = data.find(d => d.name === name);
+    if (!item || !cards.length) return;
+    cards.forEach(card => {
+        const idx = parseInt(card.dataset.index, 10);
+        card.replaceWith(createCard(item, idx));
+    });
+}
+
+function formatReviewTime(iso) {
+    if (!iso) return '';
+    return new Date(iso).toLocaleString();
+}
+
+function formatDisplayName(item) {
+    return (item.name || '').replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function getReviewPillHtml(item, extraClass = '') {
+    const r = getReview(item.name);
+    const hasRating = r.reviewed && r.rating > 0;
+    const label = hasRating ? `${r.rating}★` : 'NA';
+    const cls = hasRating ? 'review-pill review-pill-done' : 'review-pill review-pill-na';
+    const title = hasRating ? `Your rating: ${r.rating}/5` : 'Not reviewed — tap to review';
+    return `<button type="button" class="${cls} ${extraClass}" data-action="review" title="${title}">${label}</button>`;
+}
+
+let activeReviewItem = null;
+
+function buildReviewModalHtml(item) {
+    const r = getReview(item.name);
+    const starBtns = [1, 2, 3, 4, 5].map(n =>
+        `<button type="button" class="star-btn${r.rating >= n ? ' active' : ''}" data-rating="${n}">★</button>`
+    ).join('');
+    const imagesHtml = (r.images || []).map((src, i) =>
+        `<div class="review-image-thumb">
+            <img src="${src}" alt="Screenshot ${i + 1}">
+            <button type="button" class="review-image-remove" data-index="${i}">✕</button>
+        </div>`
+    ).join('');
+    const timeHtml = r.reviewedAt
+        ? `<div class="review-time">Last updated ${escapeHtml(formatReviewTime(r.reviewedAt))}</div>`
+        : '';
+
+    return `
+        <div class="review-row">
+            <label class="review-toggle">
+                <input type="checkbox" class="review-check" ${r.reviewed ? 'checked' : ''}>
+                Mark as reviewed
+            </label>
+        </div>
+        <div class="review-row">
+            <span class="my-rating-label">My rating</span>
+            <div class="star-picker">${starBtns}</div>
+        </div>
+        ${timeHtml}
+        <div class="review-row" style="margin-top:14px">
+            <div class="review-images">${imagesHtml}</div>
+            <label class="add-image-btn">
+                📷 Add screenshot
+                <input type="file" class="review-image-input" accept="image/*" multiple>
+            </label>
+        </div>`;
+}
+
+function openReviewModal(item) {
+    activeReviewItem = item;
+    document.getElementById('reviewModalTitle').textContent = formatDisplayName(item);
+    document.getElementById('reviewModalSub').textContent = item.description || item.url;
+    renderReviewModal(item);
+    const modal = document.getElementById('reviewModal');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeReviewModal() {
+    activeReviewItem = null;
+    const modal = document.getElementById('reviewModal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+function renderReviewModal(item) {
+    const body = document.getElementById('reviewModalBody');
+    body.innerHTML = buildReviewModalHtml(item);
+    bindReviewModal(body, item);
+}
+
+async function resizeImage(file, maxWidth = 900) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onerror = reject;
+            img.onload = () => {
+                const scale = Math.min(1, maxWidth / img.width);
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL('image/jpeg', 0.82));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+function bindReviewModal(container, item) {
+    const checkbox = container.querySelector('.review-check');
+    checkbox?.addEventListener('change', () => {
+        updateReview(item.name, {
+            reviewed: checkbox.checked,
+            reviewedAt: new Date().toISOString()
+        });
+    });
+
+    const starPicker = container.querySelector('.star-picker');
+    starPicker?.querySelectorAll('.star-btn').forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+            const hover = parseInt(btn.dataset.rating, 10);
+            starPicker.querySelectorAll('.star-btn').forEach((b, i) => {
+                b.classList.toggle('hover-preview', i < hover && !b.classList.contains('active'));
+            });
+        });
+        btn.addEventListener('mouseleave', () => {
+            starPicker.querySelectorAll('.star-btn').forEach(b => b.classList.remove('hover-preview'));
+        });
+        btn.addEventListener('click', () => {
+            updateReview(item.name, {
+                reviewed: true,
+                rating: parseInt(btn.dataset.rating, 10),
+                reviewedAt: new Date().toISOString()
+            });
+        });
+    });
+
+    container.querySelectorAll('.review-image-remove').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const images = [...getReview(item.name).images];
+            images.splice(parseInt(btn.dataset.index, 10), 1);
+            updateReview(item.name, { images, reviewedAt: new Date().toISOString() });
+        });
+    });
+
+    container.querySelector('.review-image-input')?.addEventListener('change', async (e) => {
+        const files = [...(e.target.files || [])];
+        e.target.value = '';
+        if (!files.length) return;
+        const images = [...getReview(item.name).images];
+        for (const file of files.slice(0, 5 - images.length)) {
+            try { images.push(await resizeImage(file)); } catch (_) {}
+        }
+        updateReview(item.name, { images, reviewed: true, reviewedAt: new Date().toISOString() });
+    });
+}
+
+function bindCardReviewActions(card, item) {
+    card.querySelectorAll('[data-action="review"]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openReviewModal(item);
+        });
+    });
+    card.querySelector('.card-btn-review')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openReviewModal(item);
+    });
+    card.querySelector('.card-body')?.addEventListener('click', (e) => {
+        if (viewMode === 'list' && !e.target.closest('a, button')) {
+            openReviewModal(item);
+        }
+    });
+}
+
 function createCard(item, index) {
     const div = document.createElement('div');
-    div.className = 'card';
+    const r = getReview(item.name);
+    const isReviewed = r.reviewed && r.rating > 0;
+    div.className = 'card' + (isReviewed ? ' card-reviewed' : '');
+    div.dataset.name = item.name;
+    div.dataset.index = index;
     div.style.animation = `fadeIn 0.35s ease both`;
     div.style.animationDelay = `${Math.min(index * 0.03, 0.5)}s`;
     div.dataset.search = `${item.name} ${item.title || ''} ${item.domain || ''} ${item.description || ''}`.toLowerCase();
 
-    const title = item.title || item.name;
+    const displayName = formatDisplayName(item);
     const domain = item.domain || (() => { try { return new URL(item.url).hostname.replace(/^www\./, ''); } catch { return ''; } })();
     const favicon = item.favicon || `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
     const shortUrl = item.url.length > 45 ? item.url.substring(0, 45) + '…' : item.url;
-    const stars = item.stars || 0;
-    const starsLabel = stars ? `⭐ ${formatStars(stars)}` : '';
+    const ghStars = item.stars || 0;
+    const ghLabel = ghStars ? formatStars(ghStars) : '—';
     const preview = item.image
         ? `<img src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'card-preview-fallback\\'>🔗</div>'">`
         : `<div class="card-preview-fallback">🔗</div>`;
+    const pill = getReviewPillHtml(item, viewMode === 'grid' ? 'review-pill-grid' : '');
 
     if (viewMode === 'list') {
         div.innerHTML = `
-            <div class="card-preview">${preview}${stars ? `<div class="stars-badge">${starsLabel}</div>` : ''}</div>
+            <div class="list-favicon"><img src="${favicon}" alt="" onerror="this.style.opacity='0.3'"></div>
             <div class="card-body">
-                <div class="card-header">
-                    <div class="favicon"><img src="${favicon}" alt="" onerror="this.style.opacity='0.3'"></div>
-                    <div class="card-info">
-                        <div class="card-title">${escapeHtml(title)}</div>
-                        <div class="card-domain">${escapeHtml(domain)}</div>
-                    </div>
-                </div>
-                <div class="card-description">${escapeHtml(item.description || '')}</div>
+                <div class="list-title">${escapeHtml(displayName)}</div>
+                <div class="card-description">${escapeHtml(item.description || domain)}</div>
             </div>
-            <div class="card-meta">
-                ${stars ? `<div class="stars-inline">${starsLabel}</div>` : ''}
-                <div class="card-actions">
-                    <a href="${item.url}" target="_blank" rel="noopener" class="card-btn card-btn-open" onclick="event.stopPropagation()">Open</a>
-                    <button class="card-btn card-btn-copy" onclick="event.stopPropagation(); copyUrl('${item.url.replace(/'/g, "\\'")}', this)">Copy</button>
-                </div>
-            </div>`;
+            <div class="list-gh-stars" title="GitHub stars">${ghLabel}</div>
+            ${pill}
+            <div class="list-actions">
+                <a href="${item.url}" target="_blank" rel="noopener" class="card-btn card-btn-open">Open</a>
+                <button type="button" class="card-btn card-btn-review">Review</button>
+            </div>
+            <div class="card-preview" hidden></div>
+            <div class="card-meta" hidden></div>`;
     } else {
         div.innerHTML = `
-            <div class="card-preview">${preview}${stars ? `<div class="stars-badge">${starsLabel}</div>` : ''}</div>
+            ${pill}
+            <div class="card-preview">${preview}${ghStars ? `<div class="stars-badge">⭐ ${ghLabel}</div>` : ''}</div>
             <div class="card-body">
                 <div class="card-header">
                     <div class="favicon"><img src="${favicon}" alt="" onerror="this.style.opacity='0.3'"></div>
                     <div class="card-info">
-                        <div class="card-title">${escapeHtml(title)}</div>
+                        <div class="card-title">${escapeHtml(displayName)}</div>
                         <div class="card-domain">${escapeHtml(domain)}</div>
                     </div>
                 </div>
@@ -806,14 +1151,19 @@ function createCard(item, index) {
                 <div class="card-meta">
                     <div class="card-url" title="${escapeHtml(item.url)}">${escapeHtml(shortUrl)}</div>
                     <div class="card-actions">
-                        <a href="${item.url}" target="_blank" rel="noopener" class="card-btn card-btn-open" onclick="event.stopPropagation()">Open</a>
-                        <button class="card-btn card-btn-copy" onclick="event.stopPropagation(); copyUrl('${item.url.replace(/'/g, "\\'")}', this)">Copy</button>
+                        <a href="${item.url}" target="_blank" rel="noopener" class="card-btn card-btn-open">Open</a>
+                        <button type="button" class="card-btn card-btn-review">Review</button>
                     </div>
                 </div>
             </div>`;
     }
 
-    div.onclick = (e) => { if (e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON') window.open(item.url, '_blank', 'noopener'); };
+    div.querySelector('.card-btn-copy')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        copyUrl(item.url, e.target);
+    });
+
+    bindCardReviewActions(div, item);
     return div;
 }
 
@@ -857,6 +1207,7 @@ function updateStats() {
     document.getElementById('totalCount').textContent = data.length;
     document.getElementById('starTotal').textContent = formatStars(data.reduce((s, d) => s + (d.stars || 0), 0)) || '0';
     document.getElementById('githubCount').textContent = data.filter(d => (d.stars || 0) > 0).length;
+    document.getElementById('reviewedCount').textContent = Object.values(reviews).filter(r => r.reviewed).length;
     const latest = data.reduce((max, d) => d.cached > max ? d.cached : max, '');
     document.getElementById('buildTime').textContent = latest ? new Date(latest).toLocaleString() : new Date().toLocaleString();
 }
@@ -867,6 +1218,7 @@ async function loadData() {
     document.getElementById('grid').style.display = 'none';
 
     try {
+        await loadReviews();
         const res = await fetch(JSON_URL + '?t=' + Date.now());
         if (!res.ok) throw new Error(res.statusText);
         data = await res.json();
@@ -901,6 +1253,36 @@ function exportJSON() {
     URL.revokeObjectURL(url);
 }
 
+function exportReviews() {
+    const blob = new Blob([JSON.stringify(reviews, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'reviews.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    alert('Saved reviews.json — copy to .data/reviews.json to persist across browsers.');
+}
+
+function importReviews(input) {
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            const imported = JSON.parse(reader.result);
+            reviews = mergeReviews(reviews, imported);
+            saveReviews();
+            render();
+            alert('Reviews imported successfully.');
+        } catch (_) {
+            alert('Invalid reviews JSON file.');
+        }
+    };
+    reader.readAsText(file);
+}
+
 async function copyAll() {
     if (!data.length) return;
     await navigator.clipboard.writeText(data.map(d => d.url).join('\n'));
@@ -908,6 +1290,7 @@ async function copyAll() {
 }
 
 loadData();
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReviewModal(); });
     </script>
 </body>
 </html>

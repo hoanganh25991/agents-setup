@@ -35,7 +35,7 @@
       "label": "fetch_github_repo()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L20",
+      "source_location": "L21",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -49,7 +49,7 @@
       "label": "fetch_github_stars_html()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L30",
+      "source_location": "L31",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -63,7 +63,7 @@
       "label": "extract_og_image()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L44",
+      "source_location": "L45",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -77,7 +77,7 @@
       "label": "parse_github_repo()",
       "file_type": "code",
       "source_file": "build.sh",
-      "source_location": "L53",
+      "source_location": "L54",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -123,9 +123,9 @@
       "source_file": "build.sh",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "build",
-      "target": "build_extract_og_image",
-      "confidence_score": 1.0
+      "target": "build_extract_og_image"
     },
     {
       "relation": "defines",
@@ -133,9 +133,9 @@
       "source_file": "build.sh",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "build",
-      "target": "build_fetch_github_repo",
-      "confidence_score": 1.0
+      "target": "build_fetch_github_repo"
     },
     {
       "relation": "defines",
@@ -143,9 +143,9 @@
       "source_file": "build.sh",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "build",
-      "target": "build_fetch_github_stars_html",
-      "confidence_score": 1.0
+      "target": "build_fetch_github_stars_html"
     },
     {
       "relation": "defines",
@@ -153,9 +153,9 @@
       "source_file": "build.sh",
       "source_location": "L53",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "build",
-      "target": "build_parse_github_repo",
-      "confidence_score": 1.0
+      "target": "build_parse_github_repo"
     },
     {
       "relation": "contains",
@@ -173,11 +173,11 @@
       "source_file": "setup-graphify.sh",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "setup_graphify",
-      "target": "users_anhle_work_station_agents_setup_setup_graphify_sh__entry",
-      "confidence_score": 1.0
+      "target": "users_anhle_work_station_agents_setup_setup_graphify_sh__entry"
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "579014e14fc2ea49a2b905a8ea99b8301bf296aa"
+  "built_at_commit": "bf0f553a6e34e580f3818ca49dd95d7480f84690"
 }

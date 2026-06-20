@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Agents Setup">
+  <rect width="32" height="32" rx="8" fill="#1a1610"/>
+  <path d="M8 6h12a2 2 0 0 1 2 2v18l-8-5-8 5V8a2 2 0 0 1 2-2z" fill="#d8722e"/>
+  <path d="M22 8h2a2 2 0 0 1 2 2v14.5l-3.2-2V10a2 2 0 0 0-2-2h-1.8z" fill="#6a9b5e" opacity="0.9"/>
+  <path d="M13.2 11.5 16 16.2l2.8-4.7 1.6.9L16 19l-4.4-6.6z" fill="#f2ebe0"/>
+  <circle cx="24" cy="8" r="3" fill="#e8a830"/>
+</svg>
