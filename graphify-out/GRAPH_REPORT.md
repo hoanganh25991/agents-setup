@@ -1,12 +1,18 @@
-# Graph Report - .  (2026-06-20)
+# Graph Report - agents-setup  (2026-06-20)
 
 ## Corpus Check
-- Corpus is ~10,461 words - fits in a single context window. You may not need a graph.
+- 15 files · ~11,464 words
+- Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 52 nodes · 48 edges · 13 communities (3 shown, 10 thin omitted)
+- 54 nodes · 49 edges · 14 communities (3 shown, 11 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
-- Token cost: 932 input · 225 output
+- Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `421b54b0`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - [[_COMMUNITY_Webloc Shared Library|Webloc Shared Library]]
@@ -22,6 +28,7 @@
 - [[_COMMUNITY_Search Command|Search Command]]
 - [[_COMMUNITY_Serve Command|Serve Command]]
 - [[_COMMUNITY_CLI Router|CLI Router]]
+- [[_COMMUNITY_Community 13|Community 13]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `review.sh script` - 4 edges
@@ -41,7 +48,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (13 total, 10 thin omitted)
+## Communities (14 total, 11 thin omitted)
 
 ### Community 1 - "Build & Crawler"
 Cohesion: 0.23
@@ -56,12 +63,12 @@ Cohesion: 0.83
 Nodes (3): create_setup(), list_missing(), setup.sh script
 
 ## Knowledge Gaps
-- **10 isolated node(s):** `setup.sh script`, `setup.sh script`, `setup.sh script`, `common.sh script`, `add.sh script` (+5 more)
+- **11 isolated node(s):** `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script`, `common.sh script` (+6 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What connects `setup.sh script`, `setup.sh script`, `setup.sh script` to the rest of the system?**
-  _10 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _11 weakly-connected nodes found - possible documentation gaps or missing edges._
