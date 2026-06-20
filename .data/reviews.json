@@ -7,5 +7,12 @@
     "images": [
       "setup/deep-plan/images/deep-plan-20260331-183841.jpg"
     ]
+  },
+  "blender-mcp": {
+    "reviewed": false,
+    "rating": 0,
+    "reviewedAt": null,
+    "notes": "",
+    "images": []
   }
 }
