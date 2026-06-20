@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# Graphify bootstrap — hiểu source nhanh, đổi session chat không cần đọc lại repo.
+# Graphify bootstrap — chỉ cài vào ~/.agents (skill + rule).
 # Usage:
-#   ./setup-graphify.sh              # global CLI + skill (~/.agents) + Cursor rule (repo hiện tại)
-#   ./setup-graphify.sh --build      # thêm: build graph offline (chỉ code, không tốn API)
-#   ./setup-graphify.sh --hooks      # thêm: auto-rebuild graph sau mỗi commit
-#   ./setup-graphify.sh --global-graph  # đăng ký graph vào ~/.graphify/global.json (cross-repo)
+#   ./setup-graphify.sh              # CLI + ~/.agents/skills + ~/.agents/rules
+#   ./setup-graphify.sh --build      # thêm: build graph repo hiện tại (offline, chỉ code)
+#   ./setup-graphify.sh --hooks      # thêm: auto-rebuild graph sau mỗi commit (repo hiện tại)
+#   ./setup-graphify.sh --global-graph  # đăng ký graph vào ~/.graphify/global.json
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+AGENTS="$HOME/.agents"
 BUILD=false
 HOOKS=false
 GLOBAL=false
@@ -19,13 +20,13 @@ for arg in "$@"; do
     --hooks) HOOKS=true ;;
     --global-graph) GLOBAL=true ;;
     -h|--help)
-      sed -n '2,8p' "$0"
+      sed -n '2,7p' "$0"
       exit 0
       ;;
   esac
 done
 
-echo "==> Graphify setup"
+echo "==> Graphify setup (~/.agents only)"
 
 if ! command -v uv >/dev/null 2>&1; then
   echo "Cần uv: curl -LsSf https://astral.sh/uv/install.sh | sh"
@@ -36,64 +37,81 @@ if ! command -v graphify >/dev/null 2>&1; then
   echo "    Cài graphifyy CLI..."
   uv tool install graphifyy
 else
-  echo "    graphify $(graphify --version 2>/dev/null || true) đã có"
+  echo "    $(graphify --version 2>/dev/null || echo graphify) đã có"
 fi
 
-echo "    Đăng ký skill (Claude + ~/.agents)..."
-graphify install >/dev/null
-mkdir -p "$HOME/.agents/skills"
-if [[ ! -d "$HOME/.agents/skills/graphify" ]]; then
-  cp -R "$HOME/.claude/skills/graphify" "$HOME/.agents/skills/graphify"
-  echo "    Skill -> ~/.agents/skills/graphify/"
-else
-  echo "    Skill ~/.agents/skills/graphify/ đã có"
+# Skill -> ~/.agents/skills/graphify/ (không đụng ~/.claude hay ~/.cursor)
+echo "    Skill -> ~/.agents/skills/graphify/"
+mkdir -p "$AGENTS/skills"
+TMPDIR_SKILL="$(mktemp -d)"
+(cd "$TMPDIR_SKILL" && graphify install --project --platform antigravity >/dev/null 2>&1)
+rm -rf "$AGENTS/skills/graphify"
+cp -R "$TMPDIR_SKILL/.agents/skills/graphify" "$AGENTS/skills/graphify"
+rm -rf "$TMPDIR_SKILL"
+
+# Rule -> ~/.agents/rules/graphify.mdc
+echo "    Rule  -> ~/.agents/rules/graphify.mdc"
+mkdir -p "$AGENTS/rules"
+cat > "$AGENTS/rules/graphify.mdc" <<'EOF'
+---
+description: graphify knowledge graph context
+alwaysApply: true
+---
+
+When `graphify-out/graph.json` exists in the current project, use the knowledge graph before exploring the codebase.
+
+**MANDATORY: Before using Read, Grep, Glob, or Bash to explore the codebase, you MUST run graphify first:**
+- `graphify query "<question>"` — scoped subgraph for any codebase or architecture question
+- `graphify path "<A>" "<B>"` — dependency path between two symbols
+- `graphify explain "<concept>"` — all nodes related to a concept
+
+This applies to YOU and to every subagent you spawn. Include this rule explicitly in every subagent prompt that involves code exploration. Do not skip graphify because files are "already known" or because you are executing a plan — the graph surfaces cross-file dependencies and INFERRED edges that grep and Read cannot find.
+
+Only use Read/Grep/Glob directly when:
+1. graphify has already oriented you and you need to modify or debug specific lines
+2. `graphify-out/graph.json` does not exist yet — run `/graphify .` or `graphify update . && graphify cluster-only .` first
+
+- If `graphify-out/wiki/index.md` exists, navigate it instead of reading raw files
+- Read `graphify-out/GRAPH_REPORT.md` only for broad architecture review when query/path/explain do not surface enough context
+- After modifying code files, run `graphify update .` to keep the graph current (AST-only, no API cost)
+EOF
+
+if $BUILD || $HOOKS || $GLOBAL; then
+  cd "$ROOT"
 fi
 
-cd "$ROOT"
-echo "    Cursor rule -> .cursor/rules/graphify.mdc"
-graphify cursor install
-
-if [[ ! -f "$ROOT/.graphifyignore" ]]; then
-  cat > "$ROOT/.graphifyignore" <<'EOF'
-# Chỉ index code cho graph offline nhanh; bỏ docs/assets nặng
+if $BUILD; then
+  if [[ ! -f "$ROOT/.graphifyignore" ]]; then
+    cat > "$ROOT/.graphifyignore" <<'EOF'
 node_modules/
 dist/
 build/
 .data/
 *.webloc
 EOF
-  echo "    Tạo .graphifyignore mặc định"
-fi
-
-if $BUILD; then
+  fi
   echo "    Build graph (AST only, offline)..."
   graphify update . --force
   graphify cluster-only .
-  echo "    graphify-out/ sẵn sàng — commit để session mới boot ngay"
 fi
 
 if $HOOKS; then
-  echo "    Git hooks (auto-rebuild sau commit)..."
+  echo "    Git hooks (repo hiện tại)..."
   graphify hook install
 fi
 
 if $GLOBAL && [[ -f "$ROOT/graphify-out/graph.json" ]]; then
-  REPO_NAME="$(basename "$ROOT")"
-  graphify global add "$ROOT/graphify-out/graph.json" "$REPO_NAME"
+  graphify global add "$ROOT/graphify-out/graph.json" "$(basename "$ROOT")"
   graphify global list
 fi
 
 cat <<EOF
 
-Done.
+Done — chỉ ~/.agents:
 
-Trong Cursor chat mới (session mới):
-  1. Rule graphify.mdc tự load (alwaysApply) — agent query graph trước khi grep/read
-  2. graphify query "<câu hỏi>" — tra graph nhanh từ terminal
-  3. Mở graphify-out/graph.html — xem map trực quan
+  ~/.agents/skills/graphify/SKILL.md   (/graphify)
+  ~/.agents/rules/graphify.mdc         (alwaysApply)
 
-Lần đầu repo mới: gõ /graphify . trong chat (cần model cho docs/PDF).
-Chỉ code: graphify update . && graphify cluster-only .
-
-Commit graphify-out/ + .cursor/rules/graphify.mdc để team/session mới không rebuild.
+Per repo: /graphify . hoặc graphify update . && graphify cluster-only .
+Commit graphify-out/ để session mới boot ngay.
 EOF

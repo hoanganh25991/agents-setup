@@ -50,6 +50,56 @@ extract_og_image() {
         | head -1 | tr -d '\r\n'
 }
 
+# Extract image URLs from crawled HTML
+extract_page_images() {
+    local html="$1"
+    echo "$html" | grep -oE 'https?://[a-zA-Z0-9./_%-]+\.(jpg|jpeg|png|webp|gif)([?#][^"'\''<> ]*)?' \
+        | grep -viE '(avatar|icon|logo|badge|emoji|1x1|spacer|sprite|button)' \
+        | sort -u | head -8
+}
+
+# Fetch reference images via web image search (Bing; Google blocks headless fetch)
+fetch_search_images() {
+    local query="$1"
+    local max="${2:-4}"
+    [[ -z "$query" ]] && return
+    sleep 0.4
+    local enc
+    enc=$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$query" 2>/dev/null || echo "$query")
+    curl -sL --max-time 15 \
+        -H "User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36" \
+        "https://www.bing.com/images/search?q=${enc}&qft=+filterui:photo-photo" 2>/dev/null \
+        | grep -oE 'murl&quot;:&quot;(https?://[^&]+)' \
+        | sed 's/murl&quot;:&quot;//' \
+        | head -n "$max"
+}
+
+# Build deduplicated images JSON array from primary, page HTML, and search
+collect_images_json() {
+    local primary="$1"
+    local html="$2"
+    local search_query="$3"
+    local tmp
+    tmp=$(mktemp)
+    [[ -n "$primary" ]] && echo "$primary" >> "$tmp"
+    extract_page_images "$html" >> "$tmp" 2>/dev/null || true
+    fetch_search_images "$search_query" 4 >> "$tmp" 2>/dev/null || true
+    sort -u "$tmp" | grep -v '^$' | head -8 > "${tmp}.sorted"
+    rm -f "$tmp"
+    {
+        [[ -n "$primary" ]] && echo "$primary"
+        cat "${tmp}.sorted" 2>/dev/null
+    } | awk '!seen[$0]++' | head -8 | jq -R . | jq -s .
+    rm -f "${tmp}.sorted"
+}
+
+google_images_url() {
+    local query="$1"
+    local enc
+    enc=$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$query" 2>/dev/null || echo "$query")
+    echo "https://www.google.com/search?tbm=isch&q=${enc}"
+}
+
 # Parse GitHub owner/repo from URL; prints "owner repo" or empty
 parse_github_repo() {
     local url="$1"
@@ -96,7 +146,17 @@ for file in "${webloc_files[@]}"; do
                 image="https://opengraph.githubassets.com/1/${gh_owner}/${gh_repo}"
                 current_stars=$(echo "$cached" | jq -r '.stars // 0')
                 if (( current_stars > 0 )); then
-                    cached=$(echo "$cached" | jq --arg image "$image" '.image = $image')
+                    search_query="${filename} $(echo "$cached" | jq -r '.description // empty')"
+                    images_json=$(echo "$cached" | jq -r '.images // []')
+                    if [[ "$images_json" == "[]" || -z "$images_json" ]]; then
+                        images_json=$(collect_images_json "$image" "" "$search_query")
+                    fi
+                    google_url=$(google_images_url "$search_query")
+                    cached=$(echo "$cached" | jq \
+                        --arg image "$image" \
+                        --argjson images "$images_json" \
+                        --arg googleImagesUrl "$google_url" \
+                        '.image = $image | .images = $images | .googleImagesUrl = $googleImagesUrl')
                 else
                     api_response=$(fetch_github_repo "$gh_owner" "$gh_repo")
                     stars=$(echo "$api_response" | jq -r '.stargazers_count // empty' 2>/dev/null)
@@ -170,6 +230,10 @@ for file in "${webloc_files[@]}"; do
             fi
         fi
 
+        search_query="${filename} ${description}"
+        images_json=$(collect_images_json "$image" "$html" "$search_query")
+        google_url=$(google_images_url "$search_query")
+
         jq -n \
             --arg name "$filename" \
             --arg title "$title" \
@@ -178,9 +242,11 @@ for file in "${webloc_files[@]}"; do
             --arg description "$description" \
             --arg favicon "$favicon" \
             --arg image "$image" \
+            --argjson images "$images_json" \
+            --arg googleImagesUrl "$google_url" \
             --argjson stars "$stars" \
             --arg cached "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            '{name:$name,title:$title,url:$url,domain:$domain,description:$description,favicon:$favicon,image:$image,stars:$stars,cached:$cached}' \
+            '{name:$name,title:$title,url:$url,domain:$domain,description:$description,favicon:$favicon,image:$image,images:$images,googleImagesUrl:$googleImagesUrl,stars:$stars,cached:$cached}' \
             > "$cache_file"
 
         cached=$(cat "$cache_file")
@@ -213,6 +279,29 @@ for cache_file in "$CACHE_DIR"/*.json; do
     fi
 done
 [[ $repaired -gt 0 ]] && echo "  Repaired $repaired entries" || echo "  Nothing to repair"
+
+echo ""
+echo "🖼  Enriching repo images..."
+enriched=0
+for cache_file in "$CACHE_DIR"/*.json; do
+    [[ "$(basename "$cache_file")" == "bookmarks.json" ]] && continue
+    img_count=$(jq -r '.images // [] | length' "$cache_file" 2>/dev/null || echo "0")
+    if [[ "$img_count" -ge 2 ]]; then continue; fi
+    name=$(jq -r '.name // empty' "$cache_file")
+    desc=$(jq -r '.description // empty' "$cache_file")
+    primary=$(jq -r '.image // empty' "$cache_file")
+    url=$(jq -r '.url // empty' "$cache_file")
+    search_query="${name} ${desc}"
+    [[ -z "$primary" && -n "$url" ]] && primary=$(extract_og_image "$(curl -sL --max-time 12 -A "Mozilla/5.0" "$url" 2>/dev/null || echo "")")
+    images_json=$(collect_images_json "$primary" "" "$search_query")
+    google_url=$(google_images_url "$search_query")
+    jq --arg image "$primary" --argjson images "$images_json" --arg googleImagesUrl "$google_url" \
+        '.image = (if ($image|length)>0 then $image else .image end) | .images = $images | .googleImagesUrl = $googleImagesUrl' \
+        "$cache_file" > "${cache_file}.tmp" && mv "${cache_file}.tmp" "$cache_file"
+    echo "  ✓ $name: $(echo "$images_json" | jq 'length') images"
+    enriched=$((enriched + 1))
+done
+[[ $enriched -gt 0 ]] && echo "  Enriched $enriched entries" || echo "  All entries have images"
 
 # Rebuild aggregate from individual caches (sorted later)
 data_file=$(mktemp)
@@ -321,8 +410,11 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
         }
+        .btn-icon { line-height: 1; flex-shrink: 0; }
+        .btn-label { line-height: 1.2; }
         .btn:hover { transform: translateY(-2px); }
         .btn-primary {
             background: linear-gradient(135deg, var(--accent), #c45a20);
@@ -390,6 +482,7 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             background: linear-gradient(135deg, #3d2e1e, #2a3d28);
             overflow: hidden;
             position: relative;
+            cursor: pointer;
         }
         .card-preview img {
             width: 100%;
@@ -421,7 +514,7 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             align-items: center;
             gap: 4px;
         }
-        .card-body { padding: 20px; }
+        .card-body { padding: 20px; cursor: pointer; }
         .card-header {
             display: flex;
             gap: 12px;
@@ -549,8 +642,8 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         .review-modal-sheet {
             position: relative;
             width: 100%;
-            max-width: 480px;
-            max-height: 90vh;
+            max-width: 560px;
+            max-height: 92vh;
             overflow-y: auto;
             background: var(--card);
             border: 1px solid var(--border);
@@ -588,6 +681,96 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             flex-shrink: 0;
         }
         .review-modal-close:hover { border-color: var(--accent); color: var(--text); }
+
+        .repo-detail { margin-bottom: 16px; }
+        .repo-hero {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #3d2e1e, #2a3d28);
+            margin-bottom: 12px;
+        }
+        .repo-hero img { width: 100%; height: 100%; object-fit: cover; }
+        .repo-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .repo-gh-stars { font-size: 0.8rem; font-weight: 600; color: var(--star); }
+        .repo-open-link, .repo-google-link {
+            font-size: 0.75rem;
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .repo-open-link:hover, .repo-google-link:hover { color: var(--accent); }
+        .repo-desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+        .repo-gallery-section { margin-top: 4px; }
+        .repo-gallery-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .repo-gallery-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-dim);
+        }
+        .repo-gallery-grid {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scroll-snap-type: x mandatory;
+        }
+        .repo-gallery-item {
+            flex: 0 0 120px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            scroll-snap-align: start;
+        }
+        .repo-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+        .review-section-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0 14px;
+            color: var(--text-dim);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .review-section-divider::before,
+        .review-section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        .my-screenshots-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
         .review-row {
             display: flex;
             align-items: center;
@@ -774,8 +957,16 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             h1 { font-size: 2rem; }
             .grid { grid-template-columns: 1fr; }
             .container { padding: 16px; }
-            .view-toggle { margin-left: 0; width: 100%; }
-            .view-btn { flex: 1; }
+            .controls { gap: 8px; }
+            .btn, .view-btn {
+                padding: 10px 12px;
+                min-width: 44px;
+                min-height: 44px;
+            }
+            .btn-label { display: none; }
+            .btn-icon { font-size: 1.15rem; }
+            .view-toggle { margin-left: auto; width: auto; flex-shrink: 0; }
+            .view-btn { flex: 0; }
             .list-view .card { padding: 8px 10px; gap: 8px; }
             .list-view .list-gh-stars { display: none; }
             .list-view .card-btn-open { display: none; }
@@ -793,15 +984,15 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             <p class="subtitle">Curated agent tools &amp; repos — sorted by GitHub stars</p>
             <p class="last-built">Data loaded: <span id="buildTime">—</span></p>
             <div class="controls">
-                <button class="btn btn-primary" onclick="reloadData()">🔄 Reload</button>
-                <button class="btn btn-secondary" onclick="exportJSON()">📤 Export JSON</button>
-                <button class="btn btn-secondary" onclick="exportReviews()">💾 Save Reviews</button>
-                <button class="btn btn-secondary" onclick="document.getElementById('importReviewsInput').click()">📥 Import Reviews</button>
+                <button class="btn btn-primary" onclick="reloadData()" aria-label="Reload"><span class="btn-icon">🔄</span><span class="btn-label">Reload</span></button>
+                <button class="btn btn-secondary" onclick="exportJSON()" aria-label="Export JSON"><span class="btn-icon">📤</span><span class="btn-label">Export JSON</span></button>
+                <button class="btn btn-secondary" onclick="exportReviews()" aria-label="Save Reviews"><span class="btn-icon">💾</span><span class="btn-label">Save Reviews</span></button>
+                <button class="btn btn-secondary" onclick="document.getElementById('importReviewsInput').click()" aria-label="Import Reviews"><span class="btn-icon">📥</span><span class="btn-label">Import Reviews</span></button>
                 <input type="file" id="importReviewsInput" accept="application/json,.json" style="display:none" onchange="importReviews(this)">
-                <button class="btn btn-secondary" onclick="copyAll()">📋 Copy All URLs</button>
+                <button class="btn btn-secondary" onclick="copyAll()" aria-label="Copy All URLs"><span class="btn-icon">📋</span><span class="btn-label">Copy All URLs</span></button>
                 <div class="view-toggle">
-                    <button class="view-btn" id="gridViewBtn" onclick="setView('grid')">⊞ Grid</button>
-                    <button class="view-btn active" id="listViewBtn" onclick="setView('list')">☰ List</button>
+                    <button class="view-btn" id="gridViewBtn" onclick="setView('grid')" aria-label="Grid view"><span class="btn-icon">⊞</span><span class="btn-label">Grid</span></button>
+                    <button class="view-btn active" id="listViewBtn" onclick="setView('list')" aria-label="List view"><span class="btn-icon">☰</span><span class="btn-label">List</span></button>
                 </div>
             </div>
             <div class="stats">
@@ -949,6 +1140,50 @@ function getReviewPillHtml(item, extraClass = '') {
 
 let activeReviewItem = null;
 
+function getRepoImages(item) {
+    const imgs = [];
+    const seen = new Set();
+    const add = (u) => { if (u && !seen.has(u)) { seen.add(u); imgs.push(u); } };
+    add(item.image);
+    (item.images || []).forEach(add);
+    return imgs;
+}
+
+function buildRepoDetailHtml(item) {
+    const imgs = getRepoImages(item);
+    const hero = item.image || imgs[0] || '';
+    const gh = item.stars ? `⭐ ${formatStars(item.stars)} on GitHub` : '';
+    const googleUrl = item.googleImagesUrl
+        || `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(formatDisplayName(item) + ' ' + (item.description || '').slice(0, 50))}`;
+    const gallery = imgs.map(src =>
+        `<a href="${src}" target="_blank" rel="noopener" class="repo-gallery-item">
+            <img src="${src}" alt="" loading="lazy" onerror="this.parentElement.remove()">
+        </a>`
+    ).join('');
+
+    return `
+        <div class="repo-detail">
+            ${hero ? `<div class="repo-hero"><img src="${escapeHtml(hero)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ''}
+            <div class="repo-meta-row">
+                ${gh ? `<span class="repo-gh-stars">${gh}</span>` : '<span></span>'}
+                <a href="${item.url}" target="_blank" rel="noopener" class="repo-open-link">Open repo ↗</a>
+            </div>
+            <p class="repo-desc">${escapeHtml(item.description || item.title || item.url)}</p>
+            ${imgs.length ? `
+            <div class="repo-gallery-section">
+                <div class="repo-gallery-head">
+                    <span class="repo-gallery-label">Reference images</span>
+                    <a href="${googleUrl}" target="_blank" rel="noopener" class="repo-google-link">Google Images ↗</a>
+                </div>
+                <div class="repo-gallery-grid">${gallery}</div>
+            </div>` : `
+            <div class="repo-gallery-section">
+                <a href="${googleUrl}" target="_blank" rel="noopener" class="repo-google-link">Search Google Images ↗</a>
+            </div>`}
+        </div>
+        <div class="review-section-divider"><span>My review</span></div>`;
+}
+
 function buildReviewModalHtml(item) {
     const r = getReview(item.name);
     const starBtns = [1, 2, 3, 4, 5].map(n =>
@@ -965,6 +1200,7 @@ function buildReviewModalHtml(item) {
         : '';
 
     return `
+        ${buildRepoDetailHtml(item)}
         <div class="review-row">
             <label class="review-toggle">
                 <input type="checkbox" class="review-check" ${r.reviewed ? 'checked' : ''}>
@@ -976,7 +1212,8 @@ function buildReviewModalHtml(item) {
             <div class="star-picker">${starBtns}</div>
         </div>
         ${timeHtml}
-        <div class="review-row" style="margin-top:14px">
+        <div class="my-screenshots-label">My screenshots</div>
+        <div class="review-row">
             <div class="review-images">${imagesHtml}</div>
             <label class="add-image-btn">
                 📷 Add screenshot
@@ -988,7 +1225,7 @@ function buildReviewModalHtml(item) {
 function openReviewModal(item) {
     activeReviewItem = item;
     document.getElementById('reviewModalTitle').textContent = formatDisplayName(item);
-    document.getElementById('reviewModalSub').textContent = item.description || item.url;
+    document.getElementById('reviewModalSub').textContent = item.domain || item.url;
     renderReviewModal(item);
     const modal = document.getElementById('reviewModal');
     modal.classList.add('open');
@@ -1081,6 +1318,9 @@ function bindReviewModal(container, item) {
 }
 
 function bindCardReviewActions(card, item) {
+    const openDetail = (e) => {
+        if (!e.target.closest('a, button')) openReviewModal(item);
+    };
     card.querySelectorAll('[data-action="review"]').forEach(el => {
         el.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1091,11 +1331,8 @@ function bindCardReviewActions(card, item) {
         e.stopPropagation();
         openReviewModal(item);
     });
-    card.querySelector('.card-body')?.addEventListener('click', (e) => {
-        if (viewMode === 'list' && !e.target.closest('a, button')) {
-            openReviewModal(item);
-        }
-    });
+    card.querySelector('.card-body')?.addEventListener('click', openDetail);
+    card.querySelector('.card-preview')?.addEventListener('click', openDetail);
 }
 
 function createCard(item, index) {

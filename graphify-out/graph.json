@@ -74,10 +74,66 @@
       "norm_label": "extract_og_image()"
     },
     {
-      "label": "parse_github_repo()",
+      "label": "extract_page_images()",
       "file_type": "code",
       "source_file": "build.sh",
       "source_location": "L54",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "build_extract_page_images",
+      "community": 2,
+      "norm_label": "extract_page_images()"
+    },
+    {
+      "label": "fetch_search_images()",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L62",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "build_fetch_search_images",
+      "community": 2,
+      "norm_label": "fetch_search_images()"
+    },
+    {
+      "label": "collect_images_json()",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L78",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "build_collect_images_json",
+      "community": 2,
+      "norm_label": "collect_images_json()"
+    },
+    {
+      "label": "google_images_url()",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L96",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "id": "build_google_images_url",
+      "community": 0,
+      "norm_label": "google_images_url()"
+    },
+    {
+      "label": "parse_github_repo()",
+      "file_type": "code",
+      "source_file": "build.sh",
+      "source_location": "L104",
       "metadata": {
         "language": "bash",
         "kind": "bash_function"
@@ -121,11 +177,31 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "build.sh",
+      "source_location": "L78",
+      "weight": 1.0,
+      "source": "build",
+      "target": "build_collect_images_json",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
       "source_location": "L44",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "build",
       "target": "build_extract_og_image"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "build",
+      "target": "build_extract_page_images",
+      "confidence_score": 1.0
     },
     {
       "relation": "defines",
@@ -151,6 +227,26 @@
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "build.sh",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "build",
+      "target": "build_fetch_search_images",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "build",
+      "target": "build_google_images_url",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
       "source_location": "L53",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -168,6 +264,28 @@
       "target": "users_anhle_work_station_agents_setup_build_sh__entry"
     },
     {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
+      "source_location": "L85",
+      "weight": 1.0,
+      "context": "call",
+      "source": "build_collect_images_json",
+      "target": "build_extract_page_images",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "build.sh",
+      "source_location": "L86",
+      "weight": 1.0,
+      "context": "call",
+      "source": "build_collect_images_json",
+      "target": "build_fetch_search_images",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "setup-graphify.sh",
@@ -179,5 +297,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "bf0f553a6e34e580f3818ca49dd95d7480f84690"
+  "built_at_commit": "9c61e5ffc224c40326adcdb0bb5eb8a55dac0b74"
 }
