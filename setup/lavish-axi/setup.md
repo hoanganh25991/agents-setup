@@ -64,6 +64,7 @@ Then **restart Cursor**.
 
 ## Pair with
 
+- **effective-html** — html / html-diagram / html-plan artifacts in effective HTML style
 - **frontend-slides** — agent-generated slide decks (HTML)
 - **gh-axi** — GitHub workflows
 - **deep-plan** — planning artifacts worth visual review

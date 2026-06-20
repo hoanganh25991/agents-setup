@@ -143,5 +143,20 @@
     "mtime": 1781971236.5297494,
     "ast_hash": "848a494c4ef9878de1dd4080c6433bfe",
     "semantic_hash": ""
+  },
+  "setup/effective-html/review.json": {
+    "mtime": 1781971759.361834,
+    "ast_hash": "85cfd7b2d6e4acfc99e0d14a83bc7d74",
+    "semantic_hash": ""
+  },
+  "setup/effective-html/setup.sh": {
+    "mtime": 1781971763.4375117,
+    "ast_hash": "d0ab9fda10fc939b3c2c4d8cc8671036",
+    "semantic_hash": ""
+  },
+  "setup/lavish-axi/setup.sh": {
+    "mtime": 1781971736.3979714,
+    "ast_hash": "0e95fdbb09f2870286213d98c2150d1f",
+    "semantic_hash": ""
   }
 }

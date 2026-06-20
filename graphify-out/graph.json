@@ -4,6 +4,62 @@
   "graph": {},
   "nodes": [
     {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/effective-html/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "effective_html_setup",
+      "community": 17,
+      "norm_label": "setup.sh"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/effective-html/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_setup_effective_html_setup_sh__entry",
+      "community": 17,
+      "norm_label": "setup.sh script"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/lavish-axi/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "lavish_axi_setup",
+      "community": 18,
+      "norm_label": "setup.sh"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/lavish-axi/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_setup_lavish_axi_setup_sh__entry",
+      "community": 18,
+      "norm_label": "setup.sh script"
+    },
+    {
       "label": "export-pptx.sh",
       "file_type": "code",
       "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
@@ -13,9 +69,9 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "scripts_export_pptx",
       "community": 16,
-      "norm_label": "export-pptx.sh"
+      "norm_label": "export-pptx.sh",
+      "id": "scripts_export_pptx"
     },
     {
       "label": "export-pptx.sh script",
@@ -27,9 +83,9 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry",
       "community": 16,
-      "norm_label": "export-pptx.sh script"
+      "norm_label": "export-pptx.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry"
     },
     {
       "label": "info()",
@@ -41,9 +97,9 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "scripts_export_pptx_info",
       "community": 16,
-      "norm_label": "info()"
+      "norm_label": "info()",
+      "id": "scripts_export_pptx_info"
     },
     {
       "label": "ok()",
@@ -55,9 +111,9 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "scripts_export_pptx_ok",
       "community": 16,
-      "norm_label": "ok()"
+      "norm_label": "ok()",
+      "id": "scripts_export_pptx_ok"
     },
     {
       "label": "err()",
@@ -69,9 +125,9 @@
         "kind": "bash_function"
       },
       "_origin": "ast",
-      "id": "scripts_export_pptx_err",
       "community": 16,
-      "norm_label": "err()"
+      "norm_label": "err()",
+      "id": "scripts_export_pptx_err"
     },
     {
       "label": "setup.sh",
@@ -900,14 +956,34 @@
   ],
   "links": [
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/effective-html/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "effective_html_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_effective_html_setup_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/lavish-axi/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "lavish_axi_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_lavish_axi_setup_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "defines",
       "confidence": "EXTRACTED",
       "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_export_pptx",
-      "target": "scripts_export_pptx_err",
-      "confidence_score": 1.0
+      "target": "scripts_export_pptx_err"
     },
     {
       "relation": "defines",
@@ -915,9 +991,9 @@
       "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_export_pptx",
-      "target": "scripts_export_pptx_info",
-      "confidence_score": 1.0
+      "target": "scripts_export_pptx_info"
     },
     {
       "relation": "defines",
@@ -925,9 +1001,9 @@
       "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_export_pptx",
-      "target": "scripts_export_pptx_ok",
-      "confidence_score": 1.0
+      "target": "scripts_export_pptx_ok"
     },
     {
       "relation": "contains",
@@ -935,9 +1011,9 @@
       "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "scripts_export_pptx",
-      "target": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry",
-      "confidence_score": 1.0
+      "target": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry"
     },
     {
       "relation": "calls",
@@ -946,9 +1022,9 @@
       "source_location": "L23",
       "weight": 1.0,
       "context": "call",
+      "confidence_score": 1.0,
       "source": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry",
-      "target": "scripts_export_pptx_err",
-      "confidence_score": 1.0
+      "target": "scripts_export_pptx_err"
     },
     {
       "relation": "calls",
@@ -957,9 +1033,9 @@
       "source_location": "L56",
       "weight": 1.0,
       "context": "call",
+      "confidence_score": 1.0,
       "source": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry",
-      "target": "scripts_export_pptx_info",
-      "confidence_score": 1.0
+      "target": "scripts_export_pptx_info"
     },
     {
       "relation": "calls",
@@ -968,9 +1044,9 @@
       "source_location": "L193",
       "weight": 1.0,
       "context": "call",
+      "confidence_score": 1.0,
       "source": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry",
-      "target": "scripts_export_pptx_ok",
-      "confidence_score": 1.0
+      "target": "scripts_export_pptx_ok"
     },
     {
       "relation": "contains",
@@ -1503,5 +1579,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "8728628986871e14a04786257aa8153922cdeca2"
+  "built_at_commit": "49f661a5df79b3f0fa4bbae882bf327dd850fcf4"
 }

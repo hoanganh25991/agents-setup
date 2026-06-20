@@ -133,5 +133,15 @@
     "mtime": 1781971135.177803,
     "ast_hash": "49c66c88f082cc9c718211bc84b745ea",
     "semantic_hash": ""
+  },
+  "setup/frontend-slides/scripts/export-pptx.sh": {
+    "mtime": 1781971400.366239,
+    "ast_hash": "cf71685e4758fe4ff5abecd71ebc1213",
+    "semantic_hash": ""
+  },
+  "setup/frontend-slides/samples/agents-setup-test.html": {
+    "mtime": 1781971236.5297494,
+    "ast_hash": "848a494c4ef9878de1dd4080c6433bfe",
+    "semantic_hash": ""
   }
 }

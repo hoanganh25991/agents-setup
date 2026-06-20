@@ -1,16 +1,16 @@
 # Graph Report - agents-setup  (2026-06-20)
 
 ## Corpus Check
-- 27 files · ~14,123 words
+- 30 files · ~14,498 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 64 nodes · 59 edges · 17 communities (4 shown, 13 thin omitted)
+- 68 nodes · 61 edges · 19 communities (4 shown, 15 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `87286289`
+- Built from commit: `49f661a5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,6 +32,8 @@
 - [[_COMMUNITY_Community 14|Community 14]]
 - [[_COMMUNITY_Community 15|Community 15]]
 - [[_COMMUNITY_Community 16|Community 16]]
+- [[_COMMUNITY_Community 17|Community 17]]
+- [[_COMMUNITY_Community 18|Community 18]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `export-pptx.sh script` - 4 edges
@@ -51,7 +53,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (17 total, 13 thin omitted)
+## Communities (19 total, 15 thin omitted)
 
 ### Community 1 - "Build & Crawler"
 Cohesion: 0.23
@@ -70,12 +72,12 @@ Cohesion: 0.70
 Nodes (4): err(), info(), ok(), export-pptx.sh script
 
 ## Knowledge Gaps
-- **14 isolated node(s):** `setup.sh script`, `setup.sh script`, `setup.sh script`, `UV_TOOL_DIR`, `setup.sh script` (+9 more)
+- **16 isolated node(s):** `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script` (+11 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What connects `setup.sh script`, `setup.sh script`, `setup.sh script` to the rest of the system?**
-  _14 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _16 weakly-connected nodes found - possible documentation gaps or missing edges._
