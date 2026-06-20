@@ -67,6 +67,7 @@ The skill will:
 | Convert `.pptx` | `./setup/frontend-slides/setup.sh --ppt` |
 | Deploy live URL | Node.js + [Vercel](https://vercel.com) — `scripts/deploy.sh` |
 | Export PDF | Node.js — `scripts/export-pdf.sh` (Playwright, static snapshot) |
+| Export PPTX | Node.js + python-pptx — `setup/frontend-slides/scripts/export-pptx.sh` |
 
 ## Not installed here
 
