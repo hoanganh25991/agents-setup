@@ -183,5 +183,25 @@
     "mtime": 1781997323.4066465,
     "ast_hash": "99f7f1cad2e76e5c6524f26371fee196",
     "semantic_hash": ""
+  },
+  "setup/browser-game-test/mcp.servers.json": {
+    "mtime": 1781998217.575437,
+    "ast_hash": "ed94cac625cf401a645e9796afb77507",
+    "semantic_hash": ""
+  },
+  "setup/browser-game-test/review.json": {
+    "mtime": 1781998229.638385,
+    "ast_hash": "49dd23521dfca0a6aeb1e042369a6a7a",
+    "semantic_hash": ""
+  },
+  "setup/browser-game-test/scripts/start-browser-tools.sh": {
+    "mtime": 1781998218.1397915,
+    "ast_hash": "b0e85b0cb612dc4ac1fbfa716014b2fb",
+    "semantic_hash": ""
+  },
+  "setup/browser-game-test/setup.sh": {
+    "mtime": 1781998225.6544342,
+    "ast_hash": "d2c21374cd1feb29d8b24c38ce315e00",
+    "semantic_hash": ""
   }
 }

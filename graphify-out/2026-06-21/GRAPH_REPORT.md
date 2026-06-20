@@ -1,16 +1,16 @@
-# Graph Report - agents-setup  (2026-06-20)
+# Graph Report - agents-setup  (2026-06-21)
 
 ## Corpus Check
-- 30 files · ~14,498 words
+- 33 files · ~19,292 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 68 nodes · 61 edges · 19 communities (4 shown, 15 thin omitted)
+- 72 nodes · 63 edges · 21 communities (4 shown, 17 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `49f661a5`
+- Built from commit: `7943f89e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,6 +34,8 @@
 - [[_COMMUNITY_Community 16|Community 16]]
 - [[_COMMUNITY_Community 17|Community 17]]
 - [[_COMMUNITY_Community 18|Community 18]]
+- [[_COMMUNITY_Community 19|Community 19]]
+- [[_COMMUNITY_Community 20|Community 20]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `export-pptx.sh script` - 4 edges
@@ -53,7 +55,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (19 total, 15 thin omitted)
+## Communities (21 total, 17 thin omitted)
 
 ### Community 1 - "Build & Crawler"
 Cohesion: 0.23
@@ -72,12 +74,12 @@ Cohesion: 0.70
 Nodes (4): err(), info(), ok(), export-pptx.sh script
 
 ## Knowledge Gaps
-- **16 isolated node(s):** `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script` (+11 more)
+- **18 isolated node(s):** `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script` (+13 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **What connects `setup.sh script`, `setup.sh script`, `setup.sh script` to the rest of the system?**
-  _16 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _18 weakly-connected nodes found - possible documentation gaps or missing edges._

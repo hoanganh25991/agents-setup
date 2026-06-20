@@ -4,6 +4,62 @@
   "graph": {},
   "nodes": [
     {
+      "label": "start-browser-tools.sh",
+      "file_type": "code",
+      "source_file": "setup/browser-game-test/scripts/start-browser-tools.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "scripts_start_browser_tools",
+      "community": 22,
+      "norm_label": "start-browser-tools.sh"
+    },
+    {
+      "label": "start-browser-tools.sh script",
+      "file_type": "code",
+      "source_file": "setup/browser-game-test/scripts/start-browser-tools.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_setup_browser_game_test_scripts_start_browser_tools_sh__entry",
+      "community": 22,
+      "norm_label": "start-browser-tools.sh script"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/browser-game-test/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "browser_game_test_setup",
+      "community": 21,
+      "norm_label": "setup.sh"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/browser-game-test/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_setup_browser_game_test_setup_sh__entry",
+      "community": 21,
+      "norm_label": "setup.sh script"
+    },
+    {
       "label": "setup.sh",
       "file_type": "code",
       "source_file": "setup/gnhf/setup.sh",
@@ -13,9 +69,9 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "gnhf_setup",
       "community": 19,
-      "norm_label": "setup.sh"
+      "norm_label": "setup.sh",
+      "id": "gnhf_setup"
     },
     {
       "label": "setup.sh script",
@@ -27,9 +83,9 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "users_anhle_work_station_agents_setup_setup_gnhf_setup_sh__entry",
       "community": 19,
-      "norm_label": "setup.sh script"
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_gnhf_setup_sh__entry"
     },
     {
       "label": "setup.sh",
@@ -41,9 +97,9 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "last30days_setup",
       "community": 20,
-      "norm_label": "setup.sh"
+      "norm_label": "setup.sh",
+      "id": "last30days_setup"
     },
     {
       "label": "setup.sh script",
@@ -55,9 +111,9 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "users_anhle_work_station_agents_setup_setup_last30days_setup_sh__entry",
       "community": 20,
-      "norm_label": "setup.sh script"
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_last30days_setup_sh__entry"
     },
     {
       "label": "setup.sh",
@@ -1014,12 +1070,32 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "setup/browser-game-test/scripts/start-browser-tools.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "scripts_start_browser_tools",
+      "target": "users_anhle_work_station_agents_setup_setup_browser_game_test_scripts_start_browser_tools_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/browser-game-test/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "browser_game_test_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_browser_game_test_setup_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "setup/gnhf/setup.sh",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "gnhf_setup",
-      "target": "users_anhle_work_station_agents_setup_setup_gnhf_setup_sh__entry",
-      "confidence_score": 1.0
+      "target": "users_anhle_work_station_agents_setup_setup_gnhf_setup_sh__entry"
     },
     {
       "relation": "contains",
@@ -1027,9 +1103,9 @@
       "source_file": "setup/last30days/setup.sh",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "last30days_setup",
-      "target": "users_anhle_work_station_agents_setup_setup_last30days_setup_sh__entry",
-      "confidence_score": 1.0
+      "target": "users_anhle_work_station_agents_setup_setup_last30days_setup_sh__entry"
     },
     {
       "relation": "contains",
@@ -1655,5 +1731,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "7943f89e6b9a16675bf032ce720bcf0363dd34d1"
+  "built_at_commit": "4828c7d843d3c1d6c54198d714a5e8a54b46713e"
 }
