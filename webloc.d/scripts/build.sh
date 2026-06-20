@@ -39,6 +39,15 @@ echo "============================"
 
 mkdir -p "$CACHE_DIR" "$WEBLOC_DIR"
 
+# Per-webloc caches only — not aggregate or review index files
+is_webloc_cache() {
+    case "$(basename "$1")" in
+        bookmarks.json|reviews.json) return 1 ;;
+        *.json) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
 # Fetch GitHub repo metadata via API; echoes JSON object or empty
 fetch_github_repo() {
     local owner="$1" repo="$2"
@@ -313,7 +322,7 @@ echo ""
 echo "🔧 Repairing zero-star GitHub entries..."
 repaired=0
 for cache_file in "$CACHE_DIR"/*.json; do
-    [[ "$(basename "$cache_file")" == "bookmarks.json" ]] && continue
+    is_webloc_cache "$cache_file" || continue
     stars=$(jq -r '.stars // 0' "$cache_file" 2>/dev/null || echo "0")
     url=$(jq -r '.url // empty' "$cache_file" 2>/dev/null || echo "")
     gh_info=$(parse_github_repo "$url")
@@ -338,7 +347,7 @@ echo ""
 echo "🖼  Enriching repo images..."
 enriched=0
 for cache_file in "$CACHE_DIR"/*.json; do
-    [[ "$(basename "$cache_file")" == "bookmarks.json" ]] && continue
+    is_webloc_cache "$cache_file" || continue
     img_count=$(jq -r '.images // [] | length' "$cache_file" 2>/dev/null || echo "0")
     if [[ "$img_count" -ge 2 ]]; then continue; fi
     name=$(jq -r '.name // empty' "$cache_file")
@@ -361,7 +370,7 @@ echo ""
 echo "⚙️  Attaching setup guides..."
 setup_count=0
 for cache_file in "$CACHE_DIR"/*.json; do
-    [[ "$(basename "$cache_file")" == "bookmarks.json" ]] && continue
+    is_webloc_cache "$cache_file" || continue
     name=$(jq -r '.name // empty' "$cache_file" 2>/dev/null || echo "")
     [[ -z "$name" ]] && continue
     if attach_setup_data "$cache_file" "$name"; then
@@ -390,7 +399,10 @@ for review_file in "$SETUP_DIR"/*/review.json; do
     fi
 done
 if [[ -f "$REVIEWS_FILE" ]]; then
-    jq -s '.[0] * .[1]' "$REVIEWS_FILE" "$review_tmp" > "${review_tmp}.merged" && mv "${review_tmp}.merged" "$review_tmp"
+    jq -s '
+        .[0] as $old | .[1] as $new |
+        (($old // {}) | with_entries(select(.value | type == "object" and has("reviewed")))) * $new
+    ' "$REVIEWS_FILE" "$review_tmp" > "${review_tmp}.merged" && mv "${review_tmp}.merged" "$review_tmp"
 fi
 mv "$review_tmp" "$REVIEWS_FILE"
 [[ $review_count -gt 0 ]] && echo "  Merged $review_count review(s) → .data/reviews.json" || echo "  No setup/*/review.json files found"
@@ -399,7 +411,7 @@ mv "$review_tmp" "$REVIEWS_FILE"
 data_file=$(mktemp)
 echo "[" > "$data_file"
 first=true
-for cache_file in $(find "$CACHE_DIR" -maxdepth 1 -name "*.json" ! -name "bookmarks.json" | sort); do
+for cache_file in $(find "$CACHE_DIR" -maxdepth 1 -name "*.json" ! -name "bookmarks.json" ! -name "reviews.json" | sort); do
     if [[ "$first" == true ]]; then first=false; else echo "," >> "$data_file"; fi
     cat "$cache_file" >> "$data_file"
 done
@@ -1861,7 +1873,8 @@ function createCard(item, index) {
     const displayName = formatDisplayName(item);
     const domain = item.domain || (() => { try { return new URL(item.url).hostname.replace(/^www\./, ''); } catch { return ''; } })();
     const favicon = item.favicon || `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
-    const shortUrl = item.url.length > 45 ? item.url.substring(0, 45) + '…' : item.url;
+    const url = item.url || '';
+    const shortUrl = url.length > 45 ? url.substring(0, 45) + '…' : url;
     const ghStars = item.stars || 0;
     const ghLabel = ghStars ? formatStars(ghStars) : '—';
     const preview = item.image
@@ -1881,7 +1894,7 @@ function createCard(item, index) {
             ${setupPill}
             ${pill}
             <div class="list-actions">
-                <a href="${item.url}" target="_blank" rel="noopener" class="card-btn card-btn-open">Open</a>
+                <a href="${url}" target="_blank" rel="noopener" class="card-btn card-btn-open">Open</a>
                 <button type="button" class="card-btn card-btn-review">Review</button>
             </div>
             <div class="card-preview" hidden></div>
@@ -1900,9 +1913,9 @@ function createCard(item, index) {
                 </div>
                 <div class="card-description">${escapeHtml(item.description || '')}</div>
                 <div class="card-meta">
-                    <div class="card-url" title="${escapeHtml(item.url)}">${escapeHtml(shortUrl)}</div>
+                    <div class="card-url" title="${escapeHtml(url)}">${escapeHtml(shortUrl)}</div>
                     <div class="card-actions">
-                        <a href="${item.url}" target="_blank" rel="noopener" class="card-btn card-btn-open">Open</a>
+                        <a href="${url}" target="_blank" rel="noopener" class="card-btn card-btn-open">Open</a>
                         <button type="button" class="card-btn card-btn-review">Review</button>
                     </div>
                 </div>
@@ -1985,6 +1998,7 @@ async function loadData() {
             loaded = true;
         }
         if (!loaded) throw new Error('Could not load bookmarks');
+        data = (Array.isArray(data) ? data : []).filter(item => item && item.name && item.url);
         filtered = [...data];
         document.getElementById('loading').style.display = 'none';
         updateStats();
