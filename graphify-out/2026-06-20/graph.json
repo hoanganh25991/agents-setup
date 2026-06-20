@@ -6,6 +6,34 @@
     {
       "label": "setup.sh",
       "file_type": "code",
+      "source_file": "setup/frontend-slides/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "frontend_slides_setup",
+      "community": 15,
+      "norm_label": "setup.sh"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/frontend-slides/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_setup_frontend_slides_setup_sh__entry",
+      "community": 15,
+      "norm_label": "setup.sh script"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
       "source_file": "setup/axi/setup.sh",
       "source_location": "L1",
       "metadata": {
@@ -13,9 +41,9 @@
         "kind": "file"
       },
       "_origin": "ast",
-      "id": "axi_setup",
       "community": 14,
-      "norm_label": "setup.sh"
+      "norm_label": "setup.sh",
+      "id": "axi_setup"
     },
     {
       "label": "setup.sh script",
@@ -27,9 +55,9 @@
         "kind": "bash_entrypoint"
       },
       "_origin": "ast",
-      "id": "users_anhle_work_station_agents_setup_setup_axi_setup_sh__entry",
       "community": 14,
-      "norm_label": "setup.sh script"
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_axi_setup_sh__entry"
     },
     {
       "label": "setup.sh",
@@ -804,12 +832,22 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "setup/frontend-slides/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "frontend_slides_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_frontend_slides_setup_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "setup/axi/setup.sh",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "axi_setup",
-      "target": "users_anhle_work_station_agents_setup_setup_axi_setup_sh__entry",
-      "confidence_score": 1.0
+      "target": "users_anhle_work_station_agents_setup_setup_axi_setup_sh__entry"
     },
     {
       "relation": "defines",
@@ -1322,5 +1360,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "8c1b0c7c67913826b05776924dc42168db70965b"
+  "built_at_commit": "4ecd3c7ffbdfe1c34a1c341cbdb3df8f8af92398"
 }

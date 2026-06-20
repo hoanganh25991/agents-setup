@@ -1,16 +1,16 @@
 # Graph Report - agents-setup  (2026-06-20)
 
 ## Corpus Check
-- 26 files · ~12,035 words
+- 27 files · ~14,123 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 59 nodes · 52 edges · 16 communities (3 shown, 13 thin omitted)
+- 64 nodes · 59 edges · 17 communities (4 shown, 13 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4ecd3c7f`
+- Built from commit: `87286289`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,18 +31,19 @@
 - [[_COMMUNITY_Community 13|Community 13]]
 - [[_COMMUNITY_Community 14|Community 14]]
 - [[_COMMUNITY_Community 15|Community 15]]
+- [[_COMMUNITY_Community 16|Community 16]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `review.sh script` - 4 edges
-2. `build.sh script` - 3 edges
-3. `collect_images_json()` - 3 edges
-4. `setup.sh script` - 3 edges
-5. `is_webloc_cache()` - 2 edges
-6. `extract_page_images()` - 2 edges
-7. `fetch_search_images()` - 2 edges
-8. `attach_setup_data()` - 2 edges
-9. `usage_review()` - 2 edges
-10. `update_review_md()` - 2 edges
+1. `export-pptx.sh script` - 4 edges
+2. `review.sh script` - 4 edges
+3. `build.sh script` - 3 edges
+4. `collect_images_json()` - 3 edges
+5. `setup.sh script` - 3 edges
+6. `info()` - 2 edges
+7. `ok()` - 2 edges
+8. `err()` - 2 edges
+9. `is_webloc_cache()` - 2 edges
+10. `extract_page_images()` - 2 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -50,7 +51,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 13 thin omitted)
+## Communities (17 total, 13 thin omitted)
 
 ### Community 1 - "Build & Crawler"
 Cohesion: 0.23
@@ -63,6 +64,10 @@ Nodes (4): update_review_md(), update_setup_md_review_table(), usage_review(), r
 ### Community 3 - "Setup Scaffolding"
 Cohesion: 0.83
 Nodes (3): create_setup(), list_missing(), setup.sh script
+
+### Community 16 - "Community 16"
+Cohesion: 0.70
+Nodes (4): err(), info(), ok(), export-pptx.sh script
 
 ## Knowledge Gaps
 - **14 isolated node(s):** `setup.sh script`, `setup.sh script`, `setup.sh script`, `UV_TOOL_DIR`, `setup.sh script` (+9 more)
