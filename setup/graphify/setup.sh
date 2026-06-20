@@ -33,6 +33,10 @@ if ! command -v uv >/dev/null 2>&1; then
   exit 1
 fi
 
+# uv's default macOS tool dir is "~/Library/Application Support/uv/tools" (spaces).
+# graphify git hooks reject paths with spaces, so pin tools to a space-free dir.
+export UV_TOOL_DIR="${UV_TOOL_DIR:-$HOME/.local/share/uv/tools}"
+
 if ! command -v graphify >/dev/null 2>&1; then
   echo "    Installing graphify CLI..."
   uv tool install graphifyy
