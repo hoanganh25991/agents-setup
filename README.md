@@ -36,12 +36,14 @@ agents-setup/
 
 ## Visualizer
 
-After a build, serve the repo locally and open the visualizer:
+After a build, open the visualizer at **http://localhost/** (this repo as the web root):
 
 ```bash
 ./webloc.sh build
-# open http://localhost/agents-setup/index.html
+# open http://localhost/
 ```
+
+All internal paths are relative: `.data/bookmarks.json`, `setup/<name>/`, review images under `setup/<name>/images/`.
 
 The page shows:
 
@@ -70,7 +72,7 @@ Reviews are stored in `setup/<name>/review.json` and merged into `.data/reviews.
 | `search <query>` | Search by name or URL (top 5 matches). |
 | `setup [name]` | With no args: list weblocs missing a setup folder. With a name: scaffold templates. |
 | `review <name>` | Update review from CLI: `--star`, `--image @path`, `--notes`, optional `--build`. |
-| `build` | Crawl weblocs, refresh cache, merge reviews, regenerate `index.html`. |
+| `build [--open]` | Crawl weblocs, refresh cache, merge reviews, regenerate `index.html`. Pass `--open` to launch browser. |
 
 ### Examples
 
@@ -143,7 +145,7 @@ Add new subcommands by dropping a script in `webloc.d/scripts/` and wiring it in
 - **curl** — fetch repo metadata and page content during build
 - **jq** — JSON merge for bookmarks and reviews
 - **python3** — URL encoding in build (optional fallback paths exist)
-- Local web server — e.g. serve this directory so `http://localhost/agents-setup/` resolves
+- Local web server with this repo as document root — **http://localhost/**
 
 ## Quick start
 
@@ -156,4 +158,4 @@ cd agents-setup
 ./webloc.sh build
 ```
 
-Open `http://localhost/agents-setup/index.html`, review items in the UI or via `setup/<name>/review.json`, rebuild to refresh the focus list.
+Open `http://localhost/`, review items in the UI or via `setup/<name>/review.json`, rebuild to refresh the focus list.

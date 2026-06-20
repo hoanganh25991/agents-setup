@@ -11,7 +11,28 @@ SETUP_DIR="$REPO_ROOT/setup"
 CACHE_DIR="$REPO_ROOT/.data"
 JSON_FILE="$CACHE_DIR/bookmarks.json"
 OUTPUT_FILE="$REPO_ROOT/index.html"
-SERVE_URL="http://localhost/agents-setup/index.html"
+SERVE_URL="http://localhost/"
+DO_OPEN=false
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --open)
+            DO_OPEN=true
+            shift
+            ;;
+        -h|--help)
+            echo "Usage: ./webloc.sh build [--open]"
+            echo ""
+            echo "  --open   Open http://localhost/ in the default browser after build"
+            exit 0
+            ;;
+        *)
+            echo "Unknown option: $1"
+            echo "Usage: ./webloc.sh build [--open]"
+            exit 1
+            ;;
+    esac
+done
 
 echo "🔗 Webloc Visualizer Builder"
 echo "============================"
@@ -118,12 +139,8 @@ attach_setup_data() {
 
     if [[ -f "$dir/setup.md" ]]; then
         jq --arg sh "$sh_path" --arg path "$setup_path" --rawfile md "$dir/setup.md" \
-            '. + {
-                hasSetup: true,
-                setupMd: $md,
-                setupSh: (if ($sh|length)>0 then $sh else null end),
-                setupPath: $path
-            }' "$cache_file" > "${cache_file}.tmp"
+            '. + {hasSetup: true, setupMd: $md, setupSh: (if ($sh|length)>0 then $sh else null end), setupPath: $path}' \
+            "$cache_file" > "${cache_file}.tmp"
     else
         jq --arg sh "$sh_path" --arg path "$setup_path" \
             '. + {hasSetup: true, setupMd: "", setupSh: $sh, setupPath: $path}' \
@@ -1339,8 +1356,8 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         <div id="error" class="error" style="display:none;">
             <div class="empty-icon">⚠️</div>
             <p>Could not load <code>.data/bookmarks.json</code></p>
-            <p style="font-size:0.9rem;margin-top:8px;">Run <code>./webloc.sh build</code>, then open via a local server — not <code>file://</code>:</p>
-            <p style="font-size:0.9rem;margin-top:6px;"><code>./webloc.sh serve</code> → open the URL it prints</p>
+            <p style="font-size:0.9rem;margin-top:8px;">Run <code>./webloc.sh build</code>, then open <code>http://localhost/</code> — not <code>file://</code>.</p>
+            <p style="font-size:0.9rem;margin-top:6px;">Paths are relative to this repo root (e.g. <code>.data/bookmarks.json</code>, <code>setup/&lt;name&gt;/</code>).</p>
         </div>
         <div id="grid" class="grid" style="display:none;"></div>
         <div id="empty" class="empty" style="display:none;">
@@ -1367,8 +1384,8 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
 const EMBEDDED_BOOKMARKS = [];
 const EMBEDDED_REVIEWS = {};
 /*__EMBED_END__*/
-const JSON_URL = '.data/bookmarks.json';
-const REVIEWS_URL = '.data/reviews.json';
+const JSON_URL = './.data/bookmarks.json';
+const REVIEWS_URL = './.data/reviews.json';
 const REVIEWS_STORAGE_KEY = 'agents-setup-reviews';
 let data = [];
 let filtered = [];
@@ -1456,6 +1473,11 @@ function renderFocus() {
 
     list.innerHTML = '';
     reviewed.forEach((item, i) => list.appendChild(createFocusCard(item, i + 1)));
+}
+
+function relPath(path) {
+    if (!path || /^https?:\/\//i.test(path) || path.startsWith('data:')) return path;
+    return path.startsWith('./') ? path : './' + path.replace(/^\//, '');
 }
 
 function mergeReviews(fromFile, fromLocal) {
@@ -1594,7 +1616,7 @@ function buildSetupDetailHtml(item) {
     if (!item.hasSetup) return '';
     const cmd = item.setupSh ? `./${item.setupSh}` : '';
     const filesLink = item.setupPath
-        ? `<a href="${item.setupPath}setup.md" target="_blank" rel="noopener" class="repo-open-link setup-files-link">Open setup files ↗</a>`
+        ? `<a href="./${item.setupPath}setup.md" target="_blank" rel="noopener" class="repo-open-link setup-files-link">Open setup files ↗</a>`
         : '';
     return `
         <details class="setup-section">
@@ -1668,7 +1690,7 @@ function buildReviewModalHtml(item) {
     ).join('');
     const imagesHtml = (r.images || []).map((src, i) =>
         `<div class="review-image-thumb">
-            <img src="${src}" alt="Screenshot ${i + 1}">
+            <img src="${escapeHtml(relPath(src))}" alt="Screenshot ${i + 1}">
             <button type="button" class="review-image-remove" data-index="${i}">✕</button>
         </div>`
     ).join('');
@@ -2073,6 +2095,5 @@ echo "✅ Built $OUTPUT_FILE ($bookmark_count bookmarks)"
 echo "   JSON:  $JSON_FILE (sorted by GitHub stars)"
 echo "   Cache: $CACHE_DIR"
 echo ""
-echo "🚀 Opening $SERVE_URL ..."
-
-open "$SERVE_URL" 2>/dev/null || echo "   Open manually: $SERVE_URL"
+echo "🌐 View: $SERVE_URL"
+[[ "$DO_OPEN" == true ]] && open "$SERVE_URL" 2>/dev/null || true

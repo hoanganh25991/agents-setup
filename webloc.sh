@@ -7,7 +7,7 @@
 #   ./webloc.sh search <query>
 #   ./webloc.sh setup [name]
 #   ./webloc.sh review <name> [--star N] [--image @path] [--notes TEXT] [--build]
-#   ./webloc.sh build
+#   ./webloc.sh build [--open]
 #   ./webloc.sh serve [port]
 #
 # Shortcut: ./webloc -> ./webloc.sh (symlink)

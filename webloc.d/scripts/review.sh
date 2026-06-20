@@ -218,7 +218,7 @@ for raw in "${IMAGES[@]}"; do
     base=$(basename "$src")
     dest="$IMG_DIR/$base"
     cp "$src" "$dest"
-    STORED_JSON_IMAGES+=("setup/${NAME}/images/${base}")
+    STORED_JSON_IMAGES+=("./setup/${NAME}/images/${base}")
     REL_MD_IMAGES+=("images/${base}")
     echo "Attached: setup/${NAME}/images/${base}"
 done

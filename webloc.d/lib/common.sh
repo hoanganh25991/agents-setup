@@ -136,8 +136,8 @@ Commands:
   search <query>       Search weblocs by name or URL (top 5)
   setup [name]         Create setup/ + review templates (no args: list missing)
   review <name>        Update review.json + review.md (--star, --image, --notes)
-  build                Run ./webloc.sh build (crawls weblocs, merges reviews)
-  serve [port]         Local HTTP server (default port 8765)
+  build [--open]       Build index.html (use --open to launch browser)
+  serve [port]         Optional dev server (you likely use http://localhost/ already)
 
 Shortcut: ./webloc symlinks to ./webloc.sh
 
@@ -148,5 +148,6 @@ Examples:
   ./webloc.sh setup deep-plan
   ./webloc.sh review deep-plan --star 5 --image @screenshot.jpg --build
   ./webloc.sh build
+  ./webloc.sh build --open   # optional: open browser after build
 EOF
 }

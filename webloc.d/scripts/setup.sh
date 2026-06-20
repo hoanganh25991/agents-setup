@@ -128,7 +128,7 @@ EOF
     echo "Next:"
     echo "  1. Edit setup/${NAME}/setup.md, setup.sh, review.md, review.json"
     echo "  2. Run ./webloc.sh build"
-    echo "  3. Open http://localhost/agents-setup/index.html"
+    echo "  3. Open http://localhost/"
 }
 
 if [[ $# -lt 1 ]]; then
