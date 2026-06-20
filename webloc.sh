@@ -6,7 +6,9 @@
 #   ./webloc.sh list [--page N]
 #   ./webloc.sh search <query>
 #   ./webloc.sh setup [name]
+#   ./webloc.sh review <name> [--star N] [--image @path] [--notes TEXT] [--build]
 #   ./webloc.sh build
+#   ./webloc.sh serve [port]
 #
 # Shortcut: ./webloc -> ./webloc.sh (symlink)
 
@@ -24,7 +26,9 @@ case "$CMD" in
     list)   exec "$SCRIPTS_DIR/list.sh" "$@" ;;
     search) exec "$SCRIPTS_DIR/search.sh" "$@" ;;
     setup)  exec "$SCRIPTS_DIR/setup.sh" "$@" ;;
+    review) exec "$SCRIPTS_DIR/review.sh" "$@" ;;
     build)  exec "$SCRIPTS_DIR/build.sh" "$@" ;;
+    serve)  exec "$SCRIPTS_DIR/serve.sh" "$@" ;;
     help|--help|-h|"")
         source "$LIB"
         usage_webloc

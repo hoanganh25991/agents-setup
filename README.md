@@ -69,6 +69,7 @@ Reviews are stored in `setup/<name>/review.json` and merged into `.data/reviews.
 | `list [--page N]` | List weblocs newest-first (10 per page). Shows setup/review status. |
 | `search <query>` | Search by name or URL (top 5 matches). |
 | `setup [name]` | With no args: list weblocs missing a setup folder. With a name: scaffold templates. |
+| `review <name>` | Update review from CLI: `--star`, `--image @path`, `--notes`, optional `--build`. |
 | `build` | Crawl weblocs, refresh cache, merge reviews, regenerate `index.html`. |
 
 ### Examples
@@ -84,6 +85,10 @@ Reviews are stored in `setup/<name>/review.json` and merged into `.data/reviews.
 
 # Scaffold install + review files
 ./webloc.sh setup deep-plan
+
+# Rate, attach screenshot, sync to visualizer
+./webloc.sh review deep-plan --star 5 --image @deep-plan-20260331-183841.jpg --notes "Worth adopting"
+./webloc.sh review deep-plan --star 5 --image @screenshot.jpg --build   # review + rebuild
 
 # Build the visualizer
 ./webloc.sh build
@@ -124,6 +129,7 @@ webloc.d/
     ├── list.sh         # paginated listing
     ├── search.sh       # name/URL search
     ├── setup.sh        # setup/ + review templates
+    ├── review.sh       # CLI review updates (--star, --image, --notes)
     └── build.sh        # crawler + index.html generator
 ```
 

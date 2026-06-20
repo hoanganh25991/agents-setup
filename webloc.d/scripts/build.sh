@@ -1339,7 +1339,8 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         <div id="error" class="error" style="display:none;">
             <div class="empty-icon">⚠️</div>
             <p>Could not load <code>.data/bookmarks.json</code></p>
-            <p style="font-size:0.9rem;margin-top:8px;">Run <code>./webloc.sh build</code> first, then open via <code>http://localhost/agents-setup/</code></p>
+            <p style="font-size:0.9rem;margin-top:8px;">Run <code>./webloc.sh build</code>, then open via a local server — not <code>file://</code>:</p>
+            <p style="font-size:0.9rem;margin-top:6px;"><code>./webloc.sh serve</code> → open the URL it prints</p>
         </div>
         <div id="grid" class="grid" style="display:none;"></div>
         <div id="empty" class="empty" style="display:none;">
@@ -1362,6 +1363,10 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         </div>
     </div>
     <script>
+/*__EMBED_START__*/
+const EMBEDDED_BOOKMARKS = [];
+const EMBEDDED_REVIEWS = {};
+/*__EMBED_END__*/
 const JSON_URL = '.data/bookmarks.json';
 const REVIEWS_URL = '.data/reviews.json';
 const REVIEWS_STORAGE_KEY = 'agents-setup-reviews';
@@ -1471,6 +1476,9 @@ async function loadReviews() {
         const res = await fetch(REVIEWS_URL + '?t=' + Date.now());
         if (res.ok) fromFile = await res.json();
     } catch (_) {}
+    if (!Object.keys(fromFile).length && EMBEDDED_REVIEWS && Object.keys(EMBEDDED_REVIEWS).length) {
+        fromFile = EMBEDDED_REVIEWS;
+    }
     try {
         fromLocal = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || '{}');
     } catch (_) {}
@@ -1942,9 +1950,19 @@ async function loadData() {
 
     try {
         await loadReviews();
-        const res = await fetch(JSON_URL + '?t=' + Date.now());
-        if (!res.ok) throw new Error(res.statusText);
-        data = await res.json();
+        let loaded = false;
+        try {
+            const res = await fetch(JSON_URL + '?t=' + Date.now());
+            if (res.ok) {
+                data = await res.json();
+                loaded = true;
+            }
+        } catch (_) {}
+        if (!loaded && EMBEDDED_BOOKMARKS && EMBEDDED_BOOKMARKS.length) {
+            data = EMBEDDED_BOOKMARKS;
+            loaded = true;
+        }
+        if (!loaded) throw new Error('Could not load bookmarks');
         filtered = [...data];
         document.getElementById('loading').style.display = 'none';
         updateStats();
@@ -2019,6 +2037,34 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeRevie
 </body>
 </html>
 HTMLHEAD
+
+python3 - "$OUTPUT_FILE" "$JSON_FILE" "$REVIEWS_FILE" <<'PY'
+import json, re, sys
+from pathlib import Path
+
+out = Path(sys.argv[1])
+bmk = Path(sys.argv[2])
+rev = Path(sys.argv[3])
+html = out.read_text()
+bookmarks = json.loads(bmk.read_text())
+try:
+    reviews = json.loads(rev.read_text())
+except FileNotFoundError:
+    reviews = {}
+block = (
+    f"const EMBEDDED_BOOKMARKS = {json.dumps(bookmarks, ensure_ascii=False)};\n"
+    f"const EMBEDDED_REVIEWS = {json.dumps(reviews, ensure_ascii=False)};"
+)
+# Use lambda so re.sub does not treat \\n in JSON as newlines in the replacement
+html = re.sub(
+    r"/\*__EMBED_START__\*/.*?/\*__EMBED_END__\*/",
+    lambda _m: block,
+    html,
+    count=1,
+    flags=re.S,
+)
+out.write_text(html)
+PY
 
 rm -f "$data_file"
 

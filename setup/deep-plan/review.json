@@ -1,7 +1,9 @@
 {
-  "reviewed": false,
-  "rating": 0,
-  "reviewedAt": null,
-  "notes": "",
-  "images": []
+  "reviewed": true,
+  "rating": 5,
+  "reviewedAt": "2026-06-20T04:20:37Z",
+  "notes": "Deep trilogy workflow: project → plan → implement",
+  "images": [
+    "setup/deep-plan/images/deep-plan-20260331-183841.jpg"
+  ]
 }

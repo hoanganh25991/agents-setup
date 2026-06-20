@@ -135,7 +135,9 @@ Commands:
   list [--page N]      List latest weblocs (10 per page, newest first)
   search <query>       Search weblocs by name or URL (top 5)
   setup [name]         Create setup/ + review templates (no args: list missing)
+  review <name>        Update review.json + review.md (--star, --image, --notes)
   build                Run ./webloc.sh build (crawls weblocs, merges reviews)
+  serve [port]         Local HTTP server (default port 8765)
 
 Shortcut: ./webloc symlinks to ./webloc.sh
 
@@ -144,6 +146,7 @@ Examples:
   ./webloc.sh list --page 2
   ./webloc.sh search graphify
   ./webloc.sh setup deep-plan
+  ./webloc.sh review deep-plan --star 5 --image @screenshot.jpg --build
   ./webloc.sh build
 EOF
 }

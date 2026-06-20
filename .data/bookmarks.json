@@ -900,7 +900,7 @@
     ],
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=deep-plan%20Claude%20Code%20plugin%20that%20transforms%20vague%20requirements%20into%20detailed%20implementation%20plans%20via%20research%2C%20interviews%2C%20and%20multi-LLM%20%20review.%20-%20piercelamb/deep-plan",
     "hasSetup": true,
-    "setupMd": "# deep-plan setup\n\n**Repo:** https://github.com/piercelamb/deep-plan\n\n## Review\n\nEdit `setup/deep-plan/review.md` and `review.json`, then run `./webloc.sh build` to sync to the visualizer.\n\n| Reviewed | Rating |\n|----------|--------|\n| no       | —      |\n\n## Install\n\n```bash\n./setup/deep-plan/setup.sh\n```\n\n## Notes\n\n- What to install\n- Where it goes (~/.agents, project, etc.)\n- How to verify it works\n",
+    "setupMd": "# deep-plan setup (~/.agents only)\n\n**Repo:** https://github.com/piercelamb/deep-plan\n\nInstall **only** under **`~/.agents`** — not Claude marketplace plugins, not `~/.claude`, not `~/.cursor`.\n\n## Layout\n\n```\n~/.agents/\n├── deep-plan/                      # git clone — plugin root (scripts, config, uv venv)\n│   ├── scripts/\n│   ├── skills/deep-plan/\n│   └── agents/\n├── skills/deep-plan/               # symlink → deep-plan/skills/deep-plan/\n│   └── SKILL.md                    # /deep-plan\n├── agents/\n│   ├── section-writer.md\n│   └── opus-plan-reviewer.md\n└── rules/deep-plan.mdc             # injects DEEP_PLUGIN_ROOT\n```\n\n## Prerequisites\n\n- [uv](https://docs.astral.sh/uv/) (Python 3.11+)\n- (Optional) External LLM API key for plan review:\n  - `GEMINI_API_KEY` or Google Cloud ADC\n  - `OPENAI_API_KEY`\n  - Without keys, review can fall back to an Opus subagent\n\n## Install\n\n```bash\n./setup/deep-plan/setup.sh              # clone/update + link into ~/.agents\n./setup/deep-plan/setup.sh --validate   # install + run validate-env.sh\n```\n\nRe-run the script anytime to `git pull` the plugin and refresh symlinks.\n\n## Verify\n\n```bash\nbash ~/.agents/deep-plan/scripts/checks/validate-env.sh\n```\n\nExpect JSON with `\"valid\": true` (warnings about missing API keys are OK if you plan to use Opus review).\n\n## Daily use\n\n**Chat:** `/deep-plan @path/to/your-spec.md`\n\nThe planning directory is inferred from the spec file's parent folder. The workflow writes artifacts there (`claude-research.md`, `claude-plan.md`, `sections/`, etc.).\n\n**Resume:** re-run with the same spec file — existing artifacts are detected and the workflow continues from the right step.\n\n## How ~/.agents differs from Claude/Cursor plugin install\n\n| Piece | Claude/Cursor plugin | This setup |\n|-------|---------------------|------------|\n| Plugin root | Marketplace cache / `--plugin-dir` | `~/.agents/deep-plan/` |\n| Skill | Bundled in plugin | `~/.agents/skills/deep-plan/` |\n| `DEEP_PLUGIN_ROOT` | SessionStart hook | `~/.agents/rules/deep-plan.mdc` |\n| `DEEP_SESSION_ID` | SessionStart hook | May be absent — omit `--session-id` when allowed |\n| Section file writes | SubagentStop hook | Verify files after each batch; write manually if missing |\n\n## Not installed here\n\n- `~/.claude/plugins/` / `/plugin install deep-plan`\n- `~/.cursor/skills-cursor/`\n- `<repo>/.cursor/rules/`\n- Project `.claude/settings.json` plugin paths\n\n## Review\n\nEdit `setup/deep-plan/review.md` and `review.json`, then run `./webloc.sh build` to sync to the visualizer.\n\n| Reviewed | Rating |\n|----------|--------|\n| yes      | 5/5    |\n",
     "setupSh": "setup/deep-plan/setup.sh",
     "setupPath": "setup/deep-plan/"
   },
@@ -1019,11 +1019,13 @@
   },
   {
     "deep-plan": {
-      "reviewed": false,
-      "rating": 0,
-      "reviewedAt": null,
-      "notes": "",
-      "images": []
+      "reviewed": true,
+      "rating": 5,
+      "reviewedAt": "2026-06-20T04:20:37Z",
+      "notes": "Deep trilogy workflow: project → plan → implement",
+      "images": [
+        "setup/deep-plan/images/deep-plan-20260331-183841.jpg"
+      ]
     },
     "image": null,
     "images": [
