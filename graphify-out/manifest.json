@@ -168,5 +168,20 @@
     "mtime": 1781972213.9899585,
     "ast_hash": "aef781f9998b33cbfb012db939fbcfad",
     "semantic_hash": ""
+  },
+  "setup/gnhf/setup.sh": {
+    "mtime": 1781996768.1123707,
+    "ast_hash": "f9c4ae339ff959fceb0f0144abefb2a5",
+    "semantic_hash": ""
+  },
+  "setup/last30days/scripts/last30days-agent": {
+    "mtime": 1781997322.2428582,
+    "ast_hash": "d1cc284bb2c908aaa1f24d17a1812757",
+    "semantic_hash": ""
+  },
+  "setup/last30days/setup.sh": {
+    "mtime": 1781997323.4066465,
+    "ast_hash": "99f7f1cad2e76e5c6524f26371fee196",
+    "semantic_hash": ""
   }
 }

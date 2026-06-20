@@ -1,0 +1,172 @@
+{
+  "setup/deep-plan/review.json": {
+    "mtime": 1781929237.3473907,
+    "ast_hash": "6cb00047acd0a693509286466ae2daa4",
+    "semantic_hash": "6cb00047acd0a693509286466ae2daa4"
+  },
+  "setup/deep-plan/setup.sh": {
+    "mtime": 1781929398.5679874,
+    "ast_hash": "9dcab41f7306a145cb7cf2c9b7029d00",
+    "semantic_hash": "9dcab41f7306a145cb7cf2c9b7029d00"
+  },
+  "setup/git-secret-scan/setup.sh": {
+    "mtime": 1781930580.3188334,
+    "ast_hash": "e3f6065e65bd7761d7c22e83ea2ffbaf",
+    "semantic_hash": "e3f6065e65bd7761d7c22e83ea2ffbaf"
+  },
+  "setup/graphify/setup.sh": {
+    "mtime": 1781968781.6978955,
+    "ast_hash": "6279fc39cb876eb47acec586c2178703",
+    "semantic_hash": ""
+  },
+  "webloc.d/lib/common.sh": {
+    "mtime": 1781929707.7171261,
+    "ast_hash": "158553a098d517de62b884a4543c7c08",
+    "semantic_hash": "158553a098d517de62b884a4543c7c08"
+  },
+  "webloc.d/scripts/add.sh": {
+    "mtime": 1781928987.8045647,
+    "ast_hash": "6784c789e754194b6cf4b79a319ee60c",
+    "semantic_hash": "6784c789e754194b6cf4b79a319ee60c"
+  },
+  "webloc.d/scripts/build.sh": {
+    "mtime": 1781930392.5163493,
+    "ast_hash": "f352e1c28737a49f7e76f732e7a57e05",
+    "semantic_hash": "f352e1c28737a49f7e76f732e7a57e05"
+  },
+  "webloc.d/scripts/list.sh": {
+    "mtime": 1781928987.804554,
+    "ast_hash": "bc1f1672af384cc97e35750d7f6e88c6",
+    "semantic_hash": "bc1f1672af384cc97e35750d7f6e88c6"
+  },
+  "webloc.d/scripts/review.sh": {
+    "mtime": 1781929567.2407148,
+    "ast_hash": "87a5c7241440380f015e720f383c969e",
+    "semantic_hash": "87a5c7241440380f015e720f383c969e"
+  },
+  "webloc.d/scripts/search.sh": {
+    "mtime": 1781928987.8674233,
+    "ast_hash": "e23caad95699eaf63635b04870d0b9cd",
+    "semantic_hash": "e23caad95699eaf63635b04870d0b9cd"
+  },
+  "webloc.d/scripts/serve.sh": {
+    "mtime": 1781929555.4067278,
+    "ast_hash": "faf8a522f241b5e45bc7a8f8efb57dea",
+    "semantic_hash": "faf8a522f241b5e45bc7a8f8efb57dea"
+  },
+  "webloc.d/scripts/setup.sh": {
+    "mtime": 1781929554.3085406,
+    "ast_hash": "c9a68dc09750eb766417b8b1948e6feb",
+    "semantic_hash": "c9a68dc09750eb766417b8b1948e6feb"
+  },
+  "webloc.sh": {
+    "mtime": 1781929706.9023874,
+    "ast_hash": "056e1fbc9adfda6ee8d2c9d7382727bf",
+    "semantic_hash": "056e1fbc9adfda6ee8d2c9d7382727bf"
+  },
+  "favicon.svg": {
+    "mtime": 1781926190.3588889,
+    "ast_hash": "2898815260734c6b8e6374a719911140",
+    "semantic_hash": "2898815260734c6b8e6374a719911140"
+  },
+  "setup/blender-mcp/review.json": {
+    "mtime": 1781968658.101948,
+    "ast_hash": "72a252f9321d69889dce52dbf71920bb",
+    "semantic_hash": ""
+  },
+  "setup/blender-mcp/setup.sh": {
+    "mtime": 1781968706.847643,
+    "ast_hash": "78db3054b767b22be2bc653d328850da",
+    "semantic_hash": ""
+  },
+  "setup/axi/review.json": {
+    "mtime": 1781969810.8355536,
+    "ast_hash": "6fcb2c9432d8d8922ef1ee526e01c785",
+    "semantic_hash": ""
+  },
+  "setup/axi/setup.sh": {
+    "mtime": 1781969646.2662232,
+    "ast_hash": "bfd25aa844012b43492a94f1ea311778",
+    "semantic_hash": ""
+  },
+  "setup/chrome-devtools-axi/review.json": {
+    "mtime": 1781969840.3087196,
+    "ast_hash": "37ae537529ff664ca250e18b5cc362a0",
+    "semantic_hash": ""
+  },
+  "setup/gh-axi/review.json": {
+    "mtime": 1781969827.7026272,
+    "ast_hash": "d88f0c6f165bf4a5ab5e7b86d033ad0d",
+    "semantic_hash": ""
+  },
+  "setup/lavish-axi/review.json": {
+    "mtime": 1781969850.2372026,
+    "ast_hash": "df3e994db26eef07acaf90764f949a76",
+    "semantic_hash": ""
+  },
+  "setup/npm-axi/review.json": {
+    "mtime": 1781969858.9057627,
+    "ast_hash": "e78d4464c04b5c2ed8f3ebddf4ae6801",
+    "semantic_hash": ""
+  },
+  "setup/sqlite-axi/review.json": {
+    "mtime": 1781969869.9267423,
+    "ast_hash": "7c9c661b9578252364e95353624280da",
+    "semantic_hash": ""
+  },
+  "setup/gws-axi/review.json": {
+    "mtime": 1781969893.6953537,
+    "ast_hash": "3d71978bcf33ef2d35ad38f0b87af025",
+    "semantic_hash": ""
+  },
+  "setup/slack-axi/review.json": {
+    "mtime": 1781969882.7726653,
+    "ast_hash": "ca1a387a41d408cbfb52d9236242fb2f",
+    "semantic_hash": ""
+  },
+  "setup/frontend-slides/review.json": {
+    "mtime": 1781971135.5659492,
+    "ast_hash": "85cfd7b2d6e4acfc99e0d14a83bc7d74",
+    "semantic_hash": ""
+  },
+  "setup/frontend-slides/setup.sh": {
+    "mtime": 1781971135.177803,
+    "ast_hash": "49c66c88f082cc9c718211bc84b745ea",
+    "semantic_hash": ""
+  },
+  "setup/frontend-slides/scripts/export-pptx.sh": {
+    "mtime": 1781971400.366239,
+    "ast_hash": "cf71685e4758fe4ff5abecd71ebc1213",
+    "semantic_hash": ""
+  },
+  "setup/frontend-slides/samples/agents-setup-test.html": {
+    "mtime": 1781971236.5297494,
+    "ast_hash": "848a494c4ef9878de1dd4080c6433bfe",
+    "semantic_hash": ""
+  },
+  "setup/effective-html/review.json": {
+    "mtime": 1781971759.361834,
+    "ast_hash": "85cfd7b2d6e4acfc99e0d14a83bc7d74",
+    "semantic_hash": ""
+  },
+  "setup/effective-html/setup.sh": {
+    "mtime": 1781971763.4375117,
+    "ast_hash": "d0ab9fda10fc939b3c2c4d8cc8671036",
+    "semantic_hash": ""
+  },
+  "setup/lavish-axi/setup.sh": {
+    "mtime": 1781971736.3979714,
+    "ast_hash": "0e95fdbb09f2870286213d98c2150d1f",
+    "semantic_hash": ""
+  },
+  ".lavish/database-in-deep.html": {
+    "mtime": 1781972090.7231162,
+    "ast_hash": "e153dfd4109155c3ca6f5121312bd744",
+    "semantic_hash": ""
+  },
+  "agents-skill.html": {
+    "mtime": 1781972213.9899585,
+    "ast_hash": "aef781f9998b33cbfb012db939fbcfad",
+    "semantic_hash": ""
+  }
+}

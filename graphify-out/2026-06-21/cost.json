@@ -1,0 +1,13 @@
+{
+  "runs": [
+    {
+      "date": "2026-06-20T04:55:19.350239+00:00",
+      "input_tokens": 932,
+      "output_tokens": 225,
+      "files": 14,
+      "mode": "full-rebuild"
+    }
+  ],
+  "total_input_tokens": 932,
+  "total_output_tokens": 225
+}

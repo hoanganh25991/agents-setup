@@ -1,0 +1,1583 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/effective-html/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "effective_html_setup",
+      "community": 17,
+      "norm_label": "setup.sh"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/effective-html/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_setup_effective_html_setup_sh__entry",
+      "community": 17,
+      "norm_label": "setup.sh script"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/lavish-axi/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "id": "lavish_axi_setup",
+      "community": 18,
+      "norm_label": "setup.sh"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/lavish-axi/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "id": "users_anhle_work_station_agents_setup_setup_lavish_axi_setup_sh__entry",
+      "community": 18,
+      "norm_label": "setup.sh script"
+    },
+    {
+      "label": "export-pptx.sh",
+      "file_type": "code",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 16,
+      "norm_label": "export-pptx.sh",
+      "id": "scripts_export_pptx"
+    },
+    {
+      "label": "export-pptx.sh script",
+      "file_type": "code",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 16,
+      "norm_label": "export-pptx.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry"
+    },
+    {
+      "label": "info()",
+      "file_type": "code",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L18",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 16,
+      "norm_label": "info()",
+      "id": "scripts_export_pptx_info"
+    },
+    {
+      "label": "ok()",
+      "file_type": "code",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L19",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 16,
+      "norm_label": "ok()",
+      "id": "scripts_export_pptx_ok"
+    },
+    {
+      "label": "err()",
+      "file_type": "code",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L20",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 16,
+      "norm_label": "err()",
+      "id": "scripts_export_pptx_err"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/frontend-slides/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 15,
+      "norm_label": "setup.sh",
+      "id": "frontend_slides_setup"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/frontend-slides/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 15,
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_frontend_slides_setup_sh__entry"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/axi/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 14,
+      "norm_label": "setup.sh",
+      "id": "axi_setup"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/axi/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 14,
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_axi_setup_sh__entry"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/graphify/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 7,
+      "norm_label": "setup.sh",
+      "id": "graphify_setup"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/graphify/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 7,
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_graphify_setup_sh__entry"
+    },
+    {
+      "label": "UV_TOOL_DIR",
+      "file_type": "code",
+      "source_file": "setup/graphify/setup.sh",
+      "source_location": "L38",
+      "metadata": {
+        "language": "bash",
+        "kind": "code"
+      },
+      "_origin": "ast",
+      "community": 7,
+      "norm_label": "uv_tool_dir",
+      "id": "graphify_setup_uv_tool_dir"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/blender-mcp/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 13,
+      "norm_label": "setup.sh",
+      "id": "blender_mcp_setup"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/blender-mcp/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 13,
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_blender_mcp_setup_sh__entry"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/deep-plan/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 4,
+      "norm_label": "setup.sh",
+      "id": "deep_plan_setup"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/deep-plan/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 4,
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_deep_plan_setup_sh__entry"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "setup/git-secret-scan/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 6,
+      "norm_label": "setup.sh",
+      "id": "git_secret_scan_setup"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "setup/git-secret-scan/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 6,
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_setup_git_secret_scan_setup_sh__entry"
+    },
+    {
+      "label": "common.sh",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "common.sh",
+      "id": "lib_common"
+    },
+    {
+      "label": "common.sh script",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "common.sh script",
+      "id": "users_anhle_work_station_agents_setup_webloc_d_lib_common_sh__entry"
+    },
+    {
+      "label": "normalize_webloc_name()",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L10",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "normalize_webloc_name()",
+      "id": "lib_common_normalize_webloc_name"
+    },
+    {
+      "label": "webloc_file()",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L17",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "webloc_file()",
+      "id": "lib_common_webloc_file"
+    },
+    {
+      "label": "webloc_url()",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L21",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "webloc_url()",
+      "id": "lib_common_webloc_url"
+    },
+    {
+      "label": "derive_name_from_url()",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L31",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "derive_name_from_url()",
+      "id": "lib_common_derive_name_from_url"
+    },
+    {
+      "label": "create_webloc()",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L50",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "create_webloc()",
+      "id": "lib_common_create_webloc"
+    },
+    {
+      "label": "list_webloc_names_by_mtime()",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L69",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "list_webloc_names_by_mtime()",
+      "id": "lib_common_list_webloc_names_by_mtime"
+    },
+    {
+      "label": "setup_status()",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L78",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "setup_status()",
+      "id": "lib_common_setup_status"
+    },
+    {
+      "label": "review_status()",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L88",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "review_status()",
+      "id": "lib_common_review_status"
+    },
+    {
+      "label": "format_webloc_row()",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L112",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "format_webloc_row()",
+      "id": "lib_common_format_webloc_row"
+    },
+    {
+      "label": "usage_webloc()",
+      "file_type": "code",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L129",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 0,
+      "norm_label": "usage_webloc()",
+      "id": "lib_common_usage_webloc"
+    },
+    {
+      "label": "add.sh",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/add.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 8,
+      "norm_label": "add.sh",
+      "id": "scripts_add"
+    },
+    {
+      "label": "add.sh script",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/add.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 8,
+      "norm_label": "add.sh script",
+      "id": "users_anhle_work_station_agents_setup_webloc_d_scripts_add_sh__entry"
+    },
+    {
+      "label": "build.sh",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "build.sh",
+      "id": "scripts_build"
+    },
+    {
+      "label": "build.sh script",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "build.sh script",
+      "id": "users_anhle_work_station_agents_setup_webloc_d_scripts_build_sh__entry"
+    },
+    {
+      "label": "is_webloc_cache()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L43",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "is_webloc_cache()",
+      "id": "scripts_build_is_webloc_cache"
+    },
+    {
+      "label": "fetch_github_repo()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L52",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "fetch_github_repo()",
+      "id": "scripts_build_fetch_github_repo"
+    },
+    {
+      "label": "fetch_github_stars_html()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L62",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "fetch_github_stars_html()",
+      "id": "scripts_build_fetch_github_stars_html"
+    },
+    {
+      "label": "extract_og_image()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L76",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "extract_og_image()",
+      "id": "scripts_build_extract_og_image"
+    },
+    {
+      "label": "extract_page_images()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L85",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "extract_page_images()",
+      "id": "scripts_build_extract_page_images"
+    },
+    {
+      "label": "fetch_search_images()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L93",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "fetch_search_images()",
+      "id": "scripts_build_fetch_search_images"
+    },
+    {
+      "label": "collect_images_json()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L109",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "collect_images_json()",
+      "id": "scripts_build_collect_images_json"
+    },
+    {
+      "label": "google_images_url()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L127",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "google_images_url()",
+      "id": "scripts_build_google_images_url"
+    },
+    {
+      "label": "attach_setup_data()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L135",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "attach_setup_data()",
+      "id": "scripts_build_attach_setup_data"
+    },
+    {
+      "label": "parse_github_repo()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L163",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 1,
+      "norm_label": "parse_github_repo()",
+      "id": "scripts_build_parse_github_repo"
+    },
+    {
+      "label": "list.sh",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/list.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 9,
+      "norm_label": "list.sh",
+      "id": "scripts_list"
+    },
+    {
+      "label": "list.sh script",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/list.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 9,
+      "norm_label": "list.sh script",
+      "id": "users_anhle_work_station_agents_setup_webloc_d_scripts_list_sh__entry"
+    },
+    {
+      "label": "review.sh",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 2,
+      "norm_label": "review.sh",
+      "id": "scripts_review"
+    },
+    {
+      "label": "review.sh script",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 2,
+      "norm_label": "review.sh script",
+      "id": "users_anhle_work_station_agents_setup_webloc_d_scripts_review_sh__entry"
+    },
+    {
+      "label": "usage_review()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L6",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 2,
+      "norm_label": "usage_review()",
+      "id": "scripts_review_usage_review"
+    },
+    {
+      "label": "resolve_image_src()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L22",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 2,
+      "norm_label": "resolve_image_src()",
+      "id": "scripts_review_resolve_image_src"
+    },
+    {
+      "label": "update_review_md()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L36",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 2,
+      "norm_label": "update_review_md()",
+      "id": "scripts_review_update_review_md"
+    },
+    {
+      "label": "update_setup_md_review_table()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L90",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 2,
+      "norm_label": "update_setup_md_review_table()",
+      "id": "scripts_review_update_setup_md_review_table"
+    },
+    {
+      "label": "search.sh",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/search.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 10,
+      "norm_label": "search.sh",
+      "id": "scripts_search"
+    },
+    {
+      "label": "search.sh script",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/search.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 10,
+      "norm_label": "search.sh script",
+      "id": "users_anhle_work_station_agents_setup_webloc_d_scripts_search_sh__entry"
+    },
+    {
+      "label": "serve.sh",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/serve.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 11,
+      "norm_label": "serve.sh",
+      "id": "scripts_serve"
+    },
+    {
+      "label": "serve.sh script",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/serve.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 11,
+      "norm_label": "serve.sh script",
+      "id": "users_anhle_work_station_agents_setup_webloc_d_scripts_serve_sh__entry"
+    },
+    {
+      "label": "setup.sh",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 3,
+      "norm_label": "setup.sh",
+      "id": "scripts_setup"
+    },
+    {
+      "label": "setup.sh script",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/setup.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 3,
+      "norm_label": "setup.sh script",
+      "id": "users_anhle_work_station_agents_setup_webloc_d_scripts_setup_sh__entry"
+    },
+    {
+      "label": "list_missing()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/setup.sh",
+      "source_location": "L6",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 3,
+      "norm_label": "list_missing()",
+      "id": "scripts_setup_list_missing"
+    },
+    {
+      "label": "create_setup()",
+      "file_type": "code",
+      "source_file": "webloc.d/scripts/setup.sh",
+      "source_location": "L21",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_function"
+      },
+      "_origin": "ast",
+      "community": 3,
+      "norm_label": "create_setup()",
+      "id": "scripts_setup_create_setup"
+    },
+    {
+      "label": "webloc.sh",
+      "file_type": "code",
+      "source_file": "webloc.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "file"
+      },
+      "_origin": "ast",
+      "community": 12,
+      "norm_label": "webloc.sh",
+      "id": "webloc"
+    },
+    {
+      "label": "webloc.sh script",
+      "file_type": "code",
+      "source_file": "webloc.sh",
+      "source_location": "L1",
+      "metadata": {
+        "language": "bash",
+        "kind": "bash_entrypoint"
+      },
+      "_origin": "ast",
+      "community": 12,
+      "norm_label": "webloc.sh script",
+      "id": "users_anhle_work_station_agents_setup_webloc_sh__entry"
+    },
+    {
+      "label": "favicon.svg",
+      "file_type": "image",
+      "source_file": "favicon.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 5,
+      "norm_label": "favicon.svg",
+      "id": "favicon_svg"
+    },
+    {
+      "label": "Agents Setup Icon",
+      "file_type": "concept",
+      "source_file": "favicon.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "community": 5,
+      "norm_label": "agents setup icon",
+      "id": "favicon_agents_setup"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/effective-html/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "effective_html_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_effective_html_setup_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/lavish-axi/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "lavish_axi_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_lavish_axi_setup_sh__entry",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_export_pptx",
+      "target": "scripts_export_pptx_err"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_export_pptx",
+      "target": "scripts_export_pptx_info"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_export_pptx",
+      "target": "scripts_export_pptx_ok"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_export_pptx",
+      "target": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry",
+      "target": "scripts_export_pptx_err"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry",
+      "target": "scripts_export_pptx_info"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/frontend-slides/scripts/export-pptx.sh",
+      "source_location": "L193",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "users_anhle_work_station_agents_setup_setup_frontend_slides_scripts_export_pptx_sh__entry",
+      "target": "scripts_export_pptx_ok"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/frontend-slides/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_slides_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_frontend_slides_setup_sh__entry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/axi/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "axi_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_axi_setup_sh__entry"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/graphify/setup.sh",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "graphify_setup",
+      "target": "graphify_setup_uv_tool_dir"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/graphify/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "graphify_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_graphify_setup_sh__entry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/blender-mcp/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "blender_mcp_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_blender_mcp_setup_sh__entry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/deep-plan/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "deep_plan_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_deep_plan_setup_sh__entry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "setup/git-secret-scan/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "git_secret_scan_setup",
+      "target": "users_anhle_work_station_agents_setup_setup_git_secret_scan_setup_sh__entry"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L50",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "lib_common_create_webloc"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "lib_common_derive_name_from_url"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L112",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "lib_common_format_webloc_row"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "lib_common_list_webloc_names_by_mtime"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "lib_common_normalize_webloc_name"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L88",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "lib_common_review_status"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L78",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "lib_common_setup_status"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L129",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "lib_common_usage_webloc"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "lib_common_webloc_file"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "lib_common_webloc_url"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/lib/common.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "lib_common",
+      "target": "users_anhle_work_station_agents_setup_webloc_d_lib_common_sh__entry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/add.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_add",
+      "target": "users_anhle_work_station_agents_setup_webloc_d_scripts_add_sh__entry"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L135",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "scripts_build_attach_setup_data"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L109",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "scripts_build_collect_images_json"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L76",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "scripts_build_extract_og_image"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L85",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "scripts_build_extract_page_images"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "scripts_build_fetch_github_repo"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L62",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "scripts_build_fetch_github_stars_html"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L93",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "scripts_build_fetch_search_images"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L127",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "scripts_build_google_images_url"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L43",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "scripts_build_is_webloc_cache"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L163",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "scripts_build_parse_github_repo"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_build",
+      "target": "users_anhle_work_station_agents_setup_webloc_d_scripts_build_sh__entry"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L316",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "users_anhle_work_station_agents_setup_webloc_d_scripts_build_sh__entry",
+      "target": "scripts_build_attach_setup_data"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L325",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "users_anhle_work_station_agents_setup_webloc_d_scripts_build_sh__entry",
+      "target": "scripts_build_is_webloc_cache"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L116",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "scripts_build_collect_images_json",
+      "target": "scripts_build_extract_page_images"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/build.sh",
+      "source_location": "L117",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "scripts_build_collect_images_json",
+      "target": "scripts_build_fetch_search_images"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/list.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_list",
+      "target": "users_anhle_work_station_agents_setup_webloc_d_scripts_list_sh__entry"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_review",
+      "target": "scripts_review_resolve_image_src"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L36",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_review",
+      "target": "scripts_review_update_review_md"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L90",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_review",
+      "target": "scripts_review_update_setup_md_review_table"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_review",
+      "target": "scripts_review_usage_review"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_review",
+      "target": "users_anhle_work_station_agents_setup_webloc_d_scripts_review_sh__entry"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L251",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "users_anhle_work_station_agents_setup_webloc_d_scripts_review_sh__entry",
+      "target": "scripts_review_update_review_md"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L252",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "users_anhle_work_station_agents_setup_webloc_d_scripts_review_sh__entry",
+      "target": "scripts_review_update_setup_md_review_table"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/review.sh",
+      "source_location": "L129",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "users_anhle_work_station_agents_setup_webloc_d_scripts_review_sh__entry",
+      "target": "scripts_review_usage_review"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/search.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_search",
+      "target": "users_anhle_work_station_agents_setup_webloc_d_scripts_search_sh__entry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/serve.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_serve",
+      "target": "users_anhle_work_station_agents_setup_webloc_d_scripts_serve_sh__entry"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/setup.sh",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_setup",
+      "target": "scripts_setup_create_setup"
+    },
+    {
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/setup.sh",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_setup",
+      "target": "scripts_setup_list_missing"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/setup.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "scripts_setup",
+      "target": "users_anhle_work_station_agents_setup_webloc_d_scripts_setup_sh__entry"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/setup.sh",
+      "source_location": "L139",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "users_anhle_work_station_agents_setup_webloc_d_scripts_setup_sh__entry",
+      "target": "scripts_setup_create_setup"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.d/scripts/setup.sh",
+      "source_location": "L135",
+      "weight": 1.0,
+      "context": "call",
+      "confidence_score": 1.0,
+      "source": "users_anhle_work_station_agents_setup_webloc_d_scripts_setup_sh__entry",
+      "target": "scripts_setup_list_missing"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "webloc.sh",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "webloc",
+      "target": "users_anhle_work_station_agents_setup_webloc_sh__entry"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "favicon.svg",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "favicon_svg",
+      "target": "favicon_agents_setup"
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "49f661a5df79b3f0fa4bbae882bf327dd850fcf4"
+}
