@@ -899,7 +899,10 @@
       "https://opengraph.githubassets.com/1/piercelamb/deep-plan"
     ],
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=deep-plan%20Claude%20Code%20plugin%20that%20transforms%20vague%20requirements%20into%20detailed%20implementation%20plans%20via%20research%2C%20interviews%2C%20and%20multi-LLM%20%20review.%20-%20piercelamb/deep-plan",
-    "hasSetup": false
+    "hasSetup": true,
+    "setupMd": "# deep-plan setup\n\n**Repo:** https://github.com/piercelamb/deep-plan\n\n## Review\n\nEdit `setup/deep-plan/review.md` and `review.json`, then run `./webloc.sh build` to sync to the visualizer.\n\n| Reviewed | Rating |\n|----------|--------|\n| no       | —      |\n\n## Install\n\n```bash\n./setup/deep-plan/setup.sh\n```\n\n## Notes\n\n- What to install\n- Where it goes (~/.agents, project, etc.)\n- How to verify it works\n",
+    "setupSh": "setup/deep-plan/setup.sh",
+    "setupPath": "setup/deep-plan/"
   },
   {
     "name": "crux-compress",
@@ -1013,6 +1016,23 @@
     ],
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=remotion-skills%20Remotion%20maintains%20a%20list%20of%20Agent%20Skills%20that%20define%20best%20practices%20for%20working%20in%20Remotion%20projects.",
     "hasSetup": false
+  },
+  {
+    "deep-plan": {
+      "reviewed": false,
+      "rating": 0,
+      "reviewedAt": null,
+      "notes": "",
+      "images": []
+    },
+    "image": null,
+    "images": [
+      "https://i.imgur.com/cWrdTmJ.jpg",
+      "https://i.pinimg.com/originals/f9/9b/a4/f99ba43d32ff9b64372ec324f13fb82f.jpg",
+      "https://wallpaperbat.com/img/92032705-4k-wallpaper-ios-wallpaper.jpg",
+      "https://www.sortra.com/wp-content/uploads/2020/01/annamcnaughtdigitalart016.jpg"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=%20"
   },
   {
     "name": "startups-rip",

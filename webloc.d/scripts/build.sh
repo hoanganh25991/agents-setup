@@ -5,12 +5,12 @@
 
 set -e
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-WEBLOC_DIR="$SCRIPT_DIR/weblocs"
-SETUP_DIR="$SCRIPT_DIR/setup"
-CACHE_DIR="$SCRIPT_DIR/.data"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+WEBLOC_DIR="$REPO_ROOT/weblocs"
+SETUP_DIR="$REPO_ROOT/setup"
+CACHE_DIR="$REPO_ROOT/.data"
 JSON_FILE="$CACHE_DIR/bookmarks.json"
-OUTPUT_FILE="$SCRIPT_DIR/index.html"
+OUTPUT_FILE="$REPO_ROOT/index.html"
 SERVE_URL="http://localhost/agents-setup/index.html"
 
 echo "🔗 Webloc Visualizer Builder"
@@ -354,6 +354,30 @@ for cache_file in "$CACHE_DIR"/*.json; do
 done
 [[ $setup_count -gt 0 ]] && echo "  Attached $setup_count setup guide(s)" || echo "  No setup/ folders found"
 
+echo ""
+echo "📋 Merging setup reviews..."
+REVIEWS_FILE="$CACHE_DIR/reviews.json"
+review_tmp=$(mktemp)
+echo "{}" > "$review_tmp"
+review_count=0
+for review_file in "$SETUP_DIR"/*/review.json; do
+    [[ -f "$review_file" ]] || continue
+    name=$(basename "$(dirname "$review_file")")
+    if jq -e . "$review_file" >/dev/null 2>&1; then
+        jq --arg name "$name" --slurpfile r "$review_file" \
+            '.[$name] = $r[0]' "$review_tmp" > "${review_tmp}.out" && mv "${review_tmp}.out" "$review_tmp"
+        review_count=$((review_count + 1))
+        echo "  ✓ $name"
+    else
+        echo "  ⚠️  Invalid JSON: setup/${name}/review.json"
+    fi
+done
+if [[ -f "$REVIEWS_FILE" ]]; then
+    jq -s '.[0] * .[1]' "$REVIEWS_FILE" "$review_tmp" > "${review_tmp}.merged" && mv "${review_tmp}.merged" "$review_tmp"
+fi
+mv "$review_tmp" "$REVIEWS_FILE"
+[[ $review_count -gt 0 ]] && echo "  Merged $review_count review(s) → .data/reviews.json" || echo "  No setup/*/review.json files found"
+
 # Rebuild aggregate from individual caches (sorted later)
 data_file=$(mktemp)
 echo "[" > "$data_file"
@@ -509,6 +533,8 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             font-size: 0.9rem;
         }
         .stat-value { color: var(--green); font-weight: 600; font-size: 1.1rem; }
+        .stat-clickable { cursor: pointer; }
+        .stat-clickable:hover .stat-value { color: var(--green-hover); }
         .search-box { position: relative; margin-bottom: 24px; }
         .search-input {
             width: 100%;
@@ -1096,6 +1122,121 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         }
         .list-view .card-btn-review:hover { border-color: var(--green); color: var(--green); }
 
+        /* Focus — reviewed repos only */
+        .focus-section {
+            margin-bottom: 32px;
+            padding: 20px 22px;
+            border: 1px solid rgba(106, 155, 94, 0.45);
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(106, 155, 94, 0.12) 0%, rgba(42, 35, 24, 0.6) 100%);
+        }
+        .focus-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .focus-title {
+            font-size: 1.05rem;
+            font-weight: 650;
+            color: var(--green);
+            letter-spacing: -0.01em;
+        }
+        .focus-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+        .focus-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .focus-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .focus-card:hover {
+            border-color: var(--green);
+            background: var(--card-hover);
+        }
+        .focus-rank {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            min-width: 1.4rem;
+            text-align: right;
+        }
+        .focus-rating {
+            font-size: 0.85rem;
+            color: var(--star);
+            font-weight: 600;
+            min-width: 2.2rem;
+        }
+        .focus-name {
+            font-weight: 600;
+            font-size: 0.92rem;
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .focus-desc {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            flex: 2;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: none;
+        }
+        .focus-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .focus-empty {
+            font-size: 0.88rem;
+            color: var(--text-dim);
+            padding: 8px 0 2px;
+        }
+        .focus-empty code {
+            font-size: 0.82rem;
+            background: rgba(0,0,0,0.25);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0 24px;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        @media (min-width: 900px) {
+            .focus-desc { display: block; }
+        }
+
         /* Grid view keeps preview cards */
         .grid:not(.list-view) .list-favicon,
         .grid:not(.list-view) .list-gh-stars,
@@ -1152,7 +1293,7 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
     <div class="container">
         <header>
             <h1>Agents Setup</h1>
-            <p class="subtitle">Curated agent tools &amp; repos — sorted by GitHub stars</p>
+            <p class="subtitle">Curated agent tools &amp; repos — focus on what you reviewed</p>
             <p class="last-built">Data loaded: <span id="buildTime">—</span></p>
             <div class="controls">
                 <button class="btn btn-primary" onclick="reloadData()" aria-label="Reload"><span class="btn-icon">🔄</span><span class="btn-label">Reload</span></button>
@@ -1170,7 +1311,7 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
                 <div class="stat"><span class="stat-value" id="totalCount">0</span><span>bookmarks</span></div>
                 <div class="stat"><span class="stat-value" id="starTotal">0</span><span>total stars</span></div>
                 <div class="stat"><span class="stat-value" id="githubCount">0</span><span>GitHub repos</span></div>
-                <div class="stat"><span class="stat-value" id="reviewedCount">0</span><span>reviewed by me</span></div>
+                <div class="stat stat-clickable" onclick="document.getElementById('focusSection')?.scrollIntoView({behavior:'smooth'})" title="Jump to reviewed focus list"><span class="stat-value" id="reviewedCount">0</span><span>reviewed by me</span></div>
                 <div class="stat"><span class="stat-value" id="setupCount">0</span><span>with setup</span></div>
             </div>
             <p class="save-hint" id="saveHint">✓ Review saved locally</p>
@@ -1179,6 +1320,18 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
             <span class="search-icon">🔍</span>
             <input type="text" class="search-input" id="searchInput" placeholder="Search bookmarks..." oninput="filterCards()">
         </div>
+        <section id="focusSection" class="focus-section" style="display:none;">
+            <div class="focus-header">
+                <div class="focus-title">Focus — reviewed by me</div>
+                <div class="focus-subtitle" id="focusSubtitle"></div>
+            </div>
+            <div id="focusList" class="focus-list"></div>
+            <p id="focusEmpty" class="focus-empty" style="display:none;">
+                No reviewed repos yet. Open any bookmark → Review → mark reviewed and rate.
+                Or edit <code>setup/&lt;name&gt;/review.json</code> then run <code>./webloc.sh build</code>.
+            </p>
+        </section>
+        <div id="allSectionDivider" class="section-divider" style="display:none;">All bookmarks</div>
         <div id="loading" class="loading">
             <div class="spinner"></div>
             <p>Loading bookmarks.json…</p>
@@ -1186,7 +1339,7 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         <div id="error" class="error" style="display:none;">
             <div class="empty-icon">⚠️</div>
             <p>Could not load <code>.data/bookmarks.json</code></p>
-            <p style="font-size:0.9rem;margin-top:8px;">Run <code>./build.sh</code> first, then open via <code>http://localhost/agents-setup/</code></p>
+            <p style="font-size:0.9rem;margin-top:8px;">Run <code>./webloc.sh build</code> first, then open via <code>http://localhost/agents-setup/</code></p>
         </div>
         <div id="grid" class="grid" style="display:none;"></div>
         <div id="empty" class="empty" style="display:none;">
@@ -1230,7 +1383,74 @@ function escapeHtml(text) {
 }
 
 function getReview(name) {
-    return reviews[name] || { reviewed: false, rating: 0, reviewedAt: null, images: [] };
+    return reviews[name] || { reviewed: false, rating: 0, reviewedAt: null, images: [], notes: '' };
+}
+
+function isReviewedItem(item) {
+    const r = getReview(item.name);
+    return r.reviewed === true;
+}
+
+function getReviewedItems() {
+    return data.filter(isReviewedItem).sort((a, b) => {
+        const ra = getReview(a.name);
+        const rb = getReview(b.name);
+        if ((rb.rating || 0) !== (ra.rating || 0)) return (rb.rating || 0) - (ra.rating || 0);
+        return (rb.reviewedAt || '').localeCompare(ra.reviewedAt || '');
+    });
+}
+
+function createFocusCard(item, rank) {
+    const r = getReview(item.name);
+    const row = document.createElement('div');
+    row.className = 'focus-card';
+    row.dataset.name = item.name;
+    const ratingLabel = r.rating > 0 ? `${r.rating}★` : '✓';
+    const desc = item.description || item.domain || '';
+    row.innerHTML = `
+        <span class="focus-rank">${rank}</span>
+        <span class="focus-rating" title="Your rating">${ratingLabel}</span>
+        <span class="focus-name">${escapeHtml(formatDisplayName(item))}</span>
+        <span class="focus-desc">${escapeHtml(desc)}</span>
+        <div class="focus-meta">
+            ${item.hasSetup ? '<span class="setup-pill" title="Setup guide">⚙️</span>' : ''}
+            ${item.stars ? `<span class="list-gh-stars" title="GitHub stars">${formatStars(item.stars)}</span>` : ''}
+            <a href="${item.url}" target="_blank" rel="noopener" class="card-btn card-btn-open" onclick="event.stopPropagation()">Open</a>
+        </div>`;
+    row.addEventListener('click', () => openReviewModal(item));
+    return row;
+}
+
+function renderFocus() {
+    const section = document.getElementById('focusSection');
+    const list = document.getElementById('focusList');
+    const empty = document.getElementById('focusEmpty');
+    const divider = document.getElementById('allSectionDivider');
+    const subtitle = document.getElementById('focusSubtitle');
+    if (!section || !list) return;
+
+    const reviewed = getReviewedItems();
+    section.style.display = 'block';
+
+    if (!reviewed.length) {
+        list.innerHTML = '';
+        empty.style.display = 'block';
+        divider.style.display = data.length ? 'flex' : 'none';
+        if (subtitle) subtitle.textContent = '0 reviewed';
+        return;
+    }
+
+    empty.style.display = 'none';
+    divider.style.display = 'flex';
+    if (subtitle) {
+        const rated = reviewed.filter(i => getReview(i.name).rating > 0).length;
+        subtitle.textContent = rated
+            ? `${reviewed.length} reviewed · ${rated} rated`
+            : `${reviewed.length} reviewed`;
+    }
+
+    list.innerHTML = '';
+    reviewed.forEach((item, i) => list.appendChild(createFocusCard(item, i + 1)));
 }
 
 function mergeReviews(fromFile, fromLocal) {
@@ -1279,6 +1499,7 @@ function updateReview(name, patch) {
     };
     saveReviews();
     refreshCard(name);
+    renderFocus();
     if (activeReviewItem?.name === name) renderReviewModal(activeReviewItem);
 }
 
@@ -1683,6 +1904,7 @@ function render() {
     grid.style.display = viewMode === 'list' ? 'flex' : 'grid';
     grid.innerHTML = '';
     filtered.forEach((item, i) => grid.appendChild(createCard(item, i)));
+    renderFocus();
 }
 
 function setView(mode) {
@@ -1707,7 +1929,7 @@ function updateStats() {
     document.getElementById('totalCount').textContent = data.length;
     document.getElementById('starTotal').textContent = formatStars(data.reduce((s, d) => s + (d.stars || 0), 0)) || '0';
     document.getElementById('githubCount').textContent = data.filter(d => (d.stars || 0) > 0).length;
-    document.getElementById('reviewedCount').textContent = Object.values(reviews).filter(r => r.reviewed).length;
+    document.getElementById('reviewedCount').textContent = getReviewedItems().length;
     document.getElementById('setupCount').textContent = data.filter(d => d.hasSetup).length;
     const latest = data.reduce((max, d) => d.cached > max ? d.cached : max, '');
     document.getElementById('buildTime').textContent = latest ? new Date(latest).toLocaleString() : new Date().toLocaleString();
@@ -1776,6 +1998,7 @@ function importReviews(input) {
             reviews = mergeReviews(reviews, imported);
             saveReviews();
             render();
+            renderFocus();
             alert('Reviews imported successfully.');
         } catch (_) {
             alert('Invalid reviews JSON file.');
