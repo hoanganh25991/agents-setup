@@ -413,7 +413,9 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         .search-input,
         .repo-desc,
         .review-modal-sub,
-        .setup-md {
+        .setup-md,
+        .setup-md p,
+        .setup-md li {
             -webkit-user-select: text;
             user-select: text;
         }
@@ -818,34 +820,83 @@ cat > "$OUTPUT_FILE" << 'HTMLHEAD'
         .repo-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
         .setup-section {
             margin-top: 14px;
-            padding: 14px;
             border-radius: 12px;
             border: 1px solid rgba(106, 155, 94, 0.4);
             background: rgba(106, 155, 94, 0.08);
+            overflow: hidden;
         }
-        .setup-head {
+        .setup-section[open] .setup-summary {
+            border-bottom: 1px solid var(--border);
+        }
+        .setup-summary {
+            padding: 12px 14px;
+            cursor: pointer;
+            list-style: none;
             font-size: 0.78rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--green);
-            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
+        .setup-summary::-webkit-details-marker { display: none; }
+        .setup-chevron {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            transition: transform 0.2s;
+        }
+        .setup-section[open] .setup-chevron { transform: rotate(90deg); }
+        .setup-body { padding: 12px 14px 14px; }
         .setup-md {
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.72rem;
-            line-height: 1.5;
-            color: var(--text);
-            white-space: pre-wrap;
-            word-break: break-word;
-            max-height: 240px;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: var(--text-dim);
+            max-height: 320px;
             overflow-y: auto;
             margin-bottom: 10px;
-            padding: 10px;
-            border-radius: 8px;
-            background: rgba(26, 22, 16, 0.45);
-            border: 1px solid var(--border);
         }
+        .setup-md h3, .setup-md h4 {
+            color: var(--text);
+            font-size: 0.9rem;
+            margin: 10px 0 6px;
+            font-weight: 600;
+        }
+        .setup-md h3:first-child, .setup-md h4:first-child { margin-top: 0; }
+        .setup-md p { margin-bottom: 8px; }
+        .setup-md ul {
+            margin: 6px 0 10px 18px;
+            padding: 0;
+        }
+        .setup-md li { margin-bottom: 4px; }
+        .setup-md a {
+            color: var(--green);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .setup-md code.setup-inline {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.78rem;
+            background: rgba(26, 22, 16, 0.55);
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+        .setup-md pre.setup-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.72rem;
+            line-height: 1.45;
+            background: rgba(26, 22, 16, 0.55);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            overflow-x: auto;
+            margin: 8px 0;
+            color: var(--text);
+        }
+        .setup-md strong { color: var(--text); font-weight: 600; }
         .setup-cmd-row {
             display: flex;
             align-items: center;
@@ -1264,6 +1315,52 @@ function getSetupPillHtml(item) {
     return `<span class="setup-pill" title="Setup guide available">⚙️</span>`;
 }
 
+function inlineSetupMd(text) {
+    let s = escapeHtml(text);
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/`([^`]+)`/g, '<code class="setup-inline">$1</code>');
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) =>
+        `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${label}</a>`);
+    return s;
+}
+
+function renderSetupMarkdown(md) {
+    if (!md) return '';
+    const parts = md.split(/(```[\s\S]*?```)/g);
+    return parts.map(part => {
+        if (part.startsWith('```')) {
+            const code = part.replace(/^```[^\n]*\n?/, '').replace(/```\s*$/, '');
+            return `<pre class="setup-code"><code>${escapeHtml(code.trim())}</code></pre>`;
+        }
+        const lines = part.split('\n');
+        let html = '';
+        let inList = false;
+        const closeList = () => { if (inList) { html += '</ul>'; inList = false; } };
+        for (const raw of lines) {
+            const line = raw.trimEnd();
+            if (!line.trim()) { closeList(); continue; }
+            if (/^### (.+)$/.test(line)) {
+                closeList();
+                html += `<h4>${inlineSetupMd(line.replace(/^### /, ''))}</h4>`;
+            } else if (/^## (.+)$/.test(line)) {
+                closeList();
+                html += `<h3>${inlineSetupMd(line.replace(/^## /, ''))}</h3>`;
+            } else if (/^# (.+)$/.test(line)) {
+                closeList();
+                html += `<h3>${inlineSetupMd(line.replace(/^# /, ''))}</h3>`;
+            } else if (/^[-*] (.+)$/.test(line)) {
+                if (!inList) { html += '<ul>'; inList = true; }
+                html += `<li>${inlineSetupMd(line.replace(/^[-*] /, ''))}</li>`;
+            } else {
+                closeList();
+                html += `<p>${inlineSetupMd(line)}</p>`;
+            }
+        }
+        closeList();
+        return html;
+    }).join('');
+}
+
 function buildSetupDetailHtml(item) {
     if (!item.hasSetup) return '';
     const cmd = item.setupSh ? `./${item.setupSh}` : '';
@@ -1271,16 +1368,21 @@ function buildSetupDetailHtml(item) {
         ? `<a href="${item.setupPath}setup.md" target="_blank" rel="noopener" class="repo-open-link setup-files-link">Open setup files ↗</a>`
         : '';
     return `
-        <div class="setup-section">
-            <div class="setup-head">⚙️ Setup</div>
-            ${item.setupMd ? `<pre class="setup-md">${escapeHtml(item.setupMd)}</pre>` : ''}
-            ${cmd ? `
-            <div class="setup-cmd-row">
-                <code class="setup-cmd">${escapeHtml(cmd)}</code>
-                <button type="button" class="card-btn setup-copy-btn">Copy cmd</button>
-            </div>` : ''}
-            ${filesLink}
-        </div>`;
+        <details class="setup-section">
+            <summary class="setup-summary">
+                <span>⚙️ Setup</span>
+                <span class="setup-chevron">▸</span>
+            </summary>
+            <div class="setup-body">
+                ${item.setupMd ? `<div class="setup-md">${renderSetupMarkdown(item.setupMd)}</div>` : ''}
+                ${cmd ? `
+                <div class="setup-cmd-row">
+                    <code class="setup-cmd">${escapeHtml(cmd)}</code>
+                    <button type="button" class="card-btn setup-copy-btn">Copy cmd</button>
+                </div>` : ''}
+                ${filesLink}
+            </div>
+        </details>`;
 }
 
 let activeReviewItem = null;
@@ -1463,11 +1565,16 @@ function bindReviewModal(container, item) {
     });
 
     const cmd = item.setupSh ? `./${item.setupSh}` : '';
-    container.querySelector('.setup-copy-btn')?.addEventListener('click', async () => {
+    container.querySelector('.setup-copy-btn')?.addEventListener('click', async (e) => {
+        e.stopPropagation();
         if (!cmd) return;
         await navigator.clipboard.writeText(cmd);
         const btn = container.querySelector('.setup-copy-btn');
         if (btn) { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy cmd', 1500); }
+    });
+
+    container.querySelector('.setup-section')?.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) e.stopPropagation();
     });
 }
 

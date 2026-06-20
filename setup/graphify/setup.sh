@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Graphify bootstrap — chỉ cài vào ~/.agents (skill + rule).
+# Graphify bootstrap — installs only into ~/.agents (skill + rule).
 # Usage:
 #   ./setup/graphify/setup.sh              # CLI + ~/.agents/skills + ~/.agents/rules
-#   ./setup/graphify/setup.sh --build      # thêm: build graph repo hiện tại (offline, chỉ code)
-#   ./setup/graphify/setup.sh --hooks      # thêm: auto-rebuild graph sau mỗi commit (repo hiện tại)
-#   ./setup/graphify/setup.sh --global-graph  # đăng ký graph vào ~/.graphify/global.json
+#   ./setup/graphify/setup.sh --build      # also: build graph for current repo (offline, code only)
+#   ./setup/graphify/setup.sh --hooks      # also: auto-rebuild graph after each commit (current repo)
+#   ./setup/graphify/setup.sh --global-graph  # register graph in ~/.graphify/global.json
 
 set -euo pipefail
 
