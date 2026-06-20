@@ -1,0 +1,47 @@
+---
+description: agents-setup repo conventions — setup docs, install layout, English-only docs
+alwaysApply: true
+---
+
+# agents-setup conventions
+
+## Language
+
+All documentation in this repo is **English only**:
+
+- `setup/*/setup.md` and `setup/*/review.md`
+- Comments in `setup/*/setup.sh` intended for users
+- Commit messages and PR descriptions for this repo
+
+Do not add Vietnamese or other non-English prose to setup guides or project rules. User chat may be any language; repo artifacts stay English.
+
+## Setup layout
+
+Each tool under `setup/<name>/`:
+
+| File | Role |
+|------|------|
+| `setup.md` | Install guide, daily use, troubleshooting |
+| `setup.sh` | Bootstrap script (when present) |
+| `review.json` / `review.md` | Visualizer review metadata |
+
+**Install target:** prefer `~/.agents/skills/<name>/` for agent skills. Some tools also use `~/.gnhf/`, `~/.config/<tool>/`, or `~/.local/bin/` wrappers — document paths in that tool's `setup.md`.
+
+**Not in repo:** installed skills, global CLI binaries, secrets (`.env`, API keys).
+
+## Cursor integration patterns
+
+| Tool | Cursor chat | Cursor agent CLI |
+|------|-------------|------------------|
+| Skills (last30days, lavish, …) | `/skill-name topic` | `agent -p -f --trust "/skill-name topic"` |
+| GNHF | natural language + gnhf skill | `gnhf --agent acp:cursor …` |
+| AXIs / CLIs | natural language | run CLI directly |
+
+Cursor Agent CLI has **no** `--skill` flag. Use slash commands, explicit skill names in prompts, or `npx skills use … | agent -p`.
+
+## When editing setup docs
+
+1. Match tone/structure of existing guides (e.g. `setup/lavish-axi/setup.md`, `setup/graphify/setup.md`).
+2. Keep sections: Layout, Prerequisites, Install, Daily use, Troubleshooting.
+3. Re-run or reference the `setup.sh` script when changing install steps.
+4. Never commit real API keys or tokens in examples.

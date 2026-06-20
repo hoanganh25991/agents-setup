@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Run /last30days via Cursor agent CLI with live progress on stderr."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+
+
+def _tool_label(payload: dict) -> str:
+    tc = payload.get("tool_call") or {}
+    desc = (tc.get("description") or "").strip()
+    if desc:
+        return desc
+    shell = tc.get("shellToolCall") or {}
+    cmd = ((shell.get("args") or {}).get("command") or "").strip()
+    if cmd:
+        return cmd if len(cmd) <= 120 else cmd[:117] + "..."
+    return tc.get("toolCallId") or "tool"
+
+
+def main() -> int:
+    if len(sys.argv) < 2:
+        print("Usage: last30days-agent <topic>", file=sys.stderr)
+        print("", file=sys.stderr)
+        print("Examples:", file=sys.stderr)
+        print('  last30days-agent "top github ai agents"', file=sys.stderr)
+        return 1
+
+    topic = " ".join(sys.argv[1:])
+    prompt = f"/last30days {topic}"
+
+    print("→ Cursor agent /last30days", file=sys.stderr)
+    print(f"  topic: {topic}", file=sys.stderr)
+    print("  expect: 3–8 min (WebSearch + engine fetch + synthesis)", file=sys.stderr)
+    print("", file=sys.stderr)
+
+    proc = subprocess.Popen(
+        [
+            "agent",
+            "-p",
+            "-f",
+            "--trust",
+            "--output-format",
+            "stream-json",
+            "--stream-partial-output",
+            prompt,
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+    )
+
+    assert proc.stdout is not None
+    final = ""
+    for raw in proc.stdout:
+        line = raw.strip()
+        if not line:
+            continue
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+
+        kind = event.get("type")
+        if kind == "tool_call":
+            sub = event.get("subtype") or "event"
+            print(f"  · {sub}: {_tool_label(event)}", file=sys.stderr, flush=True)
+        elif kind == "thinking" and event.get("subtype") == "delta":
+            # Optional heartbeat — comment out if too noisy
+            pass
+        elif kind == "result" and event.get("subtype") == "success":
+            final = (event.get("result") or "").strip()
+
+    code = proc.wait()
+    if final:
+        print(final)
+    elif code != 0:
+        print("Agent exited without a result.", file=sys.stderr)
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
