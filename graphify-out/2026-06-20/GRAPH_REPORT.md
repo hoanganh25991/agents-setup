@@ -1,16 +1,16 @@
 # Graph Report - agents-setup  (2026-06-20)
 
 ## Corpus Check
-- 15 files · ~11,464 words
+- 15 files · ~11,491 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 54 nodes · 49 edges · 14 communities (3 shown, 11 thin omitted)
+- 55 nodes · 50 edges · 14 communities (3 shown, 11 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `421b54b0`
+- Built from commit: `bfb03b61`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -63,12 +63,12 @@ Cohesion: 0.83
 Nodes (3): create_setup(), list_missing(), setup.sh script
 
 ## Knowledge Gaps
-- **11 isolated node(s):** `setup.sh script`, `setup.sh script`, `setup.sh script`, `setup.sh script`, `common.sh script` (+6 more)
+- **12 isolated node(s):** `setup.sh script`, `UV_TOOL_DIR`, `setup.sh script`, `setup.sh script`, `setup.sh script` (+7 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What connects `setup.sh script`, `setup.sh script`, `setup.sh script` to the rest of the system?**
-  _11 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `setup.sh script`, `UV_TOOL_DIR`, `setup.sh script` to the rest of the system?**
+  _12 weakly-connected nodes found - possible documentation gaps or missing edges._

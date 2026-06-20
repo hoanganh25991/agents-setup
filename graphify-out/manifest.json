@@ -78,5 +78,15 @@
     "mtime": 1781968706.847643,
     "ast_hash": "78db3054b767b22be2bc653d328850da",
     "semantic_hash": ""
+  },
+  "setup/axi/review.json": {
+    "mtime": 1781969655.3222923,
+    "ast_hash": "8617999982510246576538d3654ba2e4",
+    "semantic_hash": ""
+  },
+  "setup/axi/setup.sh": {
+    "mtime": 1781969646.2662232,
+    "ast_hash": "bfd25aa844012b43492a94f1ea311778",
+    "semantic_hash": ""
   }
 }
