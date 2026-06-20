@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database — Deep Dive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1a1610;
+      --surface: #2a2318;
+      --surface-2: #352c1f;
+      --text: #f2ebe0;
+      --text-dim: #a8957a;
+      --accent: #d8722e;
+      --accent-soft: rgba(216, 114, 46, 0.14);
+      --green: #6a9b5e;
+      --green-soft: rgba(106, 155, 94, 0.14);
+      --gold: #e8a830;
+      --border: #4a3f30;
+      --danger: #d45d5d;
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "IBM Plex Sans", sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(216, 114, 46, 0.12) 0%, transparent 42%),
+        radial-gradient(ellipse at 10% 100%, rgba(106, 155, 94, 0.08) 0%, transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-width: 0;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 32px 80px;
+      min-width: 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 36px;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: 0.98;
+      font-weight: 400;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .lead {
+      color: var(--text-dim);
+      font-size: 1.08rem;
+      max-width: 58ch;
+      min-width: 0;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(216,114,46,0.08), rgba(42,35,24,0.9));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      min-width: 0;
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+      min-width: 0;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .stat .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .stat .value {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      line-height: 1.1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    section {
+      margin-bottom: 28px;
+      min-width: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 400;
+      min-width: 0;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .stack {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .layer {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255,255,255,0.04);
+      min-width: 0;
+    }
+
+    .layer .name {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--gold);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .layer .desc {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .arrow {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 0;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      background: rgba(0,0,0,0.12);
+    }
+
+    td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      width: 18%;
+    }
+
+    .good { color: var(--green); }
+    .warn { color: var(--gold); }
+    .bad { color: var(--danger); }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      min-width: 0;
+    }
+
+    .pill {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      background: rgba(255,255,255,0.02);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .code {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      background: #120f0c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      overflow-x: auto;
+      color: #f6dcc7;
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .risk {
+      background: rgba(212, 93, 93, 0.08);
+      border: 1px solid rgba(212, 93, 93, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .risk strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #ffb4b4;
+    }
+
+    .risk p {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .input-panel {
+      background: linear-gradient(180deg, rgba(106,155,94,0.08), rgba(42,35,24,0.95));
+      border: 1px solid rgba(106,155,94,0.25);
+      border-radius: 18px;
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .input-panel p {
+      color: var(--text-dim);
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      min-width: 0;
+    }
+
+    label.choice {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    label.choice input { margin-top: 3px; }
+
+    label.choice span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    label.choice strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    label.choice small {
+      color: var(--text-dim);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      min-width: 0;
+    }
+
+    button {
+      font-family: var(--sans);
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1a1208;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .footnote {
+      margin-top: 28px;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .callout {
+      background: var(--green-soft);
+      border: 1px solid rgba(106, 155, 94, 0.28);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 16px;
+      min-width: 0;
+    }
+
+    .callout h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .callout p, .callout li {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .callout ul {
+      margin: 10px 0 0 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .callout strong { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .two-col, .risk-grid, .choices {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .layer { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Technical plan · deep dive</div>
+        <h1>Database in depth</h1>
+        <p class="lead">
+          How data is stored, queried, and kept consistent — from the application down to disk.
+          Annotate anything you want expanded, corrected, or turned into an implementation plan.
+        </p>
+      </div>
+      <aside class="hero-card">
+        <strong>Goal for this review</strong>
+        <p>
+          Decide which database layer matters for your next project: embedded SQLite, managed Postgres,
+          or something else — and what tradeoffs you accept on consistency, scale, and ops burden.
+        </p>
+      </aside>
+    </header>
+
+    <div class="grid-3">
+      <div class="stat">
+        <div class="label">Read path</div>
+        <div class="value">Index → page → row</div>
+      </div>
+      <div class="stat">
+        <div class="label">Write path</div>
+        <div class="value">WAL → buffer → flush</div>
+      </div>
+      <div class="stat">
+        <div class="label">Safety net</div>
+        <div class="value">ACID + isolation</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <h2>Architecture stack</h2>
+        <span class="tag">diagram playbook</span>
+      </div>
+      <div class="panel stack">
+        <div class="layer"><div class="name">Application</div><div class="desc">ORM / query builder / raw SQL — shapes how you think about transactions and N+1 queries.</div></div>
+        <div class="arrow">↓</div>
+        <div class="layer"><div class="name">Connection pool</div><div class="desc">Reuses TCP sessions; too few connections = queueing; too many = DB overload.</div></div>
+        <div class="arrow">↓</div>
+        <div class="layer"><div class="name">Parser + planner</div><div class="desc">Turns SQL into a plan; indexes and stats decide if a query scans 10 rows or 10M.</div></div>
+        <div class="arrow">↓</div>
+        <div class="layer"><div class="name">Storage engine</div><div class="desc">B-tree / LSM / heap files — where rows actually live and how updates are merged.</div></div>
+        <div class="arrow">↓</div>
+        <div class="layer"><div class="name">WAL + pages on disk</div><div class="desc">Durability: commit returns after WAL fsync; data pages flush later in checkpoints.</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Pick your engine</h2>
+        <span class="tag">comparison playbook</span>
+      </div>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Best when</th>
+              <th>Watch out</th>
+              <th>In agents-setup context</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="sqlite-row">
+              <td>SQLite</td>
+              <td class="good">Một file `.db` local — app nhỏ, prototype, cache dữ liệu, tool CLI đọc schema</td>
+              <td class="warn"><strong>Không phải server đa user.</strong> Chỉ 1 writer cùng lúc → không dùng làm DB chính cho web app nhiều user ghi song song.</td>
+              <td><code>sqlite-axi</code> — agent đọc schema + query read-only, output gọn (TOON), an toàn hơn raw SQL</td>
+            </tr>
+            <tr>
+              <td>Postgres</td>
+              <td class="good">Relational truth, JSON, extensions, serious apps</td>
+              <td class="warn">Ops: backups, migrations, connection limits</td>
+              <td>Default when the product outgrows files/JSON</td>
+            </tr>
+            <tr>
+              <td>Redis</td>
+              <td class="good">Cache, queues, ephemeral session state</td>
+              <td class="bad">Not your primary source of truth</td>
+              <td>Speed layer — not a replacement for SQL</td>
+            </tr>
+            <tr>
+              <td>Document DB</td>
+              <td class="good">Flexible schema, nested docs, rapid iteration</td>
+              <td class="warn">Joins, constraints, reporting get harder</td>
+              <td>Use when shape changes faster than migrations</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="callout">
+          <h3>SQLite & sqlite-axi — trả lời nhanh</h3>
+          <p><strong>“One writer” nghĩa là gì, vẫn giúp được gì?</strong></p>
+          <ul>
+            <li><strong>Vẫn tốt cho:</strong> database local trên máy dev, bookmark cache (`.data/*.json` kèm SQLite), inspect schema, migration test, agent đọc dữ liệu offline.</li>
+            <li><strong>Không phù hợp:</strong> production app nhiều user cùng ghi (order, chat realtime) — chuyển Postgres.</li>
+          </ul>
+          <p style="margin-top: 14px;"><strong>Tại sao có sqlite-axi trong agents-setup?</strong></p>
+          <ul>
+            <li>Agent cần “nhìn” DB mà không dump cả file hay chạy SQL tùy tiện.</li>
+            <li><code>sqlite-axi</code> trả schema + sample rows dạng token-efficient — phù hợp workflow agent hơn <code>sqlite3</code> raw.</li>
+            <li>Read-only by design → ít rủi ro agent xóa/sửa nhầm dữ liệu.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div>
+        <div class="section-head"><h2>Transactions</h2><span class="tag">plan</span></div>
+        <div class="panel">
+          <p style="color: var(--text-dim); margin-bottom: 12px;">
+            A transaction groups writes so they succeed together or roll back together.
+          </p>
+          <div class="pill-row">
+            <span class="pill"><strong>A</strong> Atomicity</span>
+            <span class="pill"><strong>C</strong> Consistency</span>
+            <span class="pill"><strong>I</strong> Isolation</span>
+            <span class="pill"><strong>D</strong> Durability</span>
+          </div>
+          <p style="color: var(--text-dim); margin-top: 14px; font-size: 0.92rem;">
+            Isolation levels (Read Committed → Serializable) trade correctness for concurrency.
+            Most apps live at Read Committed or Repeatable Read; know where race bugs hide.
+          </p>
+        </div>
+      </div>
+      <div>
+        <div class="section-head"><h2>Indexing</h2><span class="tag">code</span></div>
+        <div class="panel">
+          <div class="code">-- B-tree index: great for equality + range
+CREATE INDEX idx_users_email ON users(email);
+
+-- Composite: leftmost prefix matters
+CREATE INDEX idx_orders_user_created
+  ON orders(user_id, created_at DESC);
+
+-- Covering index avoids heap lookups
+CREATE INDEX idx_sessions_cover
+  ON sessions(token) INCLUDE (user_id, expires_at);</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Risks before you choose</h2>
+        <span class="tag">plan pitfalls</span>
+      </div>
+      <div class="risk-grid">
+        <div class="risk">
+          <strong>Migration debt</strong>
+          <p>Schema changes without a migration strategy block shipping. Plan backwards-compatible steps early.</p>
+        </div>
+        <div class="risk">
+          <strong>Hidden N+1</strong>
+          <p>ORM convenience can explode into hundreds of queries. Measure query count in dev.</p>
+        </div>
+        <div class="risk">
+          <strong>Backup theater</strong>
+          <p>Backups you never restore are worthless. Test restore quarterly, not yearly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="input-panel" data-lavish-question="focus-area">
+      <h2 style="font-family: var(--serif); font-size: 1.7rem; margin-bottom: 8px;">What should we go deeper on?</h2>
+      <p>Select one or more areas — I'll expand the next artifact revision based on your choice.</p>
+      <div class="choices">
+        <label class="choice">
+          <input type="checkbox" name="focus" value="storage">
+          <span><strong>Storage engines</strong><small>B-trees, WAL, page layout, vacuum</small></span>
+        </label>
+        <label class="choice">
+          <input type="checkbox" name="focus" value="sql">
+          <span><strong>Query planning</strong><small>EXPLAIN, indexes, stats, slow queries</small></span>
+        </label>
+        <label class="choice">
+          <input type="checkbox" name="focus" value="distributed">
+          <span><strong>Distributed DBs</strong><small>Replication, sharding, CAP, consensus</small></span>
+        </label>
+        <label class="choice">
+          <input type="checkbox" name="focus" value="agents">
+          <span><strong>Agents + data</strong><small>sqlite-axi, embeddings, RAG stores</small></span>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" type="button" data-lavish-action onclick="window.lavish.queuePrompt('Go deeper on: ' + getFocus())">
+          Queue answer
+        </button>
+        <button class="btn-secondary" type="button" data-lavish-action onclick="window.lavish.queuePrompt('Please rewrite this plan for my specific project constraints.')">
+          Ask for project-specific plan
+        </button>
+      </div>
+    </section>
+
+    <p class="footnote">
+      Design matched to agents-setup visualizer tokens. Open in Lavish to annotate sections, select text, or queue feedback.
+    </p>
+  </main>
+
+  <script>
+    function getFocus() {
+      return [...document.querySelectorAll('input[name="focus"]:checked')]
+        .map(el => el.value)
+        .join(', ') || 'general database fundamentals';
+    }
+  </script>
+</body>
+</html>

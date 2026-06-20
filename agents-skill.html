@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Skills — how they work in agents-setup</title>
+  <script>
+    (function () {
+      var k = 'agents-skill-theme';
+      var s = localStorage.getItem(k);
+      var d = s === 'dark' || (!s && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', d);
+    })();
+  </script>
+  <style>
+    :root {
+      --ivory:    #FAF9F5;
+      --slate:    #141413;
+      --clay:     #D97757;
+      --oat:      #E3DACC;
+      --olive:    #788C5D;
+      --gray-150: #F0EEE6;
+      --gray-300: #D1CFC5;
+      --gray-500: #87867F;
+      --gray-700: #3D3D3A;
+      --white:    #FFFFFF;
+      --panel:    #FFFFFF;
+      --serif: ui-serif, Georgia, "Times New Roman", serif;
+      --sans:  system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono:  ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --shadow: 0 1px 3px rgba(20, 20, 19, 0.06);
+    }
+    html.dark {
+      --ivory:    #141413;
+      --slate:    #FAF9F5;
+      --clay:     #E08B6F;
+      --oat:      #2A2926;
+      --olive:    #9AAF82;
+      --gray-150: #1F1E1B;
+      --gray-300: #3D3D3A;
+      --gray-500: #9C9A93;
+      --gray-700: #D1CFC5;
+      --white:    #1F1E1B;
+      --panel:    #1F1E1B;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--ivory);
+      color: var(--gray-700);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding: 56px 24px 120px;
+    }
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 48px;
+    }
+    @media (max-width: 920px) {
+      .page { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+
+    .theme-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      appearance: none;
+      border: 1.5px solid var(--gray-300);
+      background: var(--panel);
+      color: var(--gray-700);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .theme-btn:hover { border-color: var(--clay); color: var(--slate); }
+
+    nav {
+      position: sticky;
+      top: 32px;
+      align-self: start;
+      font-size: 13px;
+    }
+    nav .label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 12px;
+    }
+    nav a {
+      display: block;
+      padding: 5px 0 5px 12px;
+      border-left: 2px solid var(--gray-300);
+      color: var(--gray-700);
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--slate); border-color: var(--slate); }
+    nav a.l2 { padding-left: 24px; font-size: 12.5px; color: var(--gray-500); }
+    nav .files {
+      margin-top: 28px;
+      border-top: 1px solid var(--gray-300);
+      padding-top: 16px;
+    }
+    nav .files code {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gray-500);
+      padding: 3px 0;
+    }
+
+    header { margin-bottom: 12px; }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 32px;
+      color: var(--slate);
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    .tldr {
+      border: 1.5px solid var(--gray-300);
+      border-left: 3px solid var(--clay);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 16px 18px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow);
+    }
+    .tldr b { color: var(--slate); }
+
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--slate);
+      margin: 40px 0 14px;
+      scroll-margin-top: 24px;
+    }
+    h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 17px;
+      color: var(--slate);
+      margin: 24px 0 10px;
+    }
+    p { margin-bottom: 12px; max-width: 680px; }
+    code {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--gray-150);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    a { color: var(--clay); }
+    a:hover { text-decoration: none; }
+
+    details {
+      border: 1.5px solid var(--gray-300);
+      border-radius: 10px;
+      background: var(--panel);
+      margin: 14px 0;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--slate);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "▸";
+      color: var(--clay);
+      font-family: var(--sans);
+      font-size: 12px;
+      transition: transform 120ms;
+    }
+    details[open] summary::before { transform: rotate(90deg); }
+    summary .where {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gray-500);
+      margin-left: auto;
+    }
+    details .body { padding: 0 16px 16px; }
+    details .body p { font-size: 14px; }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 8px;
+      max-width: 720px;
+    }
+    .flow-step {
+      flex: 1 1 140px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .flow-step .num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--clay);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .flow-step strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+    .flow-step span { font-size: 13px; color: var(--gray-500); }
+
+    .tabs {
+      border: 1.5px solid var(--gray-300);
+      border-radius: 10px;
+      background: var(--panel);
+      margin: 16px 0 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .tabbar {
+      display: flex;
+      border-bottom: 1px solid var(--gray-300);
+      background: var(--gray-150);
+      overflow-x: auto;
+    }
+    .tabbar button {
+      appearance: none;
+      border: none;
+      background: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--gray-500);
+      padding: 10px 16px;
+      cursor: pointer;
+      border-right: 1px solid var(--gray-300);
+      white-space: nowrap;
+    }
+    .tabbar button.on {
+      background: var(--panel);
+      color: var(--slate);
+      border-bottom: 2px solid var(--clay);
+      margin-bottom: -1px;
+    }
+    .tabs pre {
+      display: none;
+      margin: 0;
+      padding: 16px 18px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--slate);
+      overflow-x: auto;
+      background: var(--panel);
+    }
+    .tabs pre.on { display: block; }
+    .hl { color: var(--clay); }
+    .cm { color: var(--gray-500); }
+    .kw { color: var(--olive); }
+
+    .callout {
+      display: flex;
+      gap: 12px;
+      border: 1.5px solid var(--oat);
+      background: color-mix(in srgb, var(--oat) 35%, transparent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      font-size: 14px;
+      max-width: 680px;
+    }
+    .callout .ico { color: var(--clay); font-weight: 600; flex-shrink: 0; }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+      max-width: 720px;
+    }
+    .skill-card {
+      border: 1.5px solid var(--gray-300);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .skill-card strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+    .skill-card span { font-size: 12.5px; color: var(--gray-500); line-height: 1.45; }
+
+    table {
+      width: 100%;
+      max-width: 720px;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 14px 0;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--gray-300);
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+      background: var(--gray-150);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    dl.faq { margin-top: 8px; }
+    dl.faq dt {
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--slate);
+      margin-top: 18px;
+    }
+    dl.faq dd { font-size: 14px; margin: 4px 0 0; max-width: 640px; }
+
+    .diagram {
+      max-width: 720px;
+      margin: 20px 0;
+      padding: 20px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 10px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--gray-700);
+      overflow-x: auto;
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+
+<button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐ theme</button>
+
+<div class="page">
+  <nav>
+    <div class="label">On this page</div>
+    <a href="#tldr">TL;DR</a>
+    <a href="#what">What is a skill?</a>
+    <a href="#anatomy">SKILL.md anatomy</a>
+    <a href="#locations">Where skills live</a>
+    <a href="#workflow">agents-setup workflow</a>
+    <a href="#workflow" class="l2">Collect</a>
+    <a href="#workflow" class="l2">Review</a>
+    <a href="#workflow" class="l2">Install</a>
+    <a href="#workflow" class="l2">Use</a>
+    <a href="#installed">Installed here</a>
+    <a href="#invoke">Invoking skills</a>
+    <a href="#faq">FAQ</a>
+    <div class="files">
+      <div class="label">Key paths</div>
+      <code>~/.agents/skills/</code>
+      <code>~/.cursor/skills/</code>
+      <code>.cursor/skills/</code>
+      <code>setup/&lt;name&gt;/</code>
+    </div>
+  </nav>
+
+  <main>
+    <header>
+      <div class="eyebrow">Research &amp; Learning · concept explainer</div>
+      <h1>Agent Skills in <code>agents-setup</code></h1>
+      <div class="tldr" id="tldr">
+        <b>TL;DR</b> — An <em>agent skill</em> is a folder with a <code>SKILL.md</code> file: YAML frontmatter
+        plus instructions that teach the coding agent a specialized workflow. This repo is your personal
+        catalog — bookmark repos, review them in the visualizer, install skills via <code>setup/&lt;name&gt;/</code>,
+        then invoke them in Cursor chat with <code>/skill-name</code> or natural language.
+      </div>
+    </header>
+
+    <h2 id="what">What is an agent skill?</h2>
+    <p>Skills are portable expertise. Instead of repeating the same context every session — how to build
+      HTML artifacts, run a Blender MCP workflow, or export slides — you encode it once. The agent reads
+      <code>SKILL.md</code> when the task matches the skill's <code>description</code> in frontmatter, or when
+      you attach or slash-invoke it explicitly.</p>
+
+    <div class="diagram">  You                         Agent                    Skill
+   │                            │                         │
+   │  "/html agents skill"      │                         │
+   ├───────────────────────────►│  read SKILL.md          │
+   │                            ├────────────────────────►│
+   │                            │◄────────────────────────┤
+   │                            │  follow workflow        │
+   │◄───────────────────────────┤  write artifact.html    │
+   │  agents-skill.html         │                         │</div>
+
+    <p>Skills can bundle reference files, scripts, and templates. The
+      <a href="https://github.com/plannotator/effective-html">effective-html</a> family ships
+      <code>references/html-effectiveness/</code> as style guides; <code>frontend-slides</code> ships CSS
+      presets and animation patterns.</p>
+
+    <h2 id="anatomy">SKILL.md anatomy</h2>
+    <p>Every skill starts with YAML frontmatter. The <code>description</code> field is how the agent decides
+      whether to auto-apply the skill — keep it specific about <em>what</em> and <em>when</em>.</p>
+
+    <div class="tabs" data-tabs>
+      <div class="tabbar">
+        <button class="on" data-t="0">minimal</button>
+        <button data-t="1">with scripts</button>
+        <button data-t="2">frontmatter fields</button>
+      </div>
+<pre class="on"><span class="cm">---</span>
+<span class="kw">name:</span> html
+<span class="kw">description:</span> Create self-contained HTML artifacts in the
+  effective HTML style. Use for reports, explainers,
+  comparisons — anything delivered as one .html file.
+<span class="cm">---</span>
+
+<span class="hl"># HTML</span>
+
+Review <span class="kw">references/html-effectiveness/</span>.
+Match style, density, and tone. Always include dark mode.</pre>
+<pre>skill-name/
+├── <span class="hl">SKILL.md</span>              <span class="cm"># required</span>
+├── reference.md          <span class="cm"># optional deep docs</span>
+├── references/           <span class="cm"># optional examples</span>
+└── scripts/
+    ├── setup.sh          <span class="cm"># install / sync</span>
+    └── export-pptx.sh      <span class="cm"># task automation</span></pre>
+<pre><span class="kw">name</span>          <span class="cm"># slash command id (lowercase, hyphens)</span>
+<span class="kw">description</span>   <span class="cm"># trigger text — be explicit</span>
+<span class="kw">disable-model-invocation</span>  <span class="cm"># optional; user must invoke</span>
+
+<span class="cm">Body = markdown instructions the agent follows verbatim.</span>
+<span class="cm">Prefer workflows over encyclopedic reference dumps.</span></pre>
+    </div>
+
+    <div class="callout">
+      <span class="ico">★</span>
+      <div><code>~/.cursor/skills-cursor/</code> is reserved for Cursor built-ins. Put personal skills in
+        <code>~/.cursor/skills/</code> or <code>~/.agents/skills/</code>; put team-shared skills in
+        <code>.cursor/skills/</code> inside a project.</div>
+    </div>
+
+    <h2 id="locations">Where skills live</h2>
+    <table>
+      <thead>
+        <tr><th>Location</th><th>Scope</th><th>Typical use</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>~/.agents/skills/</code></td>
+          <td>Personal, cross-project</td>
+          <td>Skills installed by <code>agents-setup</code> scripts (html, lavish, frontend-slides, …)</td>
+        </tr>
+        <tr>
+          <td><code>~/.cursor/skills/</code></td>
+          <td>Personal, cross-project</td>
+          <td>Cursor-native skills (canvas, create-hook, tavily, …)</td>
+        </tr>
+        <tr>
+          <td><code>.cursor/skills/</code></td>
+          <td>Project repo</td>
+          <td>Team conventions checked into git</td>
+        </tr>
+        <tr>
+          <td><code>setup/&lt;name&gt;/</code></td>
+          <td>This repo only</td>
+          <td>Install guide + <code>setup.sh</code> — not the skill itself, but how to get it</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="workflow">The agents-setup workflow</h2>
+    <p>This repository is a personal harness for discovering and adopting agent tooling — not a monorepo of
+      skills themselves. Each bookmark is a <code>.webloc</code>; the visualizer at <code>index.html</code>
+      lets you search, rate, and read setup guides.</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="num">01</div>
+        <strong>Collect</strong>
+        <span><code>./webloc.sh add &lt;url&gt;</code> saves a repo as a bookmark</span>
+      </div>
+      <div class="flow-step">
+        <div class="num">02</div>
+        <strong>Review</strong>
+        <span>Rate in the visualizer or <code>review.json</code></span>
+      </div>
+      <div class="flow-step">
+        <div class="num">03</div>
+        <strong>Install</strong>
+        <span><code>setup/&lt;name&gt;/setup.sh</code> copies skill to <code>~/.agents</code></span>
+      </div>
+      <div class="flow-step">
+        <div class="num">04</div>
+        <strong>Use</strong>
+        <span>Slash-invoke or describe the task in Cursor chat</span>
+      </div>
+    </div>
+
+    <details open>
+      <summary>1 · Collect a skill repo <span class="where">webloc.sh add</span></summary>
+      <div class="body">
+        <p>Point the CLI at a GitHub repo that publishes agent skills — effective-html, frontend-slides,
+          graphify, deep-plan, lavish-axi, and others. The build step crawls metadata (stars, description,
+          OpenGraph image) into <code>.data/</code>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>2 · Review before adopting <span class="where">setup/&lt;name&gt;/review.json</span></summary>
+      <div class="body">
+        <p>Mark <code>"reviewed": true</code> and a rating. Reviewed items surface in the
+          <strong>Focus</strong> section of the visualizer so your best picks stay visible.</p>
+      </div>
+    </details>
+    <details>
+      <summary>3 · Install with setup scripts <span class="where">setup/&lt;name&gt;/setup.sh</span></summary>
+      <div class="body">
+        <p>Each <code>setup.md</code> documents layout, install command, and daily-use prompts. Scripts
+          typically clone or sync into <code>~/.agents/skills/</code>. Re-run anytime to refresh.</p>
+      </div>
+    </details>
+    <details>
+      <summary>4 · Invoke in daily work <span class="where">Cursor chat</span></summary>
+      <div class="body">
+        <p>Type <code>/html</code>, <code>/lavish</code>, or attach the skill. The agent loads instructions
+          and produces output in the skill's format — HTML artifact, slide deck, annotated review surface,
+          etc.</p>
+      </div>
+    </details>
+
+    <h2 id="installed">Skills with setup guides here</h2>
+    <p>Fourteen repos have install scaffolding under <code>setup/</code> in this workspace:</p>
+
+    <div class="skill-grid">
+      <div class="skill-card"><strong>effective-html</strong><span>html, html-plan, html-diagram artifacts</span></div>
+      <div class="skill-card"><strong>frontend-slides</strong><span>PowerPoint-like web slide decks</span></div>
+      <div class="skill-card"><strong>lavish-axi</strong><span>Annotatable HTML review surface</span></div>
+      <div class="skill-card"><strong>deep-plan</strong><span>Sectionized implementation plans</span></div>
+      <div class="skill-card"><strong>graphify</strong><span>Codebase knowledge graphs</span></div>
+      <div class="skill-card"><strong>blender-mcp</strong><span>Blender scene control via MCP</span></div>
+      <div class="skill-card"><strong>git-secret-scan</strong><span>Scan history for leaked secrets</span></div>
+      <div class="skill-card"><strong>axi</strong><span>AXI CLI + MCP ecosystem</span></div>
+      <div class="skill-card"><strong>gh-axi</strong><span>GitHub via AXI</span></div>
+      <div class="skill-card"><strong>gws-axi</strong><span>Google Workspace via AXI</span></div>
+      <div class="skill-card"><strong>npm-axi</strong><span>npm via AXI</span></div>
+      <div class="skill-card"><strong>slack-axi</strong><span>Slack via AXI</span></div>
+      <div class="skill-card"><strong>sqlite-axi</strong><span>SQLite via AXI</span></div>
+      <div class="skill-card"><strong>chrome-devtools-axi</strong><span>Browser DevTools via AXI</span></div>
+    </div>
+
+    <h2 id="invoke">Invoking skills in Cursor</h2>
+
+    <h3>Slash commands</h3>
+    <p>Skills with a <code>name</code> in frontmatter register as <code>/name</code>. Examples from this setup:</p>
+
+    <div class="tabs" data-tabs>
+      <div class="tabbar">
+        <button class="on" data-t="0">html</button>
+        <button data-t="1">lavish</button>
+        <button data-t="2">frontend-slides</button>
+      </div>
+<pre class="on"><span class="cm"># general HTML artifact</span>
+<span class="hl">/html</span> compare Postgres vs SQLite for this workload
+
+<span class="cm"># or natural language</span>
+Use the html skill. Create a self-contained comparison page.</pre>
+<pre><span class="hl">/lavish</span> let's discuss our plan here
+
+<span class="cm"># agent writes .lavish/plan.html, then:</span>
+npx -y lavish-axi .lavish/plan.html</pre>
+<pre>Use the frontend-slides skill.
+Build a 6-slide deck on agent skills for my team talk.
+
+<span class="cm"># optional: export to PPTX</span>
+./setup/frontend-slides/scripts/export-pptx.sh deck.html</pre>
+    </div>
+
+    <h3>Automatic discovery</h3>
+    <p>When you don't slash-invoke, the agent matches your request against each skill's
+      <code>description</code>. Writing "scan git history for API keys" should pull in
+      <code>git-secret-scan</code>; "crawl the docs site" may match a Tavily skill. Vague prompts match
+      poorly — prefer naming the skill or attaching it.</p>
+
+    <h2 id="faq">FAQ</h2>
+    <dl class="faq">
+      <dt>Skill vs MCP server?</dt>
+      <dd>A <strong>skill</strong> teaches the agent <em>how</em> to work (workflows, formats, conventions).
+        An <strong>MCP server</strong> exposes <em>tools</em> the agent can call (query Grafana, control Blender,
+        browse the web). Many setups use both — e.g. blender-mcp skill + Blender MCP server.</dd>
+
+      <dt>How do I add a new skill to this repo?</dt>
+      <dd><code>./webloc.sh add https://github.com/…/my-skill</code>, then
+        <code>./webloc.sh setup my-skill</code> to scaffold <code>setup.md</code> and
+        <code>setup.sh</code>. Edit the install script, run it, rebuild the visualizer.</dd>
+
+      <dt>Where does the html skill put output?</dt>
+      <dd>Wherever you ask — typically a single <code>.html</code> file in the project root or a path you
+        specify. This page (<code>agents-skill.html</code>) is an example output.</dd>
+
+      <dt>Can I version-control skills in a project?</dt>
+      <dd>Yes. Add <code>.cursor/skills/&lt;name&gt;/SKILL.md</code> to git so teammates get the same
+        instructions. Personal installs under <code>~/.agents</code> stay outside any repo.</dd>
+
+      <dt>How do I browse everything I've bookmarked?</dt>
+      <dd><code>./webloc.sh build && ./webloc.sh serve 8080</code> — open
+        <code>index.html</code> (must be served over HTTP, not <code>file://</code>).</dd>
+    </dl>
+  </main>
+</div>
+
+<script>
+  (function () {
+    var key = 'agents-skill-theme';
+    var btn = document.getElementById('theme-btn');
+    function apply(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      localStorage.setItem(key, dark ? 'dark' : 'light');
+      btn.textContent = dark ? '◑ light' : '◐ dark';
+    }
+    btn.addEventListener('click', function () {
+      apply(!document.documentElement.classList.contains('dark'));
+    });
+    apply(document.documentElement.classList.contains('dark'));
+  })();
+
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var btns = box.querySelectorAll('button');
+    var panes = box.querySelectorAll('pre');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.remove('on'); });
+        panes.forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        panes[+b.dataset.t].classList.add('on');
+      });
+    });
+  });
+</script>
+</body>
+</html>
