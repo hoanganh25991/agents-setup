@@ -29,18 +29,18 @@ done
 echo "==> Graphify setup (~/.agents only)"
 
 if ! command -v uv >/dev/null 2>&1; then
-  echo "Cần uv: curl -LsSf https://astral.sh/uv/install.sh | sh"
+  echo "Requires uv: curl -LsSf https://astral.sh/uv/install.sh | sh"
   exit 1
 fi
 
 if ! command -v graphify >/dev/null 2>&1; then
-  echo "    Cài graphifyy CLI..."
+  echo "    Installing graphify CLI..."
   uv tool install graphifyy
 else
-  echo "    $(graphify --version 2>/dev/null || echo graphify) đã có"
+  echo "    $(graphify --version 2>/dev/null || echo graphify) already installed"
 fi
 
-# Skill -> ~/.agents/skills/graphify/ (không đụng ~/.claude hay ~/.cursor)
+# Skill -> ~/.agents/skills/graphify/ (does not touch ~/.claude or ~/.cursor)
 echo "    Skill -> ~/.agents/skills/graphify/"
 mkdir -p "$AGENTS/skills"
 TMPDIR_SKILL="$(mktemp -d)"
@@ -96,7 +96,7 @@ EOF
 fi
 
 if $HOOKS; then
-  echo "    Git hooks (repo hiện tại)..."
+  echo "    Git hooks (current repo)..."
   graphify hook install
 fi
 
@@ -107,11 +107,11 @@ fi
 
 cat <<EOF
 
-Done — chỉ ~/.agents:
+Done — ~/.agents only:
 
   ~/.agents/skills/graphify/SKILL.md   (/graphify)
   ~/.agents/rules/graphify.mdc         (alwaysApply)
 
-Per repo: /graphify . hoặc graphify update . && graphify cluster-only .
-Commit graphify-out/ để session mới boot ngay.
+Per repo: /graphify . or graphify update . && graphify cluster-only .
+Commit graphify-out/ so new sessions boot immediately.
 EOF
