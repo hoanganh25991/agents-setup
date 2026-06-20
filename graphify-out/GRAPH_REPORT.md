@@ -1,16 +1,16 @@
 # Graph Report - agents-setup  (2026-06-20)
 
 ## Corpus Check
-- 17 files · ~11,660 words
+- 26 files · ~12,035 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 57 nodes · 51 edges · 15 communities (3 shown, 12 thin omitted)
+- 59 nodes · 52 edges · 16 communities (3 shown, 13 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8c1b0c7c`
+- Built from commit: `4ecd3c7f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,6 +30,7 @@
 - [[_COMMUNITY_CLI Router|CLI Router]]
 - [[_COMMUNITY_Community 13|Community 13]]
 - [[_COMMUNITY_Community 14|Community 14]]
+- [[_COMMUNITY_Community 15|Community 15]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `review.sh script` - 4 edges
@@ -49,7 +50,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (15 total, 12 thin omitted)
+## Communities (16 total, 13 thin omitted)
 
 ### Community 1 - "Build & Crawler"
 Cohesion: 0.23
@@ -64,12 +65,12 @@ Cohesion: 0.83
 Nodes (3): create_setup(), list_missing(), setup.sh script
 
 ## Knowledge Gaps
-- **13 isolated node(s):** `setup.sh script`, `setup.sh script`, `UV_TOOL_DIR`, `setup.sh script`, `setup.sh script` (+8 more)
+- **14 isolated node(s):** `setup.sh script`, `setup.sh script`, `setup.sh script`, `UV_TOOL_DIR`, `setup.sh script` (+9 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What connects `setup.sh script`, `setup.sh script`, `UV_TOOL_DIR` to the rest of the system?**
-  _13 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `setup.sh script`, `setup.sh script`, `setup.sh script` to the rest of the system?**
+  _14 weakly-connected nodes found - possible documentation gaps or missing edges._

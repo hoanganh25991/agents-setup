@@ -78,5 +78,50 @@
     "mtime": 1781968706.847643,
     "ast_hash": "78db3054b767b22be2bc653d328850da",
     "semantic_hash": ""
+  },
+  "setup/axi/review.json": {
+    "mtime": 1781969810.8355536,
+    "ast_hash": "6fcb2c9432d8d8922ef1ee526e01c785",
+    "semantic_hash": ""
+  },
+  "setup/axi/setup.sh": {
+    "mtime": 1781969646.2662232,
+    "ast_hash": "bfd25aa844012b43492a94f1ea311778",
+    "semantic_hash": ""
+  },
+  "setup/chrome-devtools-axi/review.json": {
+    "mtime": 1781969840.3087196,
+    "ast_hash": "37ae537529ff664ca250e18b5cc362a0",
+    "semantic_hash": ""
+  },
+  "setup/gh-axi/review.json": {
+    "mtime": 1781969827.7026272,
+    "ast_hash": "d88f0c6f165bf4a5ab5e7b86d033ad0d",
+    "semantic_hash": ""
+  },
+  "setup/lavish-axi/review.json": {
+    "mtime": 1781969850.2372026,
+    "ast_hash": "df3e994db26eef07acaf90764f949a76",
+    "semantic_hash": ""
+  },
+  "setup/npm-axi/review.json": {
+    "mtime": 1781969858.9057627,
+    "ast_hash": "e78d4464c04b5c2ed8f3ebddf4ae6801",
+    "semantic_hash": ""
+  },
+  "setup/sqlite-axi/review.json": {
+    "mtime": 1781969869.9267423,
+    "ast_hash": "7c9c661b9578252364e95353624280da",
+    "semantic_hash": ""
+  },
+  "setup/gws-axi/review.json": {
+    "mtime": 1781969893.6953537,
+    "ast_hash": "3d71978bcf33ef2d35ad38f0b87af025",
+    "semantic_hash": ""
+  },
+  "setup/slack-axi/review.json": {
+    "mtime": 1781969882.7726653,
+    "ast_hash": "ca1a387a41d408cbfb52d9236242fb2f",
+    "semantic_hash": ""
   }
 }
