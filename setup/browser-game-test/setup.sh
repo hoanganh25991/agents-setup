@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Browser game test stack — Playwright MCP + Chrome DevTools MCP + browser-tools-mcp
+# Browser game test stack — Playwright MCP + Chrome DevTools MCP
 # Usage:
 #   ./setup/browser-game-test/setup.sh              # MCP config + skill
 #   ./setup/browser-game-test/setup.sh --playwright # also install Playwright Chromium
@@ -58,6 +58,8 @@ else:
     config = {}
 
 config.setdefault("mcpServers", {})
+# Drop retired browser-tools entry if present
+config["mcpServers"].pop("browser-tools", None)
 for name, entry in servers.items():
     config["mcpServers"][name] = entry
 
@@ -71,8 +73,6 @@ if $INSTALL_PLAYWRIGHT; then
   npx -y playwright install chromium
 fi
 
-chmod +x "$DIR/scripts/start-browser-tools.sh"
-
 cat <<EOF
 
 Done.
@@ -82,21 +82,13 @@ Done.
 MCP servers (Cursor → Settings → Tools & MCP → refresh):
   playwright        — auto open localhost, QA, keyboard play
   chrome-devtools   — debug your real Chrome tab (--autoConnect)
-  browser-tools     — passive console (needs extension + server)
 
 One-time Chrome setup:
-  1. chrome://inspect/#remote-debugging → Enable remote debugging
-  2. BrowserTools extension: https://browsertools.agentdesk.ai/installation
+  chrome://inspect/#remote-debugging → Enable remote debugging
 
-Daily use:
-
-  # Terminal (keep open for browser-tools MCP)
-  ./setup/browser-game-test/scripts/start-browser-tools.sh
-
-  # Cursor chat — pick one:
+Daily use (Cursor chat):
   "Use playwright: open http://localhost/my-game/ and list console errors"
   "Use chrome-devtools: read console on my open game tab"
-  "Use browser-tools: get console errors from the game tab"
 
 Prompt templates: $DIR/prompts/
 

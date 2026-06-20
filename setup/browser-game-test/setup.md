@@ -1,12 +1,11 @@
 # Browser game test setup
 
-Three MCP servers for **HTML/JS games on localhost** — console errors, screenshots, keyboard auto-play.
+Two MCP servers for **HTML/JS games on localhost** — console errors, screenshots, keyboard auto-play.
 
 | MCP | Repo | Role |
 |-----|------|------|
 | Playwright | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | Agent opens `http://localhost/PROJECT/`, QA, screenshots, key presses |
 | Chrome DevTools | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Debug the **same Chrome tab** you play in |
-| browser-tools | [AgentDeskAI/browser-tools-mcp](https://github.com/AgentDeskAI/browser-tools-mcp) | Passive console/network while you play manually |
 
 ## Layout
 
@@ -15,8 +14,7 @@ Three MCP servers for **HTML/JS games on localhost** — console errors, screens
 ~/.cursor/mcp.json                            # merged MCP entries (global)
 setup/browser-game-test/
 ├── mcp.servers.json                          # source fragment
-├── prompts/                                  # copy-paste agent prompts
-└── scripts/start-browser-tools.sh            # BrowserTools middleware
+└── prompts/                                  # copy-paste agent prompts
 ```
 
 ## Prerequisites
@@ -43,17 +41,6 @@ Then **restart Cursor** (or Settings → Tools & MCP → refresh servers).
 1. Open Chrome → `chrome://inspect/#remote-debugging`
 2. Enable **Allow remote debugging**
 3. When the agent connects, approve the permission dialog in Chrome
-
-### browser-tools-mcp (passive console)
-
-1. Install extension: [browsertools.agentdesk.ai/installation](https://browsertools.agentdesk.ai/installation)
-2. Start middleware (keep terminal open):
-
-```bash
-./setup/browser-game-test/scripts/start-browser-tools.sh
-```
-
-3. Open your game in Chrome → right-click → **Inspect** (DevTools must be open on that tab)
 
 ## Daily use
 
@@ -82,22 +69,13 @@ Suggest fixes with file/line hints.
 
 More prompts: `setup/browser-game-test/prompts/qa-chrome-tab.md`
 
-### browser-tools — quick console check
-
-```text
-Use browser-tools: get console errors from the game tab and screenshot.
-```
-
-More prompts: `setup/browser-game-test/prompts/console-passive.md`
-
 ## Which tool when?
 
 ```
 You code → refresh browser manually
               │
               ├─ Agent should auto-test?     → Playwright MCP
-              ├─ Same tab you're playing?    → Chrome DevTools MCP
-              └─ Just read console fast?     → browser-tools MCP
+              └─ Same tab you're playing?    → Chrome DevTools MCP
 ```
 
 **Canvas / WebGL / Three.js:** accessibility trees often miss the game canvas. Prefer **screenshots + keyboard** (`browser_press_key`, Playwright keys) over element clicks.
@@ -116,10 +94,6 @@ Merged into `~/.cursor/mcp.json` from `mcp.servers.json`:
     "chrome-devtools": {
       "command": "npx",
       "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
-    },
-    "browser-tools": {
-      "command": "npx",
-      "args": ["-y", "@agentdeskai/browser-tools-mcp@1.2.0"]
     }
   }
 }
@@ -133,7 +107,6 @@ Per-project override: copy the same block to `.cursor/mcp.json` in a game repo.
 |-------|-----|
 | Playwright MCP fails to start | Run `./setup/browser-game-test/setup.sh --playwright` |
 | chrome-devtools cannot connect | Enable remote debugging; approve Chrome dialog |
-| browser-tools empty logs | Extension installed? Server running? DevTools open on game tab? |
 | Agent clicks wrong element on canvas | Use keyboard + screenshots instead |
 | Cursor Browser Tab broken | Use Playwright MCP; built-in tab has known regressions |
 

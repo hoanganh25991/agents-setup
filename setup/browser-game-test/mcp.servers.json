@@ -6,9 +6,5 @@
   "chrome-devtools": {
     "command": "npx",
     "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
-  },
-  "browser-tools": {
-    "command": "npx",
-    "args": ["-y", "@agentdeskai/browser-tools-mcp@1.2.0"]
   }
 }
