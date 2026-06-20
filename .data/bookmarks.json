@@ -199,6 +199,26 @@
     "hasSetup": false
   },
   {
+    "name": "modelcontextprotocol-servers",
+    "title": "GitHub - modelcontextprotocol/servers: Model Context Protocol Servers · GitHub",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "domain": "github.com",
+    "description": "Model Context Protocol Servers",
+    "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "image": "https://opengraph.githubassets.com/1/modelcontextprotocol/servers",
+    "images": [
+      "https://opengraph.githubassets.com/1/modelcontextprotocol/servers",
+      "https://cdn.sanity.io/images/3jwyzebk/production/da5293781d0d860d74d785ac249597d9e39af044-1026x629.png?auto=format",
+      "https://images.ctfassets.net/xqb1f63q68s1/6R2RtSw84mTFLKfYBPpqNQ/f1ef779c252dde2997f6cc1ab92fa794/MCP_general_architecture-min.png",
+      "https://miro.medium.com/v2/resize:fit:1358/1*NlEn502J91sEZwbzdPQw5A.png",
+      "https://miro.medium.com/v2/resize:fit:1358/1*QA1gtUEdW3DRwCs8EBuR-A.png"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=modelcontextprotocol-servers%20Model%20Context%20Protocol%20Servers",
+    "stars": 87478,
+    "cached": "2026-06-20T15:34:48Z",
+    "hasSetup": false
+  },
+  {
     "name": "bytedance-deer-flow",
     "title": "GitHub - bytedance/deer-flow: An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours. · GitHub",
     "url": "https://github.com/bytedance/deer-flow",
@@ -379,6 +399,26 @@
       "https://tu.aixq.cc/wp-content/uploads/2026/03/20260401112952474.png"
     ],
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=last30days-skill%20AI%20agent%20skill%20that%20researches%20any%20topic%20across%20Reddit%2C%20X%2C%20YouTube%2C%20HN%2C%20Polymarket%2C%20and%20the%20web%20-%20then%20synthesizes%20a%20grounded%20summary%20-%20mvanhorn/last30days-skill",
+    "hasSetup": false
+  },
+  {
+    "name": "chrome-devtools-mcp",
+    "title": "GitHub - ChromeDevTools/chrome-devtools-mcp: Chrome DevTools for coding agents · GitHub",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "domain": "github.com",
+    "description": "Chrome DevTools for coding agents",
+    "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "image": "https://opengraph.githubassets.com/1/ChromeDevTools/chrome-devtools-mcp",
+    "images": [
+      "https://opengraph.githubassets.com/1/ChromeDevTools/chrome-devtools-mcp",
+      "https://byteiota.com/wp-content/uploads/2026/01/chrome-devtools-mcp-featured.jpg",
+      "https://developer.chrome.com/static/blog/chrome-devtools-mcp-debug-your-browser-session/image/chrome-remote-debugging.png",
+      "https://developer.chrome.com/static/blog/chrome-devtools-mcp-debug-your-browser-session/image/devtools-mcp-auto-connection-diagram_1920.png",
+      "https://media.kulturbanause.de/2026/01/chrome-mcp-devtools-claude-mcp-installed.webp"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=chrome-devtools-mcp%20Chrome%20DevTools%20for%20coding%20agents",
+    "stars": 44054,
+    "cached": "2026-06-20T15:34:34Z",
     "hasSetup": false
   },
   {
@@ -659,7 +699,7 @@
     ],
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=blender-mcp%20Open-source%20MCP%20to%20use%20Blender%20with%20any%20LLM.%20Contribute%20to%20ahujasid/blender-mcp%20development%20by%20creating%20an%20account%20on%20GitHub.",
     "hasSetup": true,
-    "setupMd": "# blender-mcp setup (~/.agents)\n\n**Repo:** https://github.com/ahujasid/blender-mcp\n\nInstall under **`~/.agents`** so Cursor (and other agents that read `~/.agents/skills`) can control Blender via MCP.\n\n**Official (Blender Lab, recommended for Blender 5.1+):** https://www.blender.org/lab/mcp-server/  \n**Official source:** https://projects.blender.org/lab/blender_mcp\n\n## Which stack?\n\n| | Official (Blender Lab) | Community (ahujasid) |\n|---|---|---|\n| Blender | **5.1+** | 3.0+ |\n| Addon | Blender Lab extension | `addon.py` from GitHub |\n| MCP server | clone → `~/.agents/blender_mcp/mcp` | `uvx blender-mcp` (PyPI) |\n| Extras | API docs in MCP, scene analysis | Sketchfab, Poly Haven, Hyper3D, viewport screenshots |\n\nDefault: **`--official`** (you have Blender 5.1.2). Use **`--community`** for the older popular addon.\n\n## Layout\n\n```\n~/.agents/\n├── blender_mcp/              # official MCP server (git clone, --official only)\n├── skills/blender-mcp/SKILL.md\n├── rules/blender-mcp.mdc\n└── config/cursor-blender-mcp.json   # paste into Cursor Settings → MCP\n```\n\n## Install\n\n```bash\n./setup/blender-mcp/setup.sh              # official + ~/.agents skill/rule + MCP config snippet\n./setup/blender-mcp/setup.sh --community  # PyPI community server instead\n```\n\n## Blender addon (manual, one-time)\n\n### Official (recommended)\n\n1. Open Blender 5.1+\n2. Download the add-on zip from https://www.blender.org/lab/mcp-server/\n3. Drag & drop into Blender **twice** (first adds Blender Lab repo, second installs the add-on)\n   - Or: Edit → Preferences → Extensions → add repo `https://lab.blender.org/` → install MCP add-on\n4. Enable the add-on; optional: **Start at launch** in add-on preferences\n\n### Community\n\n1. Download `addon.py` from https://github.com/ahujasid/blender-mcp/releases\n2. Blender → Edit → Preferences → Add-ons → Install → enable **Blender MCP**\n3. In the 3D View sidebar (N panel), open **BlenderMCP** and click **Connect**\n\n## Cursor MCP\n\nAfter `./setup/blender-mcp/setup.sh`, open `~/.agents/config/cursor-blender-mcp.json` and paste into **Cursor → Settings → MCP → Add new global MCP server**.\n\nPrerequisites on the Mac:\n\n- Blender running with the MCP add-on enabled\n- `uv` installed (`brew install uv`)\n- Only **one** MCP server instance (Cursor *or* Claude Desktop, not both)\n\n## Verify\n\n1. Start Blender, enable MCP add-on (server listening)\n2. Restart Cursor after adding MCP config\n3. In chat: *\"List objects in my Blender scene\"* — agent should call Blender MCP tools\n\n## Security\n\nBoth stacks execute **LLM-generated Python inside Blender** with no sandbox. Use a VM or non-sensitive files. See https://www.blender.org/lab/mcp-server/\n",
+    "setupMd": "# blender-mcp setup\n\nConnect **Cursor** to a running **Blender 5.1+** session via [Blender Lab MCP](https://www.blender.org/lab/mcp-server/).\n\nThree pieces work together:\n\n| Piece | Where | Role |\n|---|---|---|\n| **Blender add-on** | Inside Blender | TCP bridge on `localhost:9876` — runs `bpy` code |\n| **MCP server** | Cursor (stdio) | Relays MCP tool calls → add-on |\n| **Cursor MCP config** | Cursor Settings | Launches the MCP server process |\n\nOfficial docs: https://www.blender.org/lab/mcp-server/  \nSource (MCP server): https://projects.blender.org/lab/blender_mcp\n\n## Repo layout\n\n```\nsetup/blender-mcp/\n├── mcp-1.0.0.zip      # Blender Lab add-on (drag into Blender)\n├── setup.sh           # Installs MCP server + skill/rule/config → ~/.agents\n├── setup.md\n├── review.json\n└── review.md\n\n~/.agents/               # created by setup.sh\n├── blender_mcp/         # official MCP server (git clone)\n├── skills/blender-mcp/SKILL.md\n├── rules/blender-mcp.mdc\n└── config/cursor-blender-mcp.json\n```\n\n## Quick start (verified on Blender 5.1.2 + Cursor)\n\n### 1. MCP server + Cursor config\n\n```bash\nbrew install uv          # if missing\n./setup/blender-mcp/setup.sh\n```\n\nPaste `mcpServers` from `~/.agents/config/cursor-blender-mcp.json` into **Cursor → Settings → MCP → Add new global MCP server**, then **restart Cursor**.\n\n### 2. Blender add-on (one-time)\n\nAdd-on zip is bundled in this repo:\n\n`setup/blender-mcp/mcp-1.0.0.zip`\n\n(or download again from https://www.blender.org/lab/mcp-server/)\n\n1. Open **Blender 5.1+**\n2. **Drag & drop** `mcp-1.0.0.zip` into the Blender window **twice**\n   - First drop → adds Blender Lab extension repository\n   - Second drop → installs the **MCP** add-on\n3. **Edit → Preferences → Extensions** → enable **MCP**\n4. Open add-on **Preferences** (gear icon):\n   - Optional: enable **Auto Start**\n   - Default port: `9876`, host: `localhost`\n\n### 3. Enable network access (required)\n\nThe add-on refuses to start without this:\n\n1. **Edit → Preferences → System → Network**\n2. Enable **Allow Online Access**\n3. Restart Blender if the checkbox was off before\n\n> This only grants permission for local socket/network use inside Blender — not sending your files anywhere. See the [security note](https://www.blender.org/lab/mcp-server/) on the official page.\n\n### 4. Start the bridge in Blender\n\n1. **Edit → Preferences → Extensions → MCP → Preferences**\n2. Click **Start MCP Bridge Server**\n3. Confirm status shows **Server is running**\n\nCheck from terminal:\n\n```bash\nlsof -i :9876   # should list Blender\n```\n\n### 5. Verify end-to-end\n\n1. Blender open, bridge **running**\n2. Cursor restarted with MCP config\n3. In chat: *\"List objects in my Blender scene\"*\n\nAgent should call Blender MCP tools (`get_objects_summary`, `execute_blender_code`, …).\n\n## Which stack?\n\n| | Official (Blender Lab) | Community (ahujasid) |\n|---|---|---|\n| Blender | **5.1+** | 3.0+ |\n| Add-on | `mcp-1.0.0.zip` / Lab repo | `addon.py` from GitHub |\n| MCP server | `~/.agents/blender_mcp/mcp` | `uvx blender-mcp` |\n| Default | **`setup.sh`** (no flags) | `setup.sh --community` |\n\nDefault: **official** (Blender Lab).\n\n## Troubleshooting\n\n| Symptom | Fix |\n|---|---|\n| `Online access must be enabled…` | Preferences → System → Network → **Allow Online Access** |\n| `Cannot connect to Blender at localhost:9876` | Start bridge in add-on prefs; keep Blender open |\n| MCP tools missing in Cursor | Restart Cursor after adding MCP config |\n| Connection flaky | Only one MCP client at a time (Cursor *or* Claude Desktop) |\n| Checkbox greyed out | Blender launched with `--offline-mode` — reopen normally or use `--online-mode` |\n\n## What MCP enables (vs external scripts)\n\n- Edit the **open** `.blend` live — no reload\n- **Screenshot / render** viewport for visual feedback\n- **Inspect** scene hierarchy, materials, poly counts before writing `bpy`\n- Iterative modeling: measure → adjust → preview in one loop\n\nExample session: minigun model + beach environment + first-person camera — all driven through MCP in the active Blender session.\n\n## Security\n\nLLM-generated Python runs **inside Blender without sandbox**. Use a VM or non-sensitive files. Details: https://www.blender.org/lab/mcp-server/\n",
     "setupSh": "setup/blender-mcp/setup.sh",
     "setupPath": "setup/blender-mcp/"
   },
@@ -884,6 +924,29 @@
     "hasSetup": false
   },
   {
+    "name": "axi",
+    "title": "GitHub - kunchenguid/axi: Design principles for agent ergonomics. Higher accuracy with lower token cost than both MCP and regular CLI. · GitHub",
+    "url": "https://github.com/kunchenguid/axi",
+    "domain": "github.com",
+    "description": "Design principles for agent ergonomics. Higher accuracy with lower token cost than both MCP and regular CLI.",
+    "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "image": "https://opengraph.githubassets.com/1/kunchenguid/axi",
+    "images": [
+      "https://opengraph.githubassets.com/1/kunchenguid/axi",
+      "https://pbs.twimg.com/profile_images/1946076752024895489/ScNir1Fy.jpg",
+      "https://repository-images.githubusercontent.com/1188221632/fe1fe4db-2121-486a-9910-c599b5d3865e",
+      "https://www.axidesign.co.uk/images/delivery-large2.jpg",
+      "https://www.axidesign.co.uk/images/how-we-work-image04.jpg"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=axi%20Design%20principles%20for%20agent%20ergonomics.%20Higher%20accuracy%20with%20lower%20token%20cost%20than%20both%20MCP%20and%20regular%20CLI.",
+    "stars": 878,
+    "cached": "2026-06-20T15:34:27Z",
+    "hasSetup": true,
+    "setupMd": "# AXI setup\n\n**Repo:** https://github.com/kunchenguid/axi\n\nAXI is a design system for **agent-native CLIs**: tools that feel lighter than traditional CLIs and often cheaper/simpler than raw MCP usage for common workflows.\n\nIn this repo, `axi` is tracked as a **hub** item:\n\n- the core `axi` repo explains the principles\n- official AXIs provide ready-to-use CLIs\n- nearby MCPs remain useful when you want lower-level protocol access\n\n## Recommended starting set\n\nInstall the official AXIs first:\n\n```bash\n./setup/axi/setup.sh\n```\n\nThis installs:\n\n- `gh-axi` for GitHub workflows\n- `chrome-devtools-axi` for browser automation\n\nOptional: install the AXI skill scaffold for building your own AXI:\n\n```bash\n./setup/axi/setup.sh --skill\n```\n\n## What to bookmark and review\n\n### Core repo\n\n- `axi` — principles, benchmarks, catalog, and author guidance\n\n### Official AXIs\n\n- `gh-axi` — GitHub issues, PRs, workflows, releases\n- `chrome-devtools-axi` — browser automation on top of Chrome DevTools\n- `lavish-axi` — human review / feedback loops for agent artifacts\n\n### Common community AXIs\n\n- `npm-axi` — inspect npm packages and versions\n- `sqlite-axi` — read-only SQLite schema + query workflows\n- `slack-axi` — Slack reading/search/draft workflows\n- `gws-axi` — Google Workspace workflows\n\n### Related MCPs\n\n- `chrome-devtools-mcp` — lower-level MCP server behind many browser-automation setups\n- `modelcontextprotocol/servers` — reference MCP servers and links to the broader MCP ecosystem\n\n## Daily use\n\nAdd this to `AGENTS.md` or `CLAUDE.md` in repos where you want the tools preferred:\n\n```md\nUse `gh-axi` for GitHub and `chrome-devtools-axi` for browser automation.\n```\n\nQuick smoke tests:\n\n```bash\ngh-axi\nchrome-devtools-axi --help\n```\n\n## Notes\n\n- AXI does **not** replace MCP entirely; it gives you a simpler, token-efficient CLI path for common tasks.\n- `gh-axi` wraps the official `gh` CLI, so you may still want `gh auth login`.\n- `chrome-devtools-axi` complements `chrome-devtools-mcp`; keep both in mind depending on whether you want a CLI-first or MCP-first workflow.\n",
+    "setupSh": "setup/axi/setup.sh",
+    "setupPath": "setup/axi/"
+  },
+  {
     "name": "n8n-workflow-templates",
     "title": "GitHub - Danitilahun/n8n-workflow-templates: A professionally organized collection of 2,053 n8n workflows with a lightning-fast documentation system that provides instant search, analysis, and browsing capabilities. · GitHub",
     "url": "https://github.com/Danitilahun/n8n-workflow-templates",
@@ -901,6 +964,46 @@
       "https://www.intuz.com/_next/image?url=https:%2F%2Fintuz-site-uat.b-cdn.net%2FPratik%2520K%2520Rupareliya.png"
     ],
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=n8n-workflow-templates%20A%20professionally%20organized%20collection%20of%202%2C053%20n8n%20workflows%20with%20a%20lightning-fast%20documentation%20system%20that%20provides%20instant%20search%2C%20analysis%2C%20and%20browsing%20capabilities.%20-%20Danitilahun/n8n-workflow-templates",
+    "hasSetup": false
+  },
+  {
+    "name": "lavish-axi",
+    "title": "GitHub - kunchenguid/lavish-axi: HTML is the new markdown. Lavish is the new editor for your HTML artifacts. · GitHub",
+    "url": "https://github.com/kunchenguid/lavish-axi",
+    "domain": "github.com",
+    "description": "HTML is the new markdown. Lavish is the new editor for your HTML artifacts.",
+    "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "image": "https://opengraph.githubassets.com/1/kunchenguid/lavish-axi",
+    "images": [
+      "https://opengraph.githubassets.com/1/kunchenguid/lavish-axi",
+      "https://static.wixstatic.com/media/0190aa_1bdd585e1e2745d582952fe1fbcdd8af~mv2.jpg/v1/crop/x_0,y_13,w_3914,h_4956/fill/w_481,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/IMG1193_Lavish_Salon_S05_065final.jpg",
+      "https://static.wixstatic.com/media/0190aa_615d61c6d8884df4a01cf12e0cbeaf97~mv2.jpg/v1/crop/x_0,y_1365,w_6720,h_2134/fill/w_979,h_311,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/IMG1193_Lavish_Salon_S03_045final.jpg",
+      "https://static.wixstatic.com/media/0190aa_df2f694c67c448ae9c9e286464fd0aa6~mv2.jpg/v1/crop/x_0,y_223,w_6720,h_4035/fill/w_981,h_589,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/IMG1193_Lavish_Salon_S01_022final.jpg",
+      "https://www.rforecology.com/rmd_image7.png"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=lavish-axi%20HTML%20is%20the%20new%20markdown.%20Lavish%20is%20the%20new%20editor%20for%20your%20HTML%20artifacts.",
+    "stars": 539,
+    "cached": "2026-06-20T15:34:44Z",
+    "hasSetup": false
+  },
+  {
+    "name": "chrome-devtools-axi",
+    "title": "GitHub - kunchenguid/chrome-devtools-axi: The most agent-ergonomic browser automation · GitHub",
+    "url": "https://github.com/kunchenguid/chrome-devtools-axi",
+    "domain": "github.com",
+    "description": "The most agent-ergonomic browser automation",
+    "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "image": "https://opengraph.githubassets.com/1/kunchenguid/chrome-devtools-axi",
+    "images": [
+      "https://opengraph.githubassets.com/1/kunchenguid/chrome-devtools-axi",
+      "https://byteiota.com/wp-content/uploads/2026/01/chrome-devtools-mcp-featured-1-1200x600.jpg",
+      "https://byteiota.com/wp-content/uploads/2026/01/chrome-devtools-mcp-featured.jpg",
+      "https://chrome.dev/devtools-ai-quickstart/og-image.jpg",
+      "https://www.ionos.co.uk/digitalguide/fileadmin/DigitalGuide/Screenshots_2023/chrome-dev-tools-lighthouse-tab.jpg"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=chrome-devtools-axi%20The%20most%20agent-ergonomic%20browser%20automation",
+    "stars": 143,
+    "cached": "2026-06-20T15:34:30Z",
     "hasSetup": false
   },
   {
@@ -927,6 +1030,26 @@
     "setupPath": "setup/deep-plan/"
   },
   {
+    "name": "gh-axi",
+    "title": "GitHub - kunchenguid/gh-axi: GitHub CLI for agents — designed with AXI (Agent eXperience Interface). · GitHub",
+    "url": "https://github.com/kunchenguid/gh-axi",
+    "domain": "github.com",
+    "description": "GitHub CLI for agents — designed with AXI (Agent eXperience Interface).",
+    "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "image": "https://opengraph.githubassets.com/1/kunchenguid/gh-axi",
+    "images": [
+      "https://opengraph.githubassets.com/1/kunchenguid/gh-axi",
+      "https://i.ytimg.com/vi/3SavrOtJd8I/maxresdefault.jpg",
+      "https://opengraph.githubassets.com/5a0f6607cc91eac9b3abf92fa2cc7e16aeea521c2961a89914439c96fc8ae3b0/AmanAnand1729/AXI4-interface",
+      "https://pic2.zhimg.com/v2-bdd334d705e4d338732ad857c7b2a961_1440w.jpg",
+      "https://repository-images.githubusercontent.com/1188221632/fe1fe4db-2121-486a-9910-c599b5d3865e"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=gh-axi%20GitHub%20CLI%20for%20agents%20%E2%80%94%20designed%20with%20AXI%20%28Agent%20eXperience%20Interface%29.",
+    "stars": 50,
+    "cached": "2026-06-20T15:34:38Z",
+    "hasSetup": false
+  },
+  {
     "name": "crux-compress",
     "title": "GitHub - zotoio/CRUX-Compress: Compress verbose LLM rules while retaining self-contained meaning and intent. · GitHub",
     "url": "https://github.com/zotoio/CRUX-Compress",
@@ -944,6 +1067,46 @@
       "https://order-site-images-dev.imgix.net/930838f2-b23f-4de3-a780-ac40c3ec4780/ORDER_ASSETS_CRUX_28.jpg?auto=compress%2Cformat"
     ],
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=crux-compress%20Compress%20verbose%20LLM%20rules%20while%20retaining%20self-contained%20meaning%20and%20intent.%20-%20zotoio/CRUX-Compress",
+    "hasSetup": false
+  },
+  {
+    "name": "gws-axi",
+    "title": "GitHub - JarvusInnovations/gws-axi: Google Workspace CLI for agents — designed with AXI (Agent eXperience Interface). · GitHub",
+    "url": "https://github.com/JarvusInnovations/gws-axi",
+    "domain": "github.com",
+    "description": "Google Workspace CLI for agents — designed with AXI (Agent eXperience Interface).",
+    "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "image": "https://opengraph.githubassets.com/1/JarvusInnovations/gws-axi",
+    "images": [
+      "https://opengraph.githubassets.com/1/JarvusInnovations/gws-axi",
+      "https://images.ctfassets.net/j3qbf0mggam8/7a0FJN6bI5eVie4159roLc/308e40d3a9085b8cfe688664d527bc1a/gws_Google-s_New_CLI_That_Puts_Your_Entire_Workspace_Into_Your_Agentic_Workflows.png",
+      "https://img-cdn.tnwcdn.com/image/tnw-blurple?filter_last=1",
+      "https://www.geeky-gadgets.com/wp-content/uploads/2026/03/workspace-cli-gmail-drive-automation.webp",
+      "https://www.it-connect.fr/wp-content-itc/uploads/2026/03/Google-Workspace-CLI-alias-gws-dans-le-Terminal-768x427.jpg"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=gws-axi%20Google%20Workspace%20CLI%20for%20agents%20%E2%80%94%20designed%20with%20AXI%20%28Agent%20eXperience%20Interface%29.",
+    "stars": 1,
+    "cached": "2026-06-20T15:34:41Z",
+    "hasSetup": false
+  },
+  {
+    "name": "slack-axi",
+    "title": "GitHub - JarvusInnovations/slack-axi · GitHub",
+    "url": "https://github.com/JarvusInnovations/slack-axi",
+    "domain": "github.com",
+    "description": "Contribute to JarvusInnovations/slack-axi development by creating an account on GitHub.",
+    "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "image": "https://opengraph.githubassets.com/1/JarvusInnovations/slack-axi",
+    "images": [
+      "https://opengraph.githubassets.com/1/JarvusInnovations/slack-axi",
+      "https://a.slack-edge.com/19c2c/marketing/img/features/hero/v3/hero-full-ui.IN@2x.jpg",
+      "https://d34u8crftukxnk.cloudfront.net/slackpress/prod/sites/6/slack-for-internal-coms%402x-1200x628.jpg.jpg",
+      "https://docs.slack.dev/assets/images/entrypoint-b8d9248fab4ff0957461ffbb5a718d89.png",
+      "https://mynextdeveloper.com/wp-content/uploads/2025/03/an-illustration-of-a-workplace-team-enga_WZo2RZJMSku7pjOdtyx4bg_-emrmxPKTNqFg3lAUhDMIQ.jpeg"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=slack-axi%20Contribute%20to%20JarvusInnovations/slack-axi%20development%20by%20creating%20an%20account%20on%20GitHub.",
+    "stars": 1,
+    "cached": "2026-06-20T15:34:55Z",
     "hasSetup": false
   },
   {
@@ -1022,6 +1185,26 @@
     "hasSetup": false
   },
   {
+    "name": "npm-axi",
+    "title": "GitHub - SSBrouhard/npm-axi: Search and inspect npm registry packages with token-efficient AXI output · GitHub",
+    "url": "https://github.com/SSBrouhard/npm-axi",
+    "domain": "github.com",
+    "description": "Search and inspect npm registry packages with token-efficient AXI output",
+    "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "image": "https://opengraph.githubassets.com/1/SSBrouhard/npm-axi",
+    "images": [
+      "https://opengraph.githubassets.com/1/SSBrouhard/npm-axi",
+      "https://blog.jetbrains.com/wp-content/uploads/2020/09/create_npm_registry-1.png",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgm1PMC5cT2fnztQN4ZQo4HLfUyLdzyUILsKWMLJFBOL6Xb1P6HLR-xB1SieIv1wNuC1auN5swdjKVobjIpeGn9_rz36TIuSB0K1N-tBZcj_aK7F9pRmm61sk01d6LnVZrSsgXxhZIBkEnZajG7Gjjxuf67HDGRYQ6Ry4fRxkykUzFyF5EBG9XLphrEtzU/s16000/npm Packages.webp",
+      "https://deno.com/og/deno-with-npm.webp",
+      "https://ioflood.com/blog/wp-content/uploads/2024/03/Digital-visualization-of-npm-packages-illustrating-variety-and-functionality-of-npm-packages-300x300.jpg"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=npm-axi%20Search%20and%20inspect%20npm%20registry%20packages%20with%20token-efficient%20AXI%20output",
+    "stars": 0,
+    "cached": "2026-06-20T15:34:52Z",
+    "hasSetup": false
+  },
+  {
     "name": "remotion-skills",
     "title": "Agent Skills | Remotion | Make videos programmatically",
     "url": "https://www.remotion.dev/docs/ai/skills",
@@ -1037,6 +1220,26 @@
       "https://www.remotion.dev/generated/articles-docs-ai-skills.png"
     ],
     "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=remotion-skills%20Remotion%20maintains%20a%20list%20of%20Agent%20Skills%20that%20define%20best%20practices%20for%20working%20in%20Remotion%20projects.",
+    "hasSetup": false
+  },
+  {
+    "name": "sqlite-axi",
+    "title": "GitHub - SSBrouhard/sqlite-axi: Read-only SQLite inspection/query AXI with token-efficient TOON output. · GitHub",
+    "url": "https://github.com/SSBrouhard/sqlite-axi",
+    "domain": "github.com",
+    "description": "Read-only SQLite inspection/query AXI with token-efficient TOON output.",
+    "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+    "image": "https://opengraph.githubassets.com/1/SSBrouhard/sqlite-axi",
+    "images": [
+      "https://opengraph.githubassets.com/1/SSBrouhard/sqlite-axi",
+      "https://framerusercontent.com/images/X5r6BktXVjnmQFPbV5zPhems5w.jpg",
+      "https://tailoredread.com/images/brand/meta-image.jpg",
+      "https://www.bomberbot.com/wp-content/uploads/2025/07/executing-sqlite-statements-in-python-a-comprehensive-guide.jpg",
+      "https://www.sqlai.ai/images/sql-explainer.webp"
+    ],
+    "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=sqlite-axi%20Read-only%20SQLite%20inspection/query%20AXI%20with%20token-efficient%20TOON%20output.",
+    "stars": 0,
+    "cached": "2026-06-20T15:34:59Z",
     "hasSetup": false
   },
   {

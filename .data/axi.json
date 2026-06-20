@@ -1,0 +1,23 @@
+{
+  "name": "axi",
+  "title": "GitHub - kunchenguid/axi: Design principles for agent ergonomics. Higher accuracy with lower token cost than both MCP and regular CLI. · GitHub",
+  "url": "https://github.com/kunchenguid/axi",
+  "domain": "github.com",
+  "description": "Design principles for agent ergonomics. Higher accuracy with lower token cost than both MCP and regular CLI.",
+  "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "image": "https://opengraph.githubassets.com/1/kunchenguid/axi",
+  "images": [
+    "https://opengraph.githubassets.com/1/kunchenguid/axi",
+    "https://pbs.twimg.com/profile_images/1946076752024895489/ScNir1Fy.jpg",
+    "https://repository-images.githubusercontent.com/1188221632/fe1fe4db-2121-486a-9910-c599b5d3865e",
+    "https://www.axidesign.co.uk/images/delivery-large2.jpg",
+    "https://www.axidesign.co.uk/images/how-we-work-image04.jpg"
+  ],
+  "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=axi%20Design%20principles%20for%20agent%20ergonomics.%20Higher%20accuracy%20with%20lower%20token%20cost%20than%20both%20MCP%20and%20regular%20CLI.",
+  "stars": 878,
+  "cached": "2026-06-20T15:34:27Z",
+  "hasSetup": true,
+  "setupMd": "# AXI setup\n\n**Repo:** https://github.com/kunchenguid/axi\n\nAXI is a design system for **agent-native CLIs**: tools that feel lighter than traditional CLIs and often cheaper/simpler than raw MCP usage for common workflows.\n\nIn this repo, `axi` is tracked as a **hub** item:\n\n- the core `axi` repo explains the principles\n- official AXIs provide ready-to-use CLIs\n- nearby MCPs remain useful when you want lower-level protocol access\n\n## Recommended starting set\n\nInstall the official AXIs first:\n\n```bash\n./setup/axi/setup.sh\n```\n\nThis installs:\n\n- `gh-axi` for GitHub workflows\n- `chrome-devtools-axi` for browser automation\n\nOptional: install the AXI skill scaffold for building your own AXI:\n\n```bash\n./setup/axi/setup.sh --skill\n```\n\n## What to bookmark and review\n\n### Core repo\n\n- `axi` — principles, benchmarks, catalog, and author guidance\n\n### Official AXIs\n\n- `gh-axi` — GitHub issues, PRs, workflows, releases\n- `chrome-devtools-axi` — browser automation on top of Chrome DevTools\n- `lavish-axi` — human review / feedback loops for agent artifacts\n\n### Common community AXIs\n\n- `npm-axi` — inspect npm packages and versions\n- `sqlite-axi` — read-only SQLite schema + query workflows\n- `slack-axi` — Slack reading/search/draft workflows\n- `gws-axi` — Google Workspace workflows\n\n### Related MCPs\n\n- `chrome-devtools-mcp` — lower-level MCP server behind many browser-automation setups\n- `modelcontextprotocol/servers` — reference MCP servers and links to the broader MCP ecosystem\n\n## Daily use\n\nAdd this to `AGENTS.md` or `CLAUDE.md` in repos where you want the tools preferred:\n\n```md\nUse `gh-axi` for GitHub and `chrome-devtools-axi` for browser automation.\n```\n\nQuick smoke tests:\n\n```bash\ngh-axi\nchrome-devtools-axi --help\n```\n\n## Notes\n\n- AXI does **not** replace MCP entirely; it gives you a simpler, token-efficient CLI path for common tasks.\n- `gh-axi` wraps the official `gh` CLI, so you may still want `gh auth login`.\n- `chrome-devtools-axi` complements `chrome-devtools-mcp`; keep both in mind depending on whether you want a CLI-first or MCP-first workflow.\n",
+  "setupSh": "setup/axi/setup.sh",
+  "setupPath": "setup/axi/"
+}

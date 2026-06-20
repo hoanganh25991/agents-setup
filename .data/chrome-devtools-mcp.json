@@ -1,0 +1,20 @@
+{
+  "name": "chrome-devtools-mcp",
+  "title": "GitHub - ChromeDevTools/chrome-devtools-mcp: Chrome DevTools for coding agents · GitHub",
+  "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "domain": "github.com",
+  "description": "Chrome DevTools for coding agents",
+  "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64",
+  "image": "https://opengraph.githubassets.com/1/ChromeDevTools/chrome-devtools-mcp",
+  "images": [
+    "https://opengraph.githubassets.com/1/ChromeDevTools/chrome-devtools-mcp",
+    "https://byteiota.com/wp-content/uploads/2026/01/chrome-devtools-mcp-featured.jpg",
+    "https://developer.chrome.com/static/blog/chrome-devtools-mcp-debug-your-browser-session/image/chrome-remote-debugging.png",
+    "https://developer.chrome.com/static/blog/chrome-devtools-mcp-debug-your-browser-session/image/devtools-mcp-auto-connection-diagram_1920.png",
+    "https://media.kulturbanause.de/2026/01/chrome-mcp-devtools-claude-mcp-installed.webp"
+  ],
+  "googleImagesUrl": "https://www.google.com/search?tbm=isch&q=chrome-devtools-mcp%20Chrome%20DevTools%20for%20coding%20agents",
+  "stars": 44054,
+  "cached": "2026-06-20T15:34:34Z",
+  "hasSetup": false
+}

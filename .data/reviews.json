@@ -9,10 +9,17 @@
     ]
   },
   "blender-mcp": {
+    "reviewed": true,
+    "rating": 5,
+    "reviewedAt": "2026-06-20",
+    "notes": "Official Blender Lab MCP on 5.1.2 + Cursor. Add-on zip in repo; Online Access required.",
+    "images": []
+  },
+  "axi": {
     "reviewed": false,
     "rating": 0,
-    "reviewedAt": null,
-    "notes": "",
+    "reviewedAt": "",
+    "notes": "AXI hub entry with setup for gh-axi and chrome-devtools-axi, plus related AXI/MCP bookmarks.",
     "images": []
   }
 }
