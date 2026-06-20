@@ -4,7 +4,9 @@ A personal workspace for discovering, reviewing, and installing agent-related to
 
 Each bookmark is a macOS `.webloc` file pointing at a GitHub repo or website. The **`webloc`** CLI manages those links, scaffolds install guides, tracks your reviews, and builds a local visualizer you can browse in the browser.
 
-![Agents Setup visualizer](screenshots/visualizer-overview.png)
+![Bookmark list — focus section and catalog](screenshots/visualizer-overview.png)
+
+![Deep Plan review detail — one click from the bookmark list](screenshots/deep-plan-detail.png)
 
 See [screenshots/](screenshots/) for more captures of the visualizer UI.
 
@@ -21,8 +23,7 @@ Typical flow: find a repo → add it → scaffold setup → review it → build 
 
 ```
 agents-setup/
-├── webloc.sh              # CLI entry point (explicit)
-├── webloc → webloc.sh     # shortcut symlink
+├── webloc.sh              # CLI entry point
 ├── webloc.d/              # CLI implementation
 │   ├── lib/common.sh
 │   └── scripts/           # add, list, search, setup, build
@@ -68,6 +69,7 @@ Reviews are stored in `setup/<name>/review.json` and merged into `.data/reviews.
 
 | Screenshot | Description |
 |------------|-------------|
+| [deep-plan-detail.png](screenshots/deep-plan-detail.png) | One-click review detail for **deep-plan** (setup guide, rating, screenshots) |
 | [visualizer-overview.png](screenshots/visualizer-overview.png) | Header, focus list, and bookmark grid |
 | [visualizer-full.png](screenshots/visualizer-full.png) | Full-page scroll capture |
 
@@ -75,7 +77,7 @@ Reviews are stored in `setup/<name>/review.json` and merged into `.data/reviews.
 
 ## Webloc CLI
 
-`webloc.sh` is the explicit entry point. `./webloc` is a symlink to the same script.
+`webloc.sh` is the CLI entry point.
 
 ```bash
 ./webloc.sh help
